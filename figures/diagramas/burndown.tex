@@ -1,0 +1,16 @@
+% Burndown del proyecto: puntos de historia pendientes al cerrar cada sprint
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.85\textwidth, height=6cm,
+    xlabel={\textit{Sprint}}, ylabel={Puntos de historia pendientes},
+    xmin=0, xmax=7, ymin=0, ymax=100, xtick={0,...,7},
+    grid=major, grid style={gray!25},
+    legend style={font=\scriptsize, at={(0.97,0.97)}, anchor=north east},
+    tick label style={font=\scriptsize}, label style={font=\small}]
+    \addplot[gray, dashed, thick] coordinates {(0,94) (7,0)};
+    \addlegendentry{Ideal}
+    \addplot[schoolcolor, thick, mark=*] coordinates {(0,94) (1,84) (2,73) (3,66) (4,49) (5,34) (6,17) (7,5)};
+    \addlegendentry{Real}
+    \node[font=\scriptsize, anchor=west, align=left] at (axis cs:3.1,72) {Sprint 3: integración del LLM\\más costosa de lo estimado};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,62 @@
+\chapter{Conclusiones y trabajo futuro}
+\label{ch:conclusiones}
+
+\begin{guia}
+    Las conclusiones \textbf{no son un resumen} de la memoria. Responden a: ¿se han cumplido los objetivos?, ¿qué se ha aprendido?, ¿qué queda por hacer? Estructura recomendada:
+    \begin{enumerate}
+        \item \textbf{Cumplimiento de objetivos}: uno por uno, con la evidencia que lo demuestra (una tabla funciona muy bien).
+        \item \textbf{Conclusiones generales} y aportación del trabajo.
+        \item \textbf{Lecciones aprendidas} y valoración personal (relacionada con las competencias del grado).
+        \item \textbf{Trabajo futuro}: concreto y realista.
+    \end{enumerate}
+    Extensión orientativa: 2--4 páginas. La rúbrica valora la «reflexión sobre el cumplimiento de objetivos, la valoración global, la aplicación y relevancia» (7,5\,\%).
+\end{guia}
+
+\begin{cuidado}
+    Conclusiones de seis páginas que repiten lo ya contado, o que no dicen en qué grado se cumplió cada objetivo. Y lo contrario: media página genérica.
+\end{cuidado}
+
+\begin{investigacion}
+    Responde explícitamente a cada \textbf{pregunta de investigación} o \textbf{hipótesis}, y añade una sección de \textbf{difusión de resultados} si el trabajo ha dado lugar a un artículo, un póster o una comunicación en un congreso.
+\end{investigacion}
+
+Este capítulo valora el grado de cumplimiento de los objetivos planteados, resume las principales conclusiones y lecciones aprendidas y propone líneas de trabajo futuro.
+
+\section{Cumplimiento de los objetivos}
+
+La tabla~\ref{tab:cumplimiento} relaciona cada objetivo específico con la evidencia de su cumplimiento.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Grado de cumplimiento de los objetivos específicos.}
+    \label{tab:cumplimiento}
+    \begin{tabularx}{\textwidth}{@{}lXc@{}}
+        \toprule
+        \textbf{Objetivo} & \textbf{Evidencia} & \textbf{Grado} \\
+        \midrule
+        OE1 & Análisis de cuatro categorías de soluciones y tabla comparativa (capítulo~\ref{ch:estado-arte}). & Completo \\
+        OE2 & 24 historias priorizadas con MoSCoW y aceptadas por el tutor (capítulo~\ref{ch:analisis}). & Completo \\
+        OE3 & Servicio \acrshort{rag} desacoplado; el cambio de modelo en el \textit{sprint}~5 solo afectó a un módulo (capítulo~\ref{ch:diseno}). & Completo \\
+        OE4 & Siete \textit{sprints} con integración continua; 21 de 24 historias implementadas (capítulo~\ref{ch:metodologia}). & Completo \\
+        OE5 & 90,2\,\% de respuestas correctas frente al 85\,\% fijado (tabla~\ref{tab:eval-asistente}). & Completo \\
+        OE6 & Cobertura del 84\,\% y \gls{sus} de 81,0; muestra de usuarios reducida. & Parcial \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Conclusiones}
+
+Este trabajo ha demostrado que es posible centralizar el seguimiento de un \gls{tfg} en una única aplicación y que un asistente \acrshort{rag} limitado a fuentes oficiales responde con precisión a las dudas más habituales sobre la normativa, citando siempre el artículo de origen. La decisión de aislar el asistente en un servicio independiente resultó clave: permitió cambiar de modelo a mitad del proyecto sin afectar al resto del sistema.
+
+\section{Lecciones aprendidas}
+
+Desde el punto de vista personal, el proyecto ha permitido aplicar de forma integrada conocimientos de ingeniería de requisitos, arquitectura del software, bases de datos y pruebas adquiridos en el grado, y aprender técnicas nuevas como la evaluación de sistemas basados en \glspl{llm}. La principal lección ha sido la importancia de evaluar con un conjunto de preguntas fijo desde el principio: los primeros cambios en el \textit{prompt}, hechos «a ojo», mejoraban unas respuestas y empeoraban otras sin que se notase.
+
+\section{Trabajo futuro}
+
+\begin{itemize}
+    \item Ampliar el estudio de usabilidad a otras escuelas de la universidad y con una muestra mayor.
+    \item Incorporar al asistente el calendario oficial de depósito y defensa de cada curso.
+    \item Generar automáticamente un informe de seguimiento del TFG a partir de las actas y del tablero, como evidencia de la metodología para la memoria.
+\end{itemize}

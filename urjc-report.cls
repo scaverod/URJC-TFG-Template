@@ -26,9 +26,40 @@
 \RequirePackage{xcolor}     % Mejoras sobre el paquete color
 \RequirePackage{algorithm}  % Generación de pseudocódigos
 \RequirePackage{algorithmic}% Generación de pseudocódigos 
+% Pseudocódigo en español
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\listalgorithmname}{Índice de algoritmos}
+\renewcommand{\algorithmicrequire}{\textbf{Entrada:}}
+\renewcommand{\algorithmicensure}{\textbf{Salida:}}
+\renewcommand{\algorithmicend}{\textbf{fin}}
+\renewcommand{\algorithmicif}{\textbf{si}}
+\renewcommand{\algorithmicthen}{\textbf{entonces}}
+\renewcommand{\algorithmicelse}{\textbf{si no}}
+\renewcommand{\algorithmicfor}{\textbf{para}}
+\renewcommand{\algorithmicforall}{\textbf{para todo}}
+\renewcommand{\algorithmicdo}{\textbf{hacer}}
+\renewcommand{\algorithmicwhile}{\textbf{mientras}}
+\renewcommand{\algorithmicrepeat}{\textbf{repetir}}
+\renewcommand{\algorithmicuntil}{\textbf{hasta}}
+\renewcommand{\algorithmicreturn}{\textbf{devolver}}
+\renewcommand{\algorithmicand}{\textbf{y}}
+\renewcommand{\algorithmicor}{\textbf{o}}
 \RequirePackage{colortbl}   % Color de tablas
 \RequirePackage{tabularx}   % Tablas avanzadas
 \RequirePackage{epstopdf}   % Conversión de EPS a PDF para XeLaTeX
+\RequirePackage{array}      % Columnas de tabla configurables
+\RequirePackage{enumitem}   % Listas configurables (etiquetas OE1, OE2...)
+\RequirePackage{multirow}   % Celdas que ocupan varias filas
+\RequirePackage{environ}    % Entornos que pueden descartar su contenido
+\RequirePackage[most]{tcolorbox} % Cajas de la guía didáctica
+\RequirePackage{refcount}   % Leer números de página de etiquetas
+\RequirePackage{tikz}       % Diagramas como código
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,fit,backgrounds,calc,shadows}
+\RequirePackage{pgfplots}   % Gráficas como código
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{statistics}
+\RequirePackage{pgfplotstable} % Tablas generadas desde ficheros CSV
+\RequirePackage{pgfgantt}   % Diagramas de Gantt
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Valores constantes
@@ -50,7 +81,17 @@
 \DeclareStringOption{authorsex}
 \DeclareStringOption{directorsex}
 \DeclareStringOption{codirectorsex}
+% guia=true  -> muestra las cajas didácticas (qué contar, ejemplos, errores frecuentes...)
+% guia=false -> versión limpia para entregar: desaparecen todas las cajas de ayuda
+\DeclareBoolOption[true]{guia}
+% Licencia de la memoria (Anexo IV de la normativa ETSII):
+%   by | by-sa | by-nd | by-nc | by-nc-sa | by-nc-nd | ninguna
+\DeclareStringOption[by-sa]{licencia}
 \ProcessKeyvalOptions*
+
+% Atajo público para condicionar contenido al modo guía
+\newcommand{\siGuia}[1]{\if@urjc@guia#1\fi}
+\newcommand{\noGuia}[1]{\if@urjc@guia\else#1\fi}
 
 % Variables relacionadas con el curso académico
 \newcommand{\academicyear}{\@urjc@academicyear}
@@ -306,6 +347,7 @@
 %
 \RequirePackage{amsmath}   % Mejoras presentación matemática
 \RequirePackage{mathtools} % Más mejoras de presentación matemática
+\RequirePackage{amssymb}   % Símbolos matemáticos adicionales
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Configuración de figuras y tablas
@@ -396,7 +438,6 @@
     frame=lines,
     xleftmargin=\parindent,
     belowcaptionskip=1\baselineskip,
-    basicstyle=\color{sbase00}\ttfamily,
     keywordstyle=\color{scyan},
     commentstyle=\color{sbase1},
     stringstyle=\color{sblue},
@@ -404,7 +445,32 @@
     identifierstyle=\color{sbase00},
     breaklines=true,
     showstringspaces=false,
-    tabsize=2
+    tabsize=2,
+    columns=fullflexible,
+    keepspaces=true,
+    basicstyle=\color{sbase00}\ttfamily\small,
+}
+
+% Lenguajes adicionales habituales en los TFG
+\lstdefinelanguage{Gherkin}{%
+    morekeywords={Feature,Scenario,Given,When,Then,And,But,Background,Examples,%
+        Característica,Escenario,Antecedentes,Dado,Dada,Cuando,Entonces,Y,Pero,Ejemplos},
+    sensitive=true, morecomment=[l]{\#}, morestring=[b]",
+}
+\lstdefinelanguage{JavaScript}{%
+    morekeywords={async,await,break,case,catch,class,const,continue,default,do,%
+        else,export,extends,false,finally,for,from,function,if,import,in,let,%
+        new,null,return,static,super,switch,this,throw,true,try,typeof,%
+        undefined,var,while,interface,type},
+    sensitive=true, morecomment=[l]{//}, morecomment=[s]{/*}{*/},
+    morestring=[b]', morestring=[b]", morestring=[b]`,
+}
+\lstdefinelanguage{JSON}{%
+    morestring=[b]", sensitive=true, literate={:}{{\textcolor{sorange}{:}}}1,
+}
+\lstdefinelanguage{YAML}{%
+    morekeywords={true,false,null,on}, sensitive=false,
+    morecomment=[l]{\#}, morestring=[b]', morestring=[b]",
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -419,31 +485,146 @@
 \newcommand\conditionalLoL{\iftotallstlistings\lstlistoflistings\fi}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Licencia de la memoria
+% Licencia de la memoria (configurable con la opción 'licencia')
 %
-\RequirePackage[%
-    type={CC},%
-    modifier={by-nc-sa},%
-    version={4.0}%
-]{doclicense}
+\makeatletter
+\ifthenelse{\equal{\@urjc@licencia}{ninguna}}{%
+    \newcommand{\licencia}{%
+        \begin{center}
+            Todos los derechos reservados. No se concede ningún permiso de
+            distribución de esta memoria.
+        \end{center}
+        Maquetada con la plantilla \href{\templaterepository}{\templaterepository}.\\
+    }%
+}{%
+    \edef\@urjc@doclicopts{type={CC},modifier={\@urjc@licencia},version={4.0}}%
+    \expandafter\RequirePackage\expandafter[\@urjc@doclicopts]{doclicense}%
+    \newcommand{\licencia}{%
+        \setlength{\doclicense@hsize}{\linewidth-\doclicense@imagewidth-\doclicense@imagedistance}%
+        \begin{center}
+            \begin{minipage}{\doclicense@hsize}
+                \doclicenseLongText
+            \end{minipage}
+            \hfill
+            \begin{minipage}{\doclicense@imagewidth}\doclicenseImage\end{minipage}
+        \end{center}
+        \vspace{-1.5em}
+        Maquetada con la plantilla \href{\templaterepository}{\templaterepository}.\\
+    }%
+}
+\makeatother
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Cajas de la guía didáctica
+%
+% Todas desaparecen al compilar con la opción guia=false, de modo que la
+% versión final queda limpia sin tener que borrar nada a mano.
+%
+%   guia          ¿Qué hay que contar aquí? (azul)
+%   ejemplo       Fragmento de ejemplo o plantilla de redacción (verde)
+%   consejo       Buenas prácticas, trucos (ámbar)
+%   cuidado       Errores frecuentes detectados por tribunales (rojo)
+%   normativa     Lo que exige la normativa de la ETSII/URJC (granate)
+%   investigacion Adaptación para TFG de investigación (morado)
+%   iagen         Uso de IA generativa / LLM (turquesa)
+%
+\definecolor{guiacolor}{HTML}{1F5F99}
+\definecolor{ejemplocolor}{HTML}{2E7D32}
+\definecolor{consejocolor}{HTML}{B7791F}
+\definecolor{cuidadocolor}{HTML}{C62828}
+\definecolor{normativacolor}{HTML}{7B1E2B}
+\definecolor{investigacioncolor}{HTML}{6A1B9A}
+\definecolor{iagencolor}{HTML}{00796B}
 
+\newtcolorbox{urjccaja}[3]{%
+    enhanced, breakable,
+    colback=#1!5!white, colframe=#1,
+    boxrule=0pt, leftrule=3pt, arc=0pt, outer arc=0pt,
+    left=8pt, right=8pt, top=4pt, bottom=6pt,
+    before skip=0.8em, after skip=1em,
+    fontupper=\small, parbox=false,
+    title={\faIcon{#2}\hspace{0.6em}#3},
+    fonttitle=\sffamily\bfseries\large,
+    coltitle=#1!85!black, colbacktitle=#1!12!white,
+    titlerule=0pt, toptitle=3pt, bottomtitle=1pt,
+}
 
 \makeatletter
-\newcommand{\licencia}{%
-    \setlength{\doclicense@hsize}{\linewidth-\doclicense@imagewidth-\doclicense@imagedistance}%
-    \begin{center}
-        \begin{minipage}{\doclicense@hsize}
-            \ifthenelse{\isempty{\doclicense@hyphenation}}{}{%
-                \@nameuse{\doclicense@hyphenation} 
-            }%
-            \doclicenseLongText Obra derivada de \href{\templaterepository}{\templaterepository}.%
-        \end{minipage}
-        \hfill
-        \begin{minipage}{\doclicense@imagewidth}\doclicenseImage\end{minipage}
-    \end{center}
-    \vspace{-1.5em}
-    Todo cambio respecto a la obra original es responsabilidad exclusiva del presente autor.\\
+\newcommand{\@urjc@nuevacaja}[4]{% nombre, color, icono, título por defecto
+    \NewEnviron{#1}[1][#4]{%
+        \if@urjc@guia
+            \begin{urjccaja}{#2}{#3}{##1}\setlength{\parskip}{0.5em}\BODY\end{urjccaja}%
+        \fi
+    }%
+}
+\@urjc@nuevacaja{guia}{guiacolor}{compass}{Qué contar aquí}
+\@urjc@nuevacaja{ejemplo}{ejemplocolor}{pen-nib}{Ejemplo}
+\@urjc@nuevacaja{consejo}{consejocolor}{lightbulb}{Consejo}
+\@urjc@nuevacaja{cuidado}{cuidadocolor}{exclamation-triangle}{Error frecuente}
+\@urjc@nuevacaja{normativa}{normativacolor}{gavel}{Lo que dice la normativa}
+\@urjc@nuevacaja{investigacion}{investigacioncolor}{flask}{Si tu TFG es de investigación}
+\@urjc@nuevacaja{iagen}{iagencolor}{robot}{IA generativa}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Ficha de historia de usuario
+%
+% \fichaHU{ID}{Título}{Rol}{Sprint}{Prioridad}{Estimación}{Dedicado}{Fecha}
+%         {Descripción (Como..., quiero..., para...)}{Criterios de aceptación}
+%
+\newcommand{\urjcfilaHU}[2]{\textbf{#1} & #2 \\ \hline}
+\makeatletter
+\newcommand{\fichaHU}[2]{%
+    \def\urjcHUid{#1}\def\urjcHUtitulo{#2}\urjc@fichaHUresto
+}
+\newcommand{\urjc@fichaHUresto}[8]{%
+    \begin{table}[htbp]
+        \centering\small
+        \renewcommand{\arraystretch}{1.25}
+        \begin{tabular}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.66\textwidth}|}
+            \hline
+            \cellcolor{schoolcolor}\color{white}\textbf{\urjcHUid} &
+            \cellcolor{schoolcolor}\color{white}\textbf{\urjcHUtitulo} \\ \hline
+            \urjcfilaHU{Rol}{#1}
+            \urjcfilaHU{Sprint}{#2}
+            \urjcfilaHU{Prioridad}{#3}
+            \urjcfilaHU{Estimación}{#4}
+            \urjcfilaHU{Tiempo dedicado}{#5}
+            \urjcfilaHU{Finalización}{#6}
+            \urjcfilaHU{Descripción}{#7}
+            \textbf{Criterios de aceptación} & \vspace{-0.9\baselineskip}
+                \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}#8\end{itemize}
+                \vspace{-0.9\baselineskip}\\ \hline
+        \end{tabular}
+        \caption{Historia de usuario \urjcHUid: \urjcHUtitulo.}
+        \label{hu:\urjcHUid}
+    \end{table}%
+}
+\makeatother
+
+% Marca de trabajo pendiente: se ve siempre (también con guia=false) para
+% que no se olvide nada antes del depósito, y deja aviso en el log.
+\newcommand{\pendiente}[1]{%
+    \PackageWarning{urjc-report}{Pendiente: #1}%
+    \colorbox{yellow!60}{\sffamily\small\textbf{PENDIENTE:} #1}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Contador de extensión del cuerpo de la memoria
+%
+% La normativa ETSII fija 40-60 páginas desde la introducción hasta el
+% final de las conclusiones (sin apéndices). \extensionmemoria imprime la
+% extensión actual (requiere dos compilaciones).
+%
+\makeatletter
+\newcommand{\extensionmemoria}{%
+    \IfRefUndefinedExpandable{urjc:fincuerpo}{??}{\getpagerefnumber{urjc:fincuerpo}}%
+}
+\let\@urjc@oldappendix\appendix
+\newif\if@urjc@apendice
+\renewcommand{\appendix}{%
+    \label{urjc:fincuerpo}\global\@urjc@apendicetrue%
+    \@urjc@oldappendix
 }
 \makeatother
 
@@ -484,11 +665,11 @@
         \parbox[b]{\linewidth}{%
             \normalsize
             \textbf{\ifthenelse{\equal{\authorsex}{m}}{Autor}{Autora}}: \@author\\*[1em]
-            \textbf{\ifthenelse{\equal{\directorsex}{m}}{Director}{Directora}}: \@director\\*[1em]
+            \textbf{\ifthenelse{\equal{\directorsex}{m}}{Tutor}{Tutora}}: \@director\\*[1em]
             \ifthenelse{\equal{\@codirectorsex}{m}}{%
-                \textbf{Codirector}: \@codirector\\*[1em]
+                \textbf{Cotutor}: \@codirector\\*[1em]
             }{\ifthenelse{\equal{\@codirectorsex}{f}}{%
-                \textbf{Codirectora}: \@codirector\\*[1em]
+                \textbf{Cotutora}: \@codirector\\*[1em]
             }{%
                 % No hacer nada si el parámetro no es 'm' ni 'f
             }}
@@ -516,14 +697,16 @@
     \begin{center}
         % Logo URJC color (EPS → PDF vía epstopdf, o PNG de respaldo)
         % Se intenta primero el EPS en color; si no existe, se usa el PNG.
-        \IfFileExists{urjc-report/logos/URJ_logo_Color_POS.eps}{%
-            \includegraphics[width=7cm]{urjc-report/logos/URJ_logo_Color_POS.eps}%
+        % Logo URJC en color. Orden de preferencia: PDF (vectorial, rápido),
+        % EPS (vectorial, requiere epstopdf/ghostscript, p. ej. Overleaf) y,
+        % como último recurso, el PNG del logo de la escuela.
+        \IfFileExists{urjc-report/logos/URJ_logo_Color_POS.pdf}{%
+            \includegraphics[width=7cm]{urjc-report/logos/URJ_logo_Color_POS.pdf}%
         }{%
-            \IfFileExists{urjc-report/logos/URJ_logo_Color_POS.pdf}{%
-                \includegraphics[width=7cm]{urjc-report/logos/URJ_logo_Color_POS.pdf}%
+            \IfFileExists{urjc-report/logos/URJ_logo_Color_POS.eps}{%
+                \includegraphics[width=7cm]{urjc-report/logos/URJ_logo_Color_POS.eps}%
             }{%
-                % Último recurso: logo PNG ya incluido en la plantilla
-                \includegraphics[width=7cm]{urjc-report/logos/logo-urjc}%
+                \includegraphics[width=9cm]{\schoollogo}%
             }%
         }
 
@@ -546,7 +729,9 @@
         \begin{tabular}{rl}
             \textbf{\ifthenelse{\equal{\authorsex}{m}}{Autor}{Autora}:}
                 & \@author \\[1em]
-            \textbf{\ifthenelse{\equal{\directorsex}{m}}{Tutor}{Tutora}:}
+            \textbf{\ifthenelse{\equal{\@codirector}{}}%
+                {\ifthenelse{\equal{\directorsex}{m}}{Tutor}{Tutora}}%
+                {Tutores}:}
                 & \@director
             \ifthenelse{\equal{\@codirectorsex}{m}}{%
                 \\[0.3em] & \@codirector
@@ -609,19 +794,19 @@
             {Autora}%
         }: \@author\\
         \textbf{\ifthenelse{\equal{\directorsex}{m}}%
-            {Director}%
-            {Directora}%
+            {Tutor}%
+            {Tutora}%
         }: \@director
         \ifthenelse{\equal{\@codirectorsex}{m}}{%
-                \\\textbf{Codirector}: \@codirector
+                \\\textbf{Cotutor}: \@codirector
             }{\ifthenelse{\equal{\@codirectorsex}{f}}{%
-                \\\textbf{Codirectora}: \@codirector
+                \\\textbf{Cotutora}: \@codirector
             }{%
                 % No hacer nada si el parámetro no es 'm' ni 'f
             }}
             \ifthenelse{\isundefined{\@githuburl}}{}{%
                     \ifthenelse{\equal{\@githuburl}{}}{}{%
-                       \\\textbf{ GitHub }:    \url{\@githuburl},\\
+                       \\\textbf{Repositorio}: \url{\@githuburl}
                     }%
                 }%
     }
@@ -639,14 +824,14 @@
         % BUG FIX: el "and" tras el director sólo aparece si hay codirector
         % ----------------------------------------------------------------
         \texttt{%
-            @mastersthesis\{citekey,\\
+            @thesis\{citekey,\\
                 title   = \{\@title\},\\
                 author  = \{\@bibauthor~ and \@bibdirector%
                     \ifthenelse{\equal{\@codirectorsex}{m} \OR \equal{\@codirectorsex}{f}}{%
                         ~ and \@bibcodirector%
                     }{}%
                 \},\\
-                school  = \{\schoolname\},\\
+                institution = \{\universityname, \schoolname\},\\
                 year    = \{\the\year\},\\
                 month   = \{\the\month\},\\
                 type    = \{\reporttype\},\\
@@ -668,15 +853,16 @@
 % Agradecimientos
 %
 \makeatletter
-\newcommand{\acknowledgements}[1]{\gdef\@acknowledgements{#1}}%
-\newcommand{\@acknowledgements}{}
+\newcommand{\acknowledgements}[1]{\long\gdef\@acknowledgements{#1}}%
+\def\@acknowledgements{}
+% \ifx (y no \equal) para poder usar \input dentro de \acknowledgements
 \newcommand\makeacknowledgements{{
-    \ifthenelse{\equal{\@acknowledgements}{}}{}{
+    \ifx\@acknowledgements\@empty\else
         \clearpage
         \thispagestyle{empty}
         \chapter*{Agradecimientos}
         \@acknowledgements
-    }
+    \fi
 }}
 \makeatother
 
@@ -703,19 +889,33 @@
 }}
 
 \newcommand\makeabstract{{
-    \clearpage
-    \thispagestyle{empty}
-    \chapter*{Abstract}
-    \@abstracten
+    \@ifundefined{@abstracten}{}{%
+        \clearpage
+        \thispagestyle{empty}
+        \chapter*{Abstract}
+        \@abstracten
 
-    \textbf{Keywords}: \@keywordsen
+        \@ifundefined{@keywordsen}{}{\textbf{Keywords}: \@keywordsen}
+    }%
+}}
+
+% Declaración de uso de IA generativa (art. 1 del reglamento de TFG de la
+% ETSII: el estudiante debe declarar el uso que ha hecho de estas herramientas)
+\newcommand{\declaracionIA}[1]{\gdef\@declaracionIA{#1}}
+\newcommand\makedeclaracionIA{{
+    \@ifundefined{@declaracionIA}{}{%
+        \clearpage
+        \thispagestyle{empty}
+        \chapter*{Declaración de uso de IA generativa}
+        \@declaracionIA
+    }%
 }}
 \makeatother
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Glosario
 %
-\RequirePackage[acronym,section,nowarn]{glossaries}
+\RequirePackage[acronym,section,nowarn,toc]{glossaries}
 % Hacemos que no haya salto de página entre glosario y siglas
 \renewcommand*{\glsclearpage}{}
 \makeglossaries
@@ -753,6 +953,7 @@
     \makeacknowledgements
     \makeresumen
     \makeabstract
+    \makedeclaracionIA
     
     \frontmatter
 
@@ -772,6 +973,7 @@
 %
 \makeatletter
 \AtEndDocument{
+    \if@urjc@apendice\else\label{urjc:fincuerpo}\fi
     \backmatter
 
     \printbibliography

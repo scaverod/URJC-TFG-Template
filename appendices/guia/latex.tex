@@ -1,11 +1,59 @@
-\chapter{Componentes de la plantilla}
-\label{ch:componentes-de-la-plantilla}
+\chapter{Guía rápida de \LaTeX{} con esta plantilla}
+\label{ap:latex}
 
-En este capítulo hablaremos de los componentes principales con los que trabajaremos en nuestra memoria.
+Este apéndice explica cómo está organizada la plantilla, cómo se compila y cómo usar sus componentes: cajas de la guía, figuras, tablas, código, pseudocódigo, ecuaciones, glosario, referencias cruzadas y bibliografía.
 
-\section{Columnas}
+\section{Estructura de ficheros}
 
-TBD
+\begin{itemize}
+    \item \texttt{report.tex}: fichero principal. Aquí se configuran los datos del trabajo, el modo guía, la modalidad (desarrollo o investigación) y la lista de capítulos.
+    \item \texttt{frontmatter/}: resumen, abstract, palabras clave, declaración de uso de IA, agradecimientos y glosario.
+    \item \texttt{chapters/}: capítulos de la modalidad de desarrollo; \texttt{chapters/investigacion/}, los de la modalidad de investigación.
+    \item \texttt{appendices/}: apéndices de la memoria; \texttt{appendices/guia/}, los apéndices de esta guía (solo se imprimen en modo guía).
+    \item \texttt{figures/}: \texttt{capturas/} (imágenes), \texttt{diagramas/} (TikZ y pgfplots) y \texttt{datos/} (CSV y scripts que generan tablas y gráficas).
+    \item \texttt{references.bib}: bibliografía en formato Bib\LaTeX{}, con más de 80 referencias recomendadas ya verificadas.
+    \item \texttt{urjc-report.cls} y \texttt{urjc-report/}: la clase, las fuentes y los logotipos. Si tocas aquí, que sea con mimo.
+    \item \texttt{normativa/}, \texttt{recursos/}, \texttt{ejemplos/}: documentación de apoyo (no forma parte de la memoria).
+\end{itemize}
+
+\section{Cómo compilar}
+
+La plantilla necesita \textbf{XeLaTeX} (por las fuentes) y \textbf{biber} (por la bibliografía).
+\begin{itemize}
+    \item \textbf{Overleaf}: Menú $\rightarrow$ Compilador $\rightarrow$ XeLaTeX. El fichero \texttt{latexmkrc} se encarga del resto, glosario incluido.
+    \item \textbf{En local}: con TeX Live o MiKTeX, ejecuta \texttt{latexmk report.tex} o \texttt{make}. Con \texttt{make todo} se generan también la variante de investigación y la versión sin guía.
+    \item \textbf{GitHub}: cada \textit{push} compila automáticamente las tres variantes con GitHub Actions y deja los PDF como artefactos; al crear una etiqueta \texttt{v*} se publican en una \textit{release}.
+\end{itemize}
+
+\section{Opciones de la clase}
+
+Las opciones se indican en \texttt{\textbackslash documentclass} dentro de \texttt{report.tex}:
+\begin{itemize}
+    \item \texttt{degree}: código del grado (apéndice~\ref{ch:escuelas-y-titulos}).
+    \item \texttt{type}: \texttt{tfg} o \texttt{tfm}.
+    \item \texttt{authorsex}, \texttt{directorsex}: \texttt{m} o \texttt{f}; adaptan «Autor/Autora» y «Tutor/Tutora».
+    \item \texttt{academicyear}: curso académico, que aparece en la portada oficial.
+    \item \texttt{licencia}: \texttt{by}, \texttt{by-sa}, \texttt{by-nd}, \texttt{by-nc}, \texttt{by-nc-sa}, \texttt{by-nc-nd} o \texttt{ninguna}. Debe coincidir con la que acuerdes con tu tutor en el documento del Anexo IV del reglamento.
+    \item \texttt{guia}: \texttt{true} o \texttt{false}. Muestra u oculta las cajas y los apéndices de la guía.
+\end{itemize}
+
+\section{Cajas de la guía}
+
+La plantilla define siete entornos que solo se imprimen en modo guía, de modo que puedes dejarte tus propias notas sin miedo a entregarlas. Todos admiten un título opcional entre corchetes:
+
+\begin{lstlisting}[language={[LaTeX]TeX}, caption={Cajas disponibles en la plantilla.}]
+\begin{guia}[Título opcional] Qué contar aquí \end{guia}
+\begin{ejemplo}     ... \end{ejemplo}
+\begin{consejo}     ... \end{consejo}
+\begin{cuidado}     ... \end{cuidado}        % errores frecuentes
+\begin{normativa}   ... \end{normativa}
+\begin{investigacion} ... \end{investigacion}
+\begin{iagen}       ... \end{iagen}          % IA generativa
+\end{lstlisting}
+
+Dentro de las cajas no se pueden usar entornos «verbatim» como \texttt{lstlisting}. Para marcar algo que falta por hacer usa \texttt{\textbackslash pendiente\{texto\}}: \pendiente{así}. Esta marca aparece \emph{también} con \texttt{guia=false}, para que no se te olvide nada antes del depósito.
+
+Otras órdenes útiles de la clase son \texttt{\textbackslash extensionmemoria}, que imprime el número de páginas del cuerpo de la memoria (ahora mismo, \extensionmemoria), y \texttt{\textbackslash fichaHU}, que genera las fichas de historias de usuario.
 
 \section{Ecuaciones}
 
@@ -107,7 +155,7 @@ Existen muchas formas diferentes de incluir listados de código en una memoria. 
 
 \subsubsection{Código dentro del propio párrafo}
 
-TBD
+Para nombres de ficheros, funciones o variables dentro del texto basta con \texttt{\textbackslash texttt\{...\}}, que produce \texttt{main.py}. Si el fragmento contiene caracteres especiales, \texttt{\textbackslash lstinline} los escribe tal cual: \lstinline|x = {"a": 1}|.
 
 \subsubsection{Bloques de código}
 
@@ -242,9 +290,7 @@ En realidad cada subfigura se trata como una figura normal, pero en relación co
 Las tablas (en realidad \enquote{cuadros}) son una forma muy eficaz de presentar información. En los resultados de casi cualquier trabajo existen cuadros de algún tipo para que los datos se comprendan de un único vistazo (o para que al menos sea más fácil identificarlos.
 
 \notebox{
-    \textbf{¿Por qué ``cuadro'' en lugar de ``tabla''?}
-    
-    Tal y como se indica en el \href{http://www.aq.upm.es/Departamentos/Fisica/agmartin/webpublico/latex/FAQ-CervanTeX/FAQ-CervanTeX-6.html}{FAQ de CervanTex}, \textit{table} (inglés) y \textit{tabla} (español) son falsos amigos; el inglés \textit{table} tiene un sentido más general que el español \textit{tabla}, cuyo uso es únicamente para aquellos cuadros dedicados a la disposición de números (e.g. tabla de multiplicar o tabla de logaritmos).
+    \textbf{¿«Cuadro» o «tabla»?} En rigor, \textit{table} (inglés) y \textit{tabla} (español) son falsos amigos: la RAE reserva «tabla» para disposiciones de números y llama «cuadro» al resto. Aun así, «tabla» es lo más habitual en las memorias de informática, y es lo que usa esta plantilla (opción \texttt{es-tabla} de \texttt{babel}). Elige uno y sé coherente.
 }
 
 Sin embargo, las tablas suelen ser bastante complicadas en \LaTeX, por lo menos para la gente que empieza. Para no escribir demasiado, la respuesta para casi toda maquetación de tabla está en \href{https://www.tablesgenerator.com/}{https://www.tablesgenerator.com/}. En serio, no perdáis el tiempo si no es estrictamente necesario. La maquetáis visualmente, la generáis (con estilo \textit{booktabs}) y a correr.
@@ -275,11 +321,7 @@ En el algoritmo~\ref{alg:AdditionalLouvain} aparece un ejemplo en pseudocódigo.
 
 \section{Enlaces de hipertexto}
 
-TBD
-
-\section{Fórmulas matemáticas}
-
-TBD
+Las direcciones web se escriben con \texttt{\textbackslash url\{...\}} (\url{https://www.urjc.es}) y los enlaces con texto, con \texttt{\textbackslash href\{url\}\{texto\}} (\href{https://www.urjc.es/etsii}{web de la ETSII}). Las referencias cruzadas, citas y entradas del índice son enlaces automáticamente. Si la memoria se va a imprimir, no escondas una URL importante detrás de un texto: escríbela completa o en una nota al pie.
 
 \section{Glosario}
 \label{s:glosario}
@@ -379,9 +421,9 @@ Por cierto, en castellano las siglas \textbf{no incluyen la \enquote{s} al final
     ]{rpg}{RPG}{\textit{Role-Playing Game}}
 \end{lstlisting}
 
-\section{Notas}
+\section{Notas al pie}
 
-TBD
+Las notas al pie se escriben con \texttt{\textbackslash footnote\{...\}}\footnote{Así.}. Úsalas con moderación: para una aclaración secundaria o una URL, nunca para contenido importante. La llamada va pegada a la palabra y, si coincide con un signo de puntuación, delante de él.
 
 \section{Referencias cruzadas}
 \label{s:crossref}

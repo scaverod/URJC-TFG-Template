@@ -1,0 +1,4 @@
+algoritmo,valor,desv,mejores,tiempo
+Referencia (estado del arte),30.7,2.29,16,16.7
+GRASP-C (solo constructivo),35.57,20.27,0,0.76
+GRASP-BL (propuesto),30.07,1.08,23,7.21

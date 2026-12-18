@@ -1,0 +1,126 @@
+\chapter{Diseño e implementación}
+\label{ch:diseno}
+
+\begin{guia}
+    Explica \textbf{cómo} está construido el sistema y \textbf{por qué} así. Es el capítulo donde más se aprecia la complejidad técnica, que es el 35\,\% de la nota. Contenido habitual:
+    \begin{enumerate}
+        \item \textbf{Arquitectura}: un diagrama de alto nivel (el modelo C4~\cite{brown_c4model} es una buena opción) y su explicación.
+        \item \textbf{Decisiones de diseño} relevantes, con las alternativas descartadas y el motivo. El formato ADR~\cite{nygard2011adr} (contexto, decisión, consecuencias) ayuda mucho.
+        \item \textbf{Tecnologías}: tabla con cada tecnología, su función y la justificación de su elección.
+        \item \textbf{Modelo de datos} (entidad-relación, diagrama de clases o esquema NoSQL).
+        \item \textbf{Implementación}: los aspectos más interesantes o difíciles, con fragmentos de código \emph{breves} y comentados, o con pseudocódigo.
+        \item \textbf{Despliegue} e integración continua; aspectos de seguridad y protección de datos.
+    \end{enumerate}
+    Muchas memorias separan Diseño e Implementación en dos capítulos. Hazlo si cada uno tiene suficiente contenido.
+\end{guia}
+
+\begin{cuidado}
+    \begin{itemize}
+        \item Listados de código de varias páginas o capturas de código con fondo negro. Pon solo lo imprescindible, como texto (\texttt{lstlisting}), y enlaza al repositorio para el resto.
+        \item Enumerar tecnologías sin justificarlas: «¿por qué React y no Vue?» es una pregunta segura en la defensa.
+        \item Diagramas de clases ilegibles con cien clases. Divide por módulos o muestra solo el núcleo.
+    \end{itemize}
+\end{cuidado}
+
+\begin{iagen}[Si tu sistema integra un LLM]
+    Documenta: modelo y \textbf{versión exacta} (los modelos de las \glspl{api} cambian y se retiran), parámetros (temperatura, longitud máxima), \textit{prompts} \textbf{versionados en el repositorio}, arquitectura (\acrshort{rag}, agente, herramientas), medidas de seguridad frente al OWASP Top~10 para aplicaciones LLM~\cite{owasp2025llm} (inyección de \textit{prompts}, fuga de información) y transparencia con el usuario (el Reglamento de IA europeo obliga a informar de que se interactúa con una IA~\cite{euaiact2024}). La evaluación va en el capítulo de resultados.
+\end{iagen}
+
+Este capítulo presenta la arquitectura de Brújula, las principales decisiones de diseño, el modelo de datos y los aspectos más relevantes de su implementación, con especial atención al asistente basado en \acrshort{rag}, y termina describiendo el despliegue.
+
+\section{Arquitectura}
+
+Brújula sigue una arquitectura de tres capas con un servicio independiente para el asistente. La figura~\ref{fig:c4} la representa mediante un diagrama de contenedores del modelo C4~\cite{brown_c4model}: una aplicación web de una sola página se comunica con una \gls{api} REST, que gestiona la persistencia y delega las preguntas sobre normativa en el servicio \acrshort{rag}.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{0.95\textwidth}{!}{\input{figures/diagramas/c4-contenedores}}
+    \caption{Diagrama de contenedores (nivel 2 del modelo C4) de Brújula. Elaboración propia.}
+    \label{fig:c4}
+\end{figure}
+
+\section{Decisiones de diseño}
+
+Las decisiones de arquitectura se registraron en el repositorio con el formato ADR~\cite{nygard2011adr}. La más relevante fue aislar el asistente en un servicio propio:
+
+\begin{ejemplo}[Ejemplo de ADR resumido]
+    \textbf{ADR-003. Servicio independiente para el asistente.}
+    \textit{Contexto}: el proveedor y el modelo de lenguaje pueden cambiar varias veces durante el proyecto y su latencia es muy superior a la del resto de la \gls{api}.
+    \textit{Decisión}: implementar el asistente como un servicio separado con una interfaz propia, que encapsula el proveedor del \gls{llm}.
+    \textit{Consecuencias}: cambiar de modelo solo afecta a un módulo (objetivo OE3); a cambio, hay un servicio más que desplegar y monitorizar.
+\end{ejemplo}
+
+Se escogió PostgreSQL con la extensión \texttt{pgvector} en lugar de una base de datos vectorial específica porque el volumen de documentos es pequeño (unos 300 fragmentos) y así se evita mantener dos sistemas de almacenamiento.
+
+\section{Tecnologías}
+
+La tabla~\ref{tab:tecnologias} resume las tecnologías empleadas y el motivo de su elección.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Tecnologías empleadas y justificación.}
+    \label{tab:tecnologias}
+    \begin{tabularx}{\textwidth}{@{}llX@{}}
+        \toprule
+        \textbf{Capa} & \textbf{Tecnología} & \textbf{Justificación} \\
+        \midrule
+        Interfaz       & React + TypeScript & Tipado estático y ecosistema maduro de componentes accesibles. \\
+        \gls{api}      & Python + FastAPI    & Documentación OpenAPI automática; mismo lenguaje que el servicio \acrshort{rag}. \\
+        Persistencia   & PostgreSQL + pgvector & Datos relacionales y vectores en un único sistema. \\
+        Asistente      & \gls{llm} vía \gls{api} & Calidad de respuesta suficiente sin infraestructura de GPU propia. \\
+        Despliegue     & Docker Compose + GitHub Actions & Entorno reproducible y despliegue automático. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Modelo de datos}
+
+La figura~\ref{fig:modelo-datos} muestra el modelo de datos. Cada \gls{tfg} pertenece a un estudiante y tiene uno o dos tutores, se divide en \textit{sprints} que agrupan historias de usuario y acumula entregas y reuniones.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{\input{figures/diagramas/modelo-datos}}
+    \caption{Modelo de datos de Brújula. Elaboración propia.}
+    \label{fig:modelo-datos}
+\end{figure}
+
+\section{Implementación del asistente}
+
+El asistente funciona en dos fases (figura~\ref{fig:rag}). En la fase de indexación, que se ejecuta cada vez que el coordinador publica una versión nueva de la normativa, los documentos se trocean por artículos y se calcula el \gls{embedding} de cada fragmento. En la fase de consulta se recuperan los cinco fragmentos más similares a la pregunta y se entregan al \gls{llm} con la instrucción de responder \emph{solo} con esa información y citar el artículo.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{\input{figures/diagramas/rag}}
+    \caption{Funcionamiento del asistente de normativa basado en \acrshort{rag}. Elaboración propia.}
+    \label{fig:rag}
+\end{figure}
+
+El listado~\ref{lst:rag} muestra la función principal del servicio. Las instrucciones al modelo (\textit{prompt}) se guardan en un fichero versionado del repositorio, de modo que cada cambio queda registrado y puede relacionarse con los resultados de la evaluación.
+
+\begin{lstlisting}[language=Python, caption={Función de respuesta del servicio RAG (simplificada).}, label={lst:rag}]
+def responder(pregunta: str, k: int = 5) -> Respuesta:
+    """Responde usando solo la normativa indexada."""
+    vector = embedder.codificar(pregunta)
+    fragmentos = indice.buscar(vector, k=k)
+    if not fragmentos or fragmentos[0].similitud < UMBRAL:
+        return Respuesta.fuera_de_ambito()
+    # Plantilla versionada en prompts/asistente_v4.txt
+    prompt = PLANTILLA.format(contexto=formatear(fragmentos),
+                              pregunta=pregunta)
+    texto = llm.generar(prompt, temperatura=0.0)
+    fuentes = [f.articulo for f in fragmentos]
+    return Respuesta(texto=texto, fuentes=fuentes)
+\end{lstlisting}
+
+\begin{consejo}[Código en la memoria]
+    Fíjate en que el listado está simplificado, tiene pie y numeración, y se comenta en el texto. Para incluir código directamente desde un fichero del repositorio usa \texttt{\textbackslash lstinputlisting} con \texttt{firstline} y \texttt{lastline} (apéndice de \LaTeX{} de esta guía).
+\end{consejo}
+
+\section{Seguridad y protección de datos}
+
+Para cumplir el \gls{rgpd}~\cite{rgpd2016} y la LOPDGDD~\cite{lopdgdd2018}, la aplicación aplica el principio de minimización: solo almacena el nombre, el correo institucional y el rol de cada usuario. Las preguntas al asistente se envían al proveedor del \gls{llm} sin datos identificativos. Frente a la inyección de \textit{prompts}~\cite{owasp2025llm}, el asistente no tiene acceso a herramientas ni a datos de usuarios, solo a la normativa pública, lo que limita el impacto de un ataque. La interfaz informa de forma visible de que las respuestas las genera una \gls{ia} (figura~\ref{fig:asistente}).
+
+\section{Despliegue e integración continua}
+
+La aplicación se despliega con Docker Compose en un servidor virtual. Cada \textit{push} a la rama principal lanza un flujo de GitHub Actions que ejecuta el análisis estático y las pruebas, construye las imágenes y, si todo es correcto, las despliega~\cite{humble2010continuous}. Las instrucciones completas para reproducir el despliegue están en el apéndice~\ref{ap:despliegue}.

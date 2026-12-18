@@ -1,0 +1,46 @@
+\chapter{Propuesta algorítmica}
+\label{ch:inv-propuesta}
+
+\begin{guia}
+    Describe tu método con el detalle suficiente para que otra persona pueda \textbf{reimplementarlo}: representación de la solución, cada componente con su \textbf{pseudocódigo}, su complejidad computacional y las decisiones de implementación relevantes (estructuras de datos, evaluación incremental). Justifica por qué has elegido esta metaheurística y no otra: el tribunal lo preguntará.
+\end{guia}
+
+\begin{cuidado}
+    \textbf{«¿Cómo sabes que la función objetivo está bien calculada?»} Explica cómo validaste la implementación: pruebas unitarias con instancias pequeñas resueltas a mano, comparación con un evaluador de referencia, comprobación de la evaluación incremental frente a la completa.
+\end{cuidado}
+
+Este capítulo describe el método \gls{grasp} propuesto para el \gls{cmp}: el esquema general, la fase constructiva, la búsqueda local y los aspectos de implementación que permiten evaluar los movimientos de forma eficiente.
+
+\section{Esquema general}
+
+\gls{grasp}~\cite{feo1995grasp} es una metaheurística multiarranque en la que cada iteración consta de dos fases: una construcción voraz aleatorizada, que genera una solución diversa y de buena calidad, y una búsqueda local, que la mejora hasta alcanzar un óptimo local. El algoritmo~\ref{alg:grasp} muestra el esquema.
+
+\begin{algorithm}[htbp]
+    \caption{Esquema GRASP para el \gls{cmp}.}
+    \label{alg:grasp}
+    \begin{algorithmic}[1]
+        \REQUIRE grafo $G=(V,E)$, parámetro $\alpha \in [0,1]$, tiempo máximo $t_{\max}$
+        \ENSURE mejor ordenación encontrada $\pi^*$
+        \STATE $\pi^* \leftarrow \emptyset$, \quad $\mathrm{CW}(\pi^*) \leftarrow \infty$
+        \WHILE{tiempo transcurrido $< t_{\max}$}
+            \STATE $\pi \leftarrow \textsc{Construir}(G, \alpha)$
+            \STATE $\pi \leftarrow \textsc{BúsquedaLocal}(G, \pi)$
+            \IF{$\mathrm{CW}(\pi) < \mathrm{CW}(\pi^*)$}
+                \STATE $\pi^* \leftarrow \pi$
+            \ENDIF
+        \ENDWHILE
+        \RETURN $\pi^*$
+    \end{algorithmic}
+\end{algorithm}
+
+\section{Fase constructiva}
+
+El método constructivo coloca los vértices de izquierda a derecha. En cada paso evalúa, para cada vértice no colocado, cuántas aristas quedarían abiertas si se colocase a continuación, y forma una lista restringida de candidatos con los vértices cuyo valor no supera $g_{\min} + \alpha (g_{\max} - g_{\min})$. El siguiente vértice se elige al azar dentro de esa lista. Con $\alpha = 0$ el método es completamente voraz y con $\alpha = 1$, completamente aleatorio. Su complejidad es $O(n^2 + m)$.
+
+\section{Búsqueda local}
+
+La búsqueda local explora el vecindario de \textbf{inserción}: extraer un vértice de su posición e insertarlo en otra. El vecindario tiene $O(n^2)$ soluciones vecinas y evaluar cada una desde cero cuesta $O(m)$. La implementación mantiene el vector de cortes y actualiza solo las posiciones afectadas por cada movimiento, lo que reduce el coste de explorar todas las inserciones de un vértice a $O(n + \mathrm{grado}(v))$. Se sigue una estrategia de primera mejora.
+
+\section{Implementación y validación}
+
+Los algoritmos se han implementado en Java~21. La corrección de la función objetivo y de la evaluación incremental se ha verificado con 48 pruebas unitarias, que incluyen grafos pequeños resueltos a mano y una comprobación sistemática de que, tras cada movimiento, la evaluación incremental coincide con el cálculo completo.

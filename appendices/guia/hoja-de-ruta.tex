@@ -1,0 +1,99 @@
+\chapter{Hoja de ruta del TFG en la ETSII}
+\label{ap:hoja-de-ruta}
+
+Este apéndice resume, en orden cronológico, todo lo que tienes que hacer desde que eliges el tema hasta que recibes la nota, con referencia a los artículos del reglamento de TFG de la ETSII~\cite{etsii2026normativatfg} y del Reglamento Marco de la URJC~\cite{urjc2023reglamentomarco}. Las copias de ambos documentos están en la carpeta \texttt{normativa/} de la plantilla.
+
+\begin{cuidado}[Comprueba siempre la versión vigente]
+    La normativa cambia casi todos los cursos. Este resumen se basa en el reglamento aprobado en Junta de Escuela el 16 de enero de 2026 y señala las novedades del \textbf{borrador de septiembre de 2026}, que podría estar ya en vigor cuando leas esto. Consulta el tablón de la web de la ETSII y, ante cualquier duda, a tu tutor o a la coordinación de tu grado. La normativa manda sobre esta guía.
+\end{cuidado}
+
+\section{Las fases del TFG}
+
+La figura~\ref{fig:hoja-de-ruta} resume el recorrido completo.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{\input{figures/diagramas/hoja-de-ruta}}
+    \caption{Hoja de ruta del TFG en la ETSII.}
+    \label{fig:hoja-de-ruta}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Elegir tema y tutor}. Hay una oferta de temas en la plataforma de TFG (\url{https://gestion2.urjc.es/tfg}), pero también puedes proponer el tuyo a un docente. Habla con varios, pregunta cómo trabajan y elige un tema que te motive y que permita demostrar las competencias de tu grado.
+    \item \textbf{Acuerdo de tutela} (art.~4). Lo formaliza el docente en la plataforma y lo valida la Unidad de TFG. Tiene una validez de dos cursos y se puede renovar. El tutor debe ser docente de la ETSII; puede haber un cotutor (art.~5).
+    \item \textbf{Matrícula} (art.~3). Hay que matricular todos los créditos que te falten. La matrícula del TFG tiene una vigencia de dos cursos.
+    \item \textbf{Desarrollo}. Acordad desde el principio la metodología, la frecuencia de las reuniones, el repositorio y \textbf{el uso permitido de IA generativa} (véase el apéndice~\ref{ap:ia-generativa}). Escribe la memoria a la vez que desarrollas, no al final.
+    \item \textbf{Requisitos para defender} (art.~7). Puedes tener como máximo dos asignaturas pendientes además del TFG (pueden ser las prácticas externas y el reconocimiento de créditos).
+    \item \textbf{Depósito} (art.~8 y Anexo III). Subes a la plataforma la memoria y el código con las bibliotecas necesarias. El tutor \textbf{debe} generar un informe antiplagio antes de autorizar la defensa; puede pedirte una nueva versión (como máximo se generan dos informes), denegar la defensa o autorizarla proponiendo el tribunal. Junto a la memoria se sube el documento de \textbf{licencias} (Anexo IV).
+    \item \textbf{Tribunal} (arts.~9--10). Tres titulares y un suplente, al menos dos con docencia en la ETSII. Lo propone el tutor y lo valida la coordinación del grado.
+    \item \textbf{Defensa} (arts.~6 y~11). Pública y presencial: \textbf{15 minutos como máximo} de exposición y después las preguntas del tribunal (apéndice~\ref{ap:defensa}).
+    \item \textbf{Calificación} (arts.~12--14). El tribunal rellena la rúbrica y el acta en la plataforma. Puedes solicitar la revisión y, después, reclamar. La matrícula de honor requiere un 10 y la resuelve la Comisión de TFG.
+\end{enumerate}
+
+\begin{normativa}[Calendario de defensas (art.~6)]
+    En la ETSII el periodo de defensa es \textbf{continuo}: puedes defender en cualquier momento del curso en que cumplas los requisitos, con fecha límite en torno a la tercera semana de julio. Además hay al menos dos convocatorias de \textbf{tribunales grupales} con fecha fija (febrero y primera quincena de julio), cuyas fechas límite de depósito se publican en el tablón de la ETSII. Si quieres defender en un tribunal grupal, tu tutor debe avisar a la coordinación con dos semanas de antelación.
+\end{normativa}
+
+\section{Requisitos formales de la memoria}
+
+\begin{normativa}[Art.~16: formato de la memoria]
+    \textbf{Partes obligatorias}: portada (Anexo~I; Anexo~II para TFG colectivos), resumen (una página), palabras clave, índices, introducción y bibliografía.
+
+    \textbf{Partes recomendadas}: objetivos (con la descripción del problema, el estudio de alternativas y la metodología), descripción informática (especificación, diseño, implementación y pruebas), experimentos o validación, conclusiones (logros y trabajo futuro) y apéndices.
+
+    \textbf{Extensión}: \textbf{entre 40 y 60 páginas}, contadas desde la introducción y sin incluir los apéndices. Hasta 100 páginas en el Grado en Diseño y Desarrollo de Videojuegos (borrador de septiembre de 2026). No hay excepción para los TFG colectivos.
+
+    \textbf{Formato}: DIN A4 y legible (por ejemplo, márgenes de 2,5\,cm, letra de 12 puntos e interlineado de 1,5). Se recomienda usar la plantilla \LaTeX{}.
+\end{normativa}
+
+Esta plantilla cumple los requisitos de formato y genera la portada oficial del Anexo~I. Con la orden \texttt{\textbackslash extensionmemoria} puedes comprobar en todo momento la extensión del cuerpo: ahora mismo es de \textbf{\extensionmemoria{} páginas} (con las cajas de la guía, que no estarán en la versión final).
+
+\section{Licencias del código y de la memoria}
+
+Tú y tu tutor debéis acordar los permisos de distribución de la memoria y del software (art.~8 y Anexo~IV). Las opciones del reglamento son:
+\begin{itemize}
+    \item \textbf{Memoria}: CC BY 4.0, CC BY-SA 4.0, CC BY-ND 4.0, otra (adjuntando su texto) o ninguna. Se configura con la opción \texttt{licencia} de la clase.
+    \item \textbf{Software}: MIT, Apache 2.0, GPLv3, otra o ninguna. Añade el fichero \texttt{LICENSE} al repositorio.
+\end{itemize}
+Si eliges una licencia libre, debe aparecer claramente en la memoria y en el código. Revisa además las licencias de las bibliotecas, imágenes, datos y modelos de terceros que uses: el tribunal pregunta por ellas.
+
+\section{Casos especiales}
+
+\begin{itemize}
+    \item \textbf{TFG colectivo} (arts.~5 y~8): hasta tres estudiantes, con autorización previa de la Comisión. Cada estudiante entrega una memoria \textbf{individual y diferente} con un apéndice que recoge el informe de viabilidad presentado a la Comisión, donde se indica la contribución de cada uno. Las defensas son individuales.
+    \item \textbf{Doble grado} (art.~8): dos TFG originales, con dos memorias y dos defensas. Pueden tratar el mismo tema desde perspectivas distintas; por ejemplo, un enfoque heurístico en el grado de Ingeniería del Software y un enfoque exacto en el de Matemáticas.
+    \item \textbf{TFG en empresa}: lo autoriza la Comisión. Si coincide con las prácticas externas, cada asignatura debe tener un contenido propio. Cuidado con la confidencialidad: acuérdala por escrito antes de empezar.
+    \item \textbf{Movilidad} (art.~15): el acuerdo de estudios debe incluir al menos 30 ECTS por cuatrimestre.
+\end{itemize}
+
+\section{Ética e integridad}
+
+\begin{normativa}[Art.~1: integridad académica]
+    El plagio, las cooperaciones ilegítimas, la copia de textos sin citar, la invención o falsificación de datos, información o citas y cualquier otra conducta fraudulenta suponen automáticamente un \textbf{suspenso con un cero}.
+
+    Sobre la IA generativa, el reglamento de enero de 2026 consideraba fraude «el uso de algoritmos basados en inteligencia artificial para generar cualquier parte del TFG». El \textbf{borrador de septiembre de 2026} sustituye esa prohibición general por otro criterio: el tutor decide si se permite y especifica cómo; el estudiante debe comprender y revisar su trabajo y \textbf{declarar el uso} que ha hecho. Comprueba qué versión está vigente.
+\end{normativa}
+
+Si tu trabajo usa datos personales (encuestas, pruebas con usuarios, datos reales), aplica el \gls{rgpd}~\cite{rgpd2016} y la LOPDGDD~\cite{lopdgdd2018}: informa a los participantes, recoge su consentimiento, minimiza y anonimiza los datos. Usa también lenguaje igualitario, siguiendo las recomendaciones de la carpeta \texttt{normativa/}~\cite{igualdad2024lenguaje}.
+
+\section{Lista de comprobación antes del depósito}
+
+\begin{consejo}[Antes de subir la memoria]
+    \begin{itemize}
+        \item[$\square$] Compilada con \texttt{guia=false}, sin cajas de la guía ni marcas \texttt{\textbackslash pendiente}.
+        \item[$\square$] Portada oficial con el grado, el curso académico, el título, la autoría y la tutela correctos.
+        \item[$\square$] Resumen de una página como máximo, \emph{con resultados}, y palabras clave. Abstract coherente con el resumen.
+        \item[$\square$] Entre 40 y 60 páginas desde la introducción hasta el final de las conclusiones.
+        \item[$\square$] Todos los capítulos y secciones empiezan con un párrafo introductorio.
+        \item[$\square$] Cada objetivo se retoma en las conclusiones con su grado de cumplimiento.
+        \item[$\square$] Todas las figuras y tablas se citan en el texto, tienen pie y, si no son propias, su fuente.
+        \item[$\square$] Términos en otros idiomas en cursiva, siempre igual. Siglas definidas la primera vez (\texttt{\textbackslash gls}).
+        \item[$\square$] Bibliografía con un único estilo, sin entradas incompletas, y todas las referencias leídas y verificadas.
+        \item[$\square$] Ninguna referencia «??» ni cita «[?]» en el PDF (busca \texttt{??} con el buscador del visor).
+        \item[$\square$] Declaración y registro de uso de IA generativa, según lo acordado con el tutor.
+        \item[$\square$] Licencia de la memoria y del código, y documento del Anexo~IV firmado.
+        \item[$\square$] Repositorio accesible (pruébalo desde una ventana de incógnito) con su README y su LICENSE.
+        \item[$\square$] El código, con sus dependencias, preparado para subirlo a la plataforma.
+        \item[$\square$] Una última lectura completa en papel o en voz alta: se detectan muchas más erratas.
+    \end{itemize}
+\end{consejo}

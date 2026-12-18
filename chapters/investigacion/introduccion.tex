@@ -1,0 +1,70 @@
+\chapter{Introducción}
+\label{ch:inv-introduccion}
+
+\begin{guia}[Modalidad de investigación]
+    Estás viendo la \textbf{variante de investigación} de la plantilla (\texttt{\textbackslash modalidadTFG = investigacion}). Su ejemplo es un TFG de optimización con metaheurísticas, pero la estructura sirve para cualquier trabajo que \textbf{genere conocimiento y lo contraste empíricamente}: comparar algoritmos o modelos de aprendizaje automático, evaluar una técnica de ingeniería del software, replicar un estudio\ldots{} Estructura:
+    \begin{enumerate}
+        \item \textbf{Introducción}: contexto, motivación, preguntas de investigación o hipótesis, objetivos y metodología de investigación.
+        \item \textbf{Estado del arte}: definición formal del problema y revisión de la literatura.
+        \item \textbf{Propuesta}: el algoritmo, modelo o artefacto, con pseudocódigo y complejidad.
+        \item \textbf{Experimentación}: diseño experimental, resultados, tests estadísticos, discusión y amenazas a la validez.
+        \item \textbf{Conclusiones}: respuesta a cada pregunta o hipótesis, difusión y trabajo futuro.
+    \end{enumerate}
+    Los TFG de investigación también son trabajos de ingeniería: el tribunal preguntará cómo organizaste el trabajo, cómo controlaste las versiones y cómo validaste la implementación.
+\end{guia}
+
+\begin{normativa}
+    La normativa es la misma para todos los TFG: 40--60 páginas desde la introducción, resumen de una página y las mismas partes obligatorias. Entre las partes recomendadas, «Experimentos / validación» ocupa aquí el papel central~\cite{etsii2026normativatfg}.
+\end{normativa}
+
+Este capítulo presenta el problema abordado, la motivación del trabajo, las hipótesis de investigación, los objetivos y la metodología seguida, y describe la estructura de la memoria.
+
+\section{Contexto y motivación}
+
+Muchos problemas prácticos consisten en ordenar elementos de forma que se minimice algún coste: colocar los componentes de un circuito integrado para reducir el cableado, ordenar las capas de una red neuronal para ejecutarla en hardware específico o dibujar un grafo con el menor número de cruces. El \gls{cmp} es uno de estos problemas: dado un grafo, se busca la ordenación de sus vértices sobre una línea que minimiza el número máximo de aristas que atraviesan cualquier punto entre dos vértices consecutivos~\cite{marti2013cutwidth}.
+
+El problema es NP-difícil, por lo que los métodos exactos solo resuelven en tiempos razonables grafos de pocas decenas de vértices~\cite{marti2013cutwidth}. Para instancias mayores se recurre a \glspl{metaheuristica}, que no garantizan el óptimo pero encuentran soluciones de alta calidad en poco tiempo. Entre ellas, el método \gls{grasp}~\cite{feo1995grasp} destaca por su sencillez y por la facilidad con la que incorpora conocimiento del problema.
+
+\section{Hipótesis y preguntas de investigación}
+
+\begin{guia}[Preguntas e hipótesis]
+    Una buena pregunta de investigación es concreta y respondible con los experimentos que vas a hacer. Una hipótesis es una respuesta tentativa que los experimentos pueden \emph{refutar}. Escríbelas antes de experimentar y respóndelas una a una en las conclusiones.
+\end{guia}
+
+El trabajo parte de la siguiente hipótesis general: \textit{un procedimiento \gls{grasp} con una búsqueda local basada en movimientos de inserción eficientes obtiene soluciones de mejor calidad que el estado del arte para el \gls{cmp} en tiempos de cómputo comparables}. De ella se derivan dos preguntas de investigación:
+
+\begin{description}
+    \item[PI1.] ¿Qué contribución tiene cada componente del método (fase constructiva y búsqueda local) a la calidad de las soluciones?
+    \item[PI2.] ¿Mejora el método propuesto al algoritmo de referencia de forma estadísticamente significativa?
+\end{description}
+
+\section{Objetivos}
+
+El objetivo general es \textbf{diseñar, implementar y evaluar experimentalmente un algoritmo \gls{grasp} para el \gls{cmp}}. Los objetivos específicos son:
+
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=*]
+    \item Revisar la literatura sobre el \gls{cmp} e identificar el algoritmo de referencia.
+    \item Diseñar un método constructivo voraz aleatorizado y una búsqueda local eficiente.
+    \item Implementar los algoritmos y validar la corrección de la función objetivo mediante pruebas automatizadas.
+    \item Ajustar los parámetros con un procedimiento automático sobre instancias distintas de las de evaluación.
+    \item Comparar el método con el estado del arte mediante tests estadísticos no paramétricos.
+\end{enumerate}
+
+\section{Metodología}
+
+El trabajo combina el método científico, que guía la investigación, con una adaptación de Scrum, que organiza las tareas. Cada vuelta del ciclo de la figura~\ref{fig:metodo-cientifico} (observación, pregunta, hipótesis, diseño del experimento, experimentación y conclusión) se ha desarrollado en uno o varios \textit{sprints} de dos semanas, revisados con el tutor. La \textit{definición de terminado} de un \textit{sprint} incluía que los resultados fueran reproducibles a partir de un \textit{script} versionado en el repositorio.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/diagramas/metodo-cientifico}
+    \caption{Ciclo del método científico seguido en el trabajo. Elaboración propia.}
+    \label{fig:metodo-cientifico}
+\end{figure}
+
+\begin{investigacion}[Otros métodos de investigación]
+    El método científico «clásico» encaja en trabajos algorítmicos. Si tu TFG construye y evalúa un artefacto (una herramienta, un modelo), el marco natural es \textit{Design Science Research}~\cite{hevner2004design,peffers2007design,wieringa2014design}. Si compara técnicas con personas, es un experimento~\cite{wohlin2024experimentation}; si estudia una organización real, un estudio de caso~\cite{runeson2009guidelines}. Los ACM SIGSOFT Empirical Standards~\cite{ralph2021empirical} ofrecen listas de comprobación para cada método.
+\end{investigacion}
+
+\section{Estructura de la memoria}
+
+El capítulo~\ref{ch:inv-estado-arte} define formalmente el problema y revisa la literatura. El capítulo~\ref{ch:inv-propuesta} describe los algoritmos propuestos. El capítulo~\ref{ch:inv-experimentacion} presenta el diseño experimental, los resultados y su análisis estadístico. El capítulo~\ref{ch:inv-conclusiones} responde a las preguntas de investigación y propone líneas futuras. El apéndice~\ref{ap:resultados-instancia} recoge los resultados por instancia y el apéndice~\ref{ap:registro-ia}, el registro de uso de \gls{ia} generativa.

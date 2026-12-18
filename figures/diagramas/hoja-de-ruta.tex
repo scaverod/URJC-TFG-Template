@@ -1,0 +1,18 @@
+% Hoja de ruta del TFG en la ETSII (guía)
+\begin{tikzpicture}[
+    hito/.style={circle, fill=schoolcolor, minimum size=7pt, inner sep=0pt},
+    txt/.style={font=\scriptsize, align=center, text width=2.3cm}]
+    \draw[line width=3pt, gray!40] (0,0) -- (15.6,0);
+    \foreach \x/\arriba/\abajo [count=\i] in {
+        0/{\textbf{1. Tema}\\elegir y hablar\\con el tutor}/{oferta en\\gestion2.urjc.es/tfg},
+        2.6/{\textbf{2. Acuerdo}\\de tutela}/{lo formaliza\\el docente (art.~4)},
+        5.2/{\textbf{3. Matrícula}}/{todos los créditos\\restantes (art.~3)},
+        7.8/{\textbf{4. Desarrollo}\\\textit{sprints} +\\memoria}/{reuniones\\periódicas},
+        10.4/{\textbf{5. Depósito}\\memoria + código}/{antiplagio y\\autorización (Anexo III)},
+        13/{\textbf{6. Defensa}\\presencial}/{15 min + preguntas\\(art.~11)},
+        15.6/{\textbf{7. Nota}\\y revisión}/{rúbrica y acta\\(art.~12--14)}} {
+        \node[hito] at (\x,0) {};
+        \node[txt, above=4pt] at (\x,0.1) {\arriba};
+        \node[txt, below=4pt, text=gray!70!black] at (\x,-0.1) {\abajo};
+    }
+\end{tikzpicture}

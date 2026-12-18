@@ -1,0 +1,31 @@
+% Diagrama C4 de nivel 2 (contenedores). Convención: personas arriba,
+% contenedores del sistema dentro del recuadro, sistemas externos en gris.
+\begin{tikzpicture}[
+    person/.style={draw, rounded corners=6pt, fill=schoolcolor!85!black, text=white, align=center, font=\scriptsize, minimum width=2.6cm, minimum height=1.1cm},
+    cont/.style={draw, rounded corners=3pt, fill=guiacolor!85!black, text=white, align=center, font=\scriptsize, minimum width=3.2cm, minimum height=1.3cm},
+    db/.style={cylinder, shape border rotate=90, aspect=0.15, draw, fill=guiacolor!85!black, text=white, align=center, font=\scriptsize, minimum width=2.8cm, minimum height=1.4cm},
+    ext/.style={draw, rounded corners=3pt, fill=gray!55, text=white, align=center, font=\scriptsize, minimum width=3cm, minimum height=1.2cm},
+    arr/.style={-{Stealth[length=2mm]}, thick, gray!70!black},
+    lab/.style={font=\tiny, align=center, fill=white, inner sep=1pt}]
+    \node[person] (est) at (0,4.2) {\textbf{Estudiante}\\{[Persona]}};
+    \node[person] (tut) at (5,4.2) {\textbf{Tutor/a}\\{[Persona]}};
+    \node[cont] (spa) at (2.5,2.1)  {\textbf{Aplicación web}\\{[React + TypeScript]}\\Interfaz de usuario};
+    \node[cont] (api) at (2.5,-0.4) {\textbf{API}\\{[Python, FastAPI]}\\Lógica de negocio};
+    \node[db]   (pg)  at (-0.6,-3.2) {\textbf{Base de datos}\\{[PostgreSQL]}};
+    \node[db]   (vec) at (3.4,-3.2) {\textbf{Índice vectorial}\\{[pgvector]}};
+    \node[cont] (rag) at (7.4,-0.4) {\textbf{Servicio RAG}\\{[Python]}\\Recupera y genera};
+    \node[ext]  (llm) at (7.4,-3.2) {\textbf{Proveedor LLM}\\{[API externa]}};
+    \node[ext]  (mail) at (-5.0,-0.4) {\textbf{Servidor de correo}\\{[SMTP URJC]}};
+    \begin{scope}[on background layer]
+        \node[draw, dashed, thick, rounded corners, fit=(spa)(api)(pg)(vec)(rag), inner sep=10pt,
+              label={[font=\scriptsize\bfseries, anchor=north west]north west:Brújula [sistema]}] {};
+    \end{scope}
+    \draw[arr] (est) -- node[lab]{Usa\\{[HTTPS]}} (spa);
+    \draw[arr] (tut) -- node[lab]{Usa\\{[HTTPS]}} (spa);
+    \draw[arr] (spa) -- node[lab]{Llama a\\{[JSON/HTTPS]}} (api);
+    \draw[arr] (api) -- node[lab]{Lee/escribe\\{[SQL]}} (pg);
+    \draw[arr] (api) -- node[lab]{Pregunta} (rag);
+    \draw[arr] (rag) -- node[lab]{Busca\\similares} (vec);
+    \draw[arr] (rag) -- node[lab]{Genera\\{[HTTPS]}} (llm);
+    \draw[arr] (api) -- node[lab]{Envía\\avisos} (mail);
+\end{tikzpicture}

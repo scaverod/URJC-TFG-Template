@@ -1,0 +1,46 @@
+name: Compilar memoria
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar las tres variantes con XeLaTeX + biber + makeglossaries
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            report.tex
+            variante-investigacion.tex
+            variante-sin-guia.tex
+          latexmk_use_xelatex: true
+          args: -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Renombrar PDFs
+        run: |
+          mkdir -p pdf
+          cp report.pdf                 pdf/memoria-guia-desarrollo.pdf
+          cp variante-investigacion.pdf pdf/memoria-guia-investigacion.pdf
+          cp variante-sin-guia.pdf      pdf/memoria-ejemplo-sin-guia.pdf
+
+      - name: Subir PDFs como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: memorias-pdf
+          path: pdf/*.pdf
+
+      - name: Publicar Release (solo en tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: pdf/*.pdf

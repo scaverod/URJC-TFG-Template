@@ -1,0 +1,29 @@
+\chapter{Resultados por instancia}
+\label{ap:resultados-instancia}
+
+\begin{guia}
+    Las tablas completas por instancia van a un apéndice: en el cuerpo de la memoria basta con el resumen. Generarlas desde el CSV de resultados garantiza que coinciden con lo que dice el texto. Usa siempre el mismo número de decimales y alinea los números a la derecha.
+\end{guia}
+
+La tabla~\ref{tab:por-instancia} muestra, para cada instancia de evaluación, su número de vértices y aristas, el mejor valor conocido y el valor obtenido por el algoritmo de referencia y por GRASP-BL, junto con sus tiempos de ejecución en segundos (datos ilustrativos).
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \caption{Resultados por instancia (datos ilustrativos).}
+    \label{tab:por-instancia}
+    \pgfplotstabletypeset[
+        col sep=comma, string type,
+        columns={instancia,n,m,mejor,ref,grasp_bl,t_ref,t_bl},
+        columns/instancia/.style={column name=\textbf{Instancia}, column type=l},
+        columns/n/.style={column name=$n$, column type=r},
+        columns/m/.style={column name=$m$, column type=r},
+        columns/mejor/.style={column name=\textbf{Mejor}, column type=r},
+        columns/ref/.style={column name=\textbf{Ref.}, column type=r},
+        columns/grasp_bl/.style={column name=\textbf{GRASP-BL}, column type=r},
+        columns/t_ref/.style={column name=$t_{\mathrm{ref}}$, column type=r},
+        columns/t_bl/.style={column name=$t_{\mathrm{BL}}$, column type=r},
+        every head row/.style={before row=\toprule, after row=\midrule},
+        every last row/.style={after row=\bottomrule},
+    ]{figures/datos/resultados-por-instancia.csv}
+\end{table}

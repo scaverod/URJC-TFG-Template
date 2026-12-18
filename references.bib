@@ -1,18 +1,840 @@
-@article{mcculloch1943logical,
-  title={A logical calculus of the ideas immanent in nervous activity},
-  author={McCulloch, Warren S and Pitts, Walter},
-  journal={The bulletin of mathematical biophysics},
-  volume={5},
-  number={4},
-  pages={115--133},
-  year={1943},
-  publisher={Springer}
+% =====================================================================
+% references.bib · Bibliografía de la plantilla (BibLaTeX + biber)
+%
+% Solo se imprimen en la memoria las entradas que se citan con \cite{}.
+% Por eso este fichero sirve también como BIBLIOGRAFÍA RECOMENDADA: tiene
+% referencias verificadas sobre metodología, requisitos, arquitectura,
+% pruebas, IA generativa, investigación y escritura académica. Consérvalas
+% y cita las que uses; añade las tuyas al final.
+%
+% Consejos:
+%  - Copia las entradas desde la fuente oficial (DOI -> https://doi.org,
+%    Google Scholar, dblp), nunca de un LLM: inventan referencias.
+%  - Usa @online con url y urldate para páginas web.
+%  - Protege mayúsculas con llaves: {GRASP}, {Scrum}.
+% Guía comentada de estas lecturas: recursos/README.md
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% BLOQUE 0. Normativa URJC / ETSII
+% ---------------------------------------------------------------------
+
+@manual{etsii2026normativatfg,
+  author       = {{Escuela Técnica Superior de Ingeniería Informática}},
+  title        = {Reglamento Específico de Trabajos de Fin de Grado de la {ETSII}},
+  organization = {Universidad Rey Juan Carlos},
+  note         = {Aprobado en Junta de Escuela el 16 de enero de 2026. Copia en la carpeta \texttt{normativa/} de la plantilla},
+  year         = {2026},
+}
+
+@manual{urjc2023reglamentomarco,
+  author       = {{Universidad Rey Juan Carlos}},
+  title        = {Reglamento Marco de Trabajos de Fin de Grado de la Universidad Rey Juan Carlos},
+  note         = {Aprobado por Consejo de Gobierno el 26 de mayo de 2023},
+  year         = {2023},
+}
+
+@manual{igualdad2024lenguaje,
+  author       = {{Pleno de Políticas de Igualdad de Género}},
+  title        = {Recomendaciones para un uso adecuado del lenguaje en las universidades},
+  date         = {2024-07-19},
+  note         = {Copia en la carpeta \texttt{normativa/} de la plantilla},
 }
 
 
-@book{kotonya1998requirements,
-  title={Requirements engineering: processes and techniques},
-  author={Kotonya, Gerald and Sommerville, Ian},
-  year={1998},
-  publisher={Wiley Publishing}
+% ---------------------------------------------------------------------
+% BLOQUE 1. IA generativa, integridad académica y marco normativo
+% ---------------------------------------------------------------------
+
+@article{suchikova2025gaidet,
+  author       = {Suchikova, Yana and Tsybuliak, Natalia and Teixeira da Silva, Jaime A. and Nazarovets, Serhii},
+  title        = {{GAIDeT} ({Generative AI Delegation Taxonomy}): A Taxonomy for Humans to Delegate Tasks to Generative Artificial Intelligence in Scientific Research and Publishing},
+  journaltitle = {Accountability in Research},
+  year         = {2025},
+  doi          = {10.1080/08989621.2025.2544331},
+}
+
+@article{brand2015beyond,
+  author       = {Brand, Amy and Allen, Liz and Altman, Micah and Hlava, Marjorie and Scott, Jo},
+  title        = {Beyond Authorship: Attribution, Contribution, Collaboration, and Credit},
+  journaltitle = {Learned Publishing},
+  year         = {2015},
+  volume       = {28},
+  number       = {2},
+  pages        = {151--155},
+  doi          = {10.1087/20150211},
+}
+
+@manual{allea2023code,
+  author       = {{ALLEA -- All European Academies}},
+  title        = {The European Code of Conduct for Research Integrity},
+  edition      = {Revised Edition 2023},
+  organization = {ALLEA},
+  location     = {Berlin},
+  year         = {2023},
+  doi          = {10.26356/ECOC},
+  url          = {https://allea.org/code-of-conduct/},
+  urldate      = {2026-12-18},
+}
+
+@manual{ec2025living,
+  author       = {{European Commission, Directorate-General for Research and Innovation}},
+  title        = {Living Guidelines on the Responsible Use of Generative {AI} in Research},
+  edition      = {Second version},
+  note         = {ERA Forum stakeholders' document},
+  date         = {2025-04},
+  url          = {https://research-and-innovation.ec.europa.eu/document/download/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en},
+  urldate      = {2026-12-18},
+}
+
+@book{miao2023guidance,
+  author       = {Miao, Fengchun and Holmes, Wayne},
+  title        = {Guidance for Generative {AI} in Education and Research},
+  publisher    = {UNESCO},
+  location     = {Paris},
+  year         = {2023},
+  isbn         = {978-92-3-100612-8},
+  url          = {https://unesdoc.unesco.org/ark:/48223/pf0000386693},
+  urldate      = {2026-12-18},
+}
+
+@report{crue2024iag,
+  author       = {Cruz Argudo, Francisco and García Varea, Ismael and Martínez Carrascal, Juan A. and Ruiz Martínez, Antonio and Ruiz Martínez, Pedro M. and Sánchez Campos, Alberto and Turró Ribalta, Carlos},
+  title        = {La inteligencia artificial generativa en la docencia universitaria: oportunidades, desafíos y recomendaciones},
+  type         = {Informe},
+  institution  = {Crue Universidades Españolas, Comisión Sectorial Crue-Digitalización},
+  year         = {2024},
+  url          = {https://virtuva.uva.es/site/wp-content/uploads/2024/03/Crue-Digitalizacion_IA-Generativa.pdf},
+  urldate      = {2026-12-18},
+}
+
+@online{urjc_recomendacionesia,
+  author       = {{Universidad Rey Juan Carlos}},
+  title        = {Recomendaciones de uso de la inteligencia artificial: docentes},
+  organization = {Universidad Rey Juan Carlos},
+  url          = {https://www.urjc.es/images/facultades/poweru/documentos/RECOMENDACIONES_DE_USO_DOCENTES.pdf},
+  urldate      = {2026-12-18},
+}
+
+
+@online{acm2025authorship,
+  author       = {{Association for Computing Machinery}},
+  title        = {{ACM} Policy on Authorship},
+  year         = {2025},
+  url          = {https://www.acm.org/publications/policies/new-acm-policy-on-authorship},
+  urldate      = {2026-12-18},
+}
+
+@online{ieee_aitext,
+  author       = {{IEEE}},
+  title        = {Author Guidelines for Artificial Intelligence ({AI})-Generated Text},
+  organization = {IEEE Open},
+  url          = {https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/},
+  urldate      = {2026-12-18},
+}
+
+
+@online{euaiact2024,
+  author       = {{Parlamento Europeo and Consejo de la Unión Europea}},
+  title        = {Reglamento ({UE}) 2024/1689 por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial)},
+  organization = {Diario Oficial de la Unión Europea, serie L, 12 de julio de 2024},
+  date         = {2024-06-13},
+  url          = {http://data.europa.eu/eli/reg/2024/1689/oj},
+  urldate      = {2026-12-18},
+}
+
+@online{rgpd2016,
+  author       = {{Parlamento Europeo and Consejo de la Unión Europea}},
+  title        = {Reglamento ({UE}) 2016/679 relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (Reglamento General de Protección de Datos)},
+  organization = {Diario Oficial de la Unión Europea, L 119, 4.5.2016, pp. 1--88},
+  date         = {2016-04-27},
+  url          = {http://data.europa.eu/eli/reg/2016/679/oj},
+  urldate      = {2026-12-18},
+}
+
+@online{lopdgdd2018,
+  author       = {{Jefatura del Estado}},
+  title        = {Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales},
+  organization = {Boletín Oficial del Estado, núm. 294, BOE-A-2018-16673},
+  date         = {2018-12-06},
+  url          = {https://www.boe.es/eli/es/lo/2018/12/05/3/con},
+  urldate      = {2026-12-18},
+}
+
+@online{rd822_2021,
+  author       = {{Ministerio de Universidades}},
+  title        = {Real Decreto 822/2021, de 28 de septiembre, por el que se establece la organización de las enseñanzas universitarias y del procedimiento de aseguramiento de su calidad},
+  organization = {Boletín Oficial del Estado, núm. 233, BOE-A-2021-15781},
+  date         = {2021-09-29},
+  url          = {https://www.boe.es/eli/es/rd/2021/09/28/822/con},
+  urldate      = {2026-12-18},
+}
+
+@manual{etsii2023normativatfg,
+  author       = {{Escuela Técnica Superior de Ingeniería Informática, URJC}},
+  title        = {Normativa de Trabajos Fin de Grado de la {ETSII}},
+  note         = {Aprobada en Junta de Escuela el 3 de noviembre de 2023},
+  organization = {Universidad Rey Juan Carlos},
+  year         = {2023},
+  url          = {https://www.urjc.es/images/facultades/etsii/alumnos/NormativaTFGs_ETSII_aprobadaJE_2023_11_03.pdf},
+  urldate      = {2026-12-18},
+}
+
+
+@inproceedings{prather2023robots,
+  author       = {Prather, James and Denny, Paul and Leinonen, Juho and Becker, Brett A. and Albluwi, Ibrahim and Craig, Michelle and Keuning, Hieke and Kiesler, Natalie and Kohn, Tobias and Luxton-Reilly, Andrew and MacNeil, Stephen and Petersen, Andrew and Pettit, Raymond and Reeves, Brent N. and Savelka, Jaromir},
+  title        = {The Robots Are Here: Navigating the Generative {AI} Revolution in Computing Education},
+  booktitle    = {Proceedings of the 2023 Working Group Reports on Innovation and Technology in Computer Science Education (ITiCSE-WGR '23)},
+  publisher    = {ACM},
+  year         = {2023},
+  pages        = {108--159},
+  doi          = {10.1145/3623762.3633499},
+}
+
+@article{denny2024computing,
+  author       = {Denny, Paul and Prather, James and Becker, Brett A. and Finnie-Ansley, James and Hellas, Arto and Leinonen, Juho and Luxton-Reilly, Andrew and Reeves, Brent N. and Santos, Eddie Antonio and Sarsa, Sami},
+  title        = {Computing Education in the Era of Generative {AI}},
+  journaltitle = {Communications of the ACM},
+  year         = {2024},
+  volume       = {67},
+  number       = {2},
+  pages        = {56--67},
+  eprint       = {2306.02608},
+  eprinttype   = {arXiv},
+  url          = {https://cacm.acm.org/research/computing-education-in-the-era-of-generative-ai},
+  urldate      = {2026-12-18},
+}
+
+% ---------------------------------------------------------------------
+% BLOQUE 2. Ingeniería del software para TFG de desarrollo
+% ---------------------------------------------------------------------
+
+@book{sommerville2016software,
+  author       = {Sommerville, Ian},
+  title        = {Software Engineering},
+  edition      = {10},
+  publisher    = {Pearson},
+  location     = {Boston},
+  year         = {2016},
+}
+
+@online{schwaber2020scrum,
+  author       = {Schwaber, Ken and Sutherland, Jeff},
+  title        = {The Scrum Guide: The Definitive Guide to Scrum: The Rules of the Game},
+  date         = {2020-11},
+  url          = {https://scrumguides.org/scrum-guide.html},
+  urldate      = {2026-12-18},
+}
+
+@book{anderson2010kanban,
+  author       = {Anderson, David J.},
+  title        = {Kanban: Successful Evolutionary Change for Your Technology Business},
+  publisher    = {Blue Hole Press},
+  location     = {Sequim, WA},
+  year         = {2010},
+}
+
+@book{cohn2004user,
+  author       = {Cohn, Mike},
+  title        = {User Stories Applied: For Agile Software Development},
+  publisher    = {Addison-Wesley},
+  location     = {Boston},
+  year         = {2004},
+}
+
+@online{wake2003invest,
+  author       = {Wake, Bill},
+  title        = {{INVEST} in Good Stories, and {SMART} Tasks},
+  organization = {XP123},
+  date         = {2003-08-17},
+  url          = {https://xp123.com/articles/invest-in-good-stories-and-smart-tasks/},
+  urldate      = {2026-12-18},
+}
+
+
+@book{cockburn2000writing,
+  author       = {Cockburn, Alistair},
+  title        = {Writing Effective Use Cases},
+  publisher    = {Addison-Wesley},
+  location     = {Boston},
+  year         = {2000},
+}
+
+@book{fowler2003uml,
+  author       = {Fowler, Martin},
+  title        = {{UML} Distilled: A Brief Guide to the Standard Object Modeling Language},
+  edition      = {3},
+  publisher    = {Addison-Wesley},
+  location     = {Boston},
+  year         = {2003},
+}
+
+@manual{iso29148_2018,
+  author       = {{ISO/IEC/IEEE}},
+  title        = {{ISO/IEC/IEEE} 29148:2018 Systems and Software Engineering -- Life Cycle Processes -- Requirements Engineering},
+  organization = {International Organization for Standardization},
+  location     = {Ginebra},
+  year         = {2018},
+  url          = {https://www.iso.org/standard/72089.html},
+  urldate      = {2026-12-18},
+}
+
+
+@online{brown_c4model,
+  author       = {Brown, Simon},
+  title        = {The {C4} Model for Visualising Software Architecture},
+  url          = {https://c4model.com/},
+  urldate      = {2026-12-18},
+}
+
+@online{nygard2011adr,
+  author       = {Nygard, Michael},
+  title        = {Documenting Architecture Decisions},
+  organization = {Cognitect Blog},
+  date         = {2011-11-15},
+  url          = {https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions},
+  urldate      = {2026-12-18},
+}
+
+
+
+@book{humble2010continuous,
+  author       = {Humble, Jez and Farley, David},
+  title        = {Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation},
+  publisher    = {Addison-Wesley},
+  location     = {Upper Saddle River, NJ},
+  year         = {2010},
+}
+
+@book{forsgren2018accelerate,
+  author       = {Forsgren, Nicole and Humble, Jez and Kim, Gene},
+  title        = {Accelerate: The Science of Lean Software and {DevOps}: Building and Scaling High Performing Technology Organizations},
+  publisher    = {IT Revolution Press},
+  location     = {Portland, OR},
+  year         = {2018},
+}
+
+
+@manual{iso25010_2023,
+  author       = {{ISO/IEC}},
+  title        = {{ISO/IEC} 25010:2023 Systems and Software Engineering -- Systems and Software Quality Requirements and Evaluation ({SQuaRE}) -- Product Quality Model},
+  edition      = {2},
+  organization = {International Organization for Standardization},
+  location     = {Ginebra},
+  year         = {2023},
+  url          = {https://www.iso.org/standard/78176.html},
+  urldate      = {2026-12-18},
+}
+
+@online{w3c2023wcag22,
+  author       = {{World Wide Web Consortium}},
+  title        = {Web Content Accessibility Guidelines ({WCAG}) 2.2},
+  organization = {W3C Recommendation},
+  date         = {2023-10-05},
+  url          = {https://www.w3.org/TR/WCAG22/},
+  urldate      = {2026-12-18},
+}
+
+@manual{etsi2021en301549,
+  author       = {{ETSI and CEN and CENELEC}},
+  title        = {{EN} 301 549 V3.2.1 (2021-03): Accessibility Requirements for {ICT} Products and Services},
+  organization = {European Telecommunications Standards Institute},
+  year         = {2021},
+  url          = {https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf},
+  urldate      = {2026-12-18},
+}
+
+@online{owasp2025top10,
+  author       = {{OWASP Foundation}},
+  title        = {{OWASP} Top 10:2025},
+  year         = {2025},
+  url          = {https://owasp.org/Top10/2025/},
+  urldate      = {2026-12-18},
+}
+
+@online{owasp2025llm,
+  author       = {{OWASP GenAI Security Project}},
+  title        = {{OWASP} Top 10 for {LLM} Applications 2025},
+  year         = {2024},
+  url          = {https://genai.owasp.org/llm-top-10/},
+  urldate      = {2026-12-18},
+}
+
+
+@online{un2015agenda2030,
+  author       = {{Asamblea General de las Naciones Unidas}},
+  title        = {Transformar nuestro mundo: la Agenda 2030 para el Desarrollo Sostenible},
+  organization = {Naciones Unidas, Resolución A/RES/70/1},
+  date         = {2015-09-25},
+  url          = {https://docs.un.org/es/A/RES/70/1},
+  urldate      = {2026-12-18},
+}
+
+@manual{iso21031_2024,
+  author       = {{ISO/IEC}},
+  title        = {{ISO/IEC} 21031:2024 Information Technology -- Software Carbon Intensity ({SCI}) Specification},
+  organization = {International Organization for Standardization},
+  location     = {Ginebra},
+  year         = {2024},
+  url          = {https://www.iso.org/standard/86612.html},
+  urldate      = {2026-12-18},
+}
+
+@article{lannelongue2021green,
+  author       = {Lannelongue, Loïc and Grealey, Jason and Inouye, Michael},
+  title        = {Green Algorithms: Quantifying the Carbon Footprint of Computation},
+  journaltitle = {Advanced Science},
+  year         = {2021},
+  volume       = {8},
+  number       = {12},
+  pages        = {2100707},
+  doi          = {10.1002/advs.202100707},
+}
+
+% ---------------------------------------------------------------------
+% BLOQUE 3. TFG con componente LLM / ML
+% ---------------------------------------------------------------------
+
+@inproceedings{lewis2020rag,
+  author       = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and Küttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rocktäschel, Tim and Riedel, Sebastian and Kiela, Douwe},
+  title        = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
+  booktitle    = {Advances in Neural Information Processing Systems 33 (NeurIPS 2020)},
+  year         = {2020},
+  pages        = {9459--9474},
+  eprint       = {2005.11401},
+  eprinttype   = {arXiv},
+}
+
+@inproceedings{es2024ragas,
+  author       = {Es, Shahul and James, Jithin and Espinosa Anke, Luis and Schockaert, Steven},
+  title        = {{RAGAs}: Automated Evaluation of Retrieval Augmented Generation},
+  booktitle    = {Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations},
+  location     = {St. Julian's, Malta},
+  publisher    = {Association for Computational Linguistics},
+  year         = {2024},
+  pages        = {150--158},
+  doi          = {10.18653/v1/2024.eacl-demo.16},
+}
+
+@inproceedings{zheng2023judging,
+  author       = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric P. and Zhang, Hao and Gonzalez, Joseph E. and Stoica, Ion},
+  title        = {Judging {LLM}-as-a-Judge with {MT-Bench} and {Chatbot Arena}},
+  booktitle    = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track},
+  year         = {2023},
+  eprint       = {2306.05685},
+  eprinttype   = {arXiv},
+}
+
+@article{liang2023helm,
+  author       = {Liang, Percy and Bommasani, Rishi and Lee, Tony and Tsipras, Dimitris and Soylu, Dilara and Yasunaga, Michihiro and Zhang, Yian and Narayanan, Deepak and Wu, Yuhuai and Kumar, Ananya and others},
+  title        = {Holistic Evaluation of Language Models},
+  journaltitle = {Transactions on Machine Learning Research},
+  year         = {2023},
+  eprint       = {2211.09110},
+  eprinttype   = {arXiv},
+}
+
+@inproceedings{wei2022chain,
+  author       = {Wei, Jason and Wang, Xuezhi and Schuurmans, Dale and Bosma, Maarten and Ichter, Brian and Xia, Fei and Chi, Ed and Le, Quoc V. and Zhou, Denny},
+  title        = {Chain-of-Thought Prompting Elicits Reasoning in Large Language Models},
+  booktitle    = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022)},
+  year         = {2022},
+  eprint       = {2201.11903},
+  eprinttype   = {arXiv},
+}
+
+@online{white2023prompt,
+  author       = {White, Jules and Fu, Quchen and Hays, Sam and Sandborn, Michael and Olea, Carlos and Gilbert, Henry and Elnashar, Ashraf and Spencer-Smith, Jesse and Schmidt, Douglas C.},
+  title        = {A Prompt Pattern Catalog to Enhance Prompt Engineering with {ChatGPT}},
+  year         = {2023},
+  eprint       = {2302.11382},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.SE},
+}
+
+@inproceedings{mitchell2019model,
+  author       = {Mitchell, Margaret and Wu, Simone and Zaldivar, Andrew and Barnes, Parker and Vasserman, Lucy and Hutchinson, Ben and Spitzer, Elena and Raji, Inioluwa Deborah and Gebru, Timnit},
+  title        = {Model Cards for Model Reporting},
+  booktitle    = {Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* '19)},
+  publisher    = {ACM},
+  year         = {2019},
+  pages        = {220--229},
+  doi          = {10.1145/3287560.3287596},
+}
+
+@article{gebru2021datasheets,
+  author       = {Gebru, Timnit and Morgenstern, Jamie and Vecchione, Briana and Vaughan, Jennifer Wortman and Wallach, Hanna and Daumé III, Hal and Crawford, Kate},
+  title        = {Datasheets for Datasets},
+  journaltitle = {Communications of the ACM},
+  year         = {2021},
+  volume       = {64},
+  number       = {12},
+  pages        = {86--92},
+  doi          = {10.1145/3458723},
+}
+
+@inproceedings{sallou2024breaking,
+  author       = {Sallou, June and Durieux, Thomas and Panichella, Annibale},
+  title        = {Breaking the Silence: The Threats of Using {LLMs} in Software Engineering},
+  booktitle    = {Proceedings of the 2024 ACM/IEEE 44th International Conference on Software Engineering: New Ideas and Emerging Results (ICSE-NIER '24)},
+  publisher    = {ACM},
+  year         = {2024},
+  pages        = {102--106},
+  doi          = {10.1145/3639476.3639764},
+}
+
+@article{hou2024llm4se,
+  author       = {Hou, Xinyi and Zhao, Yanjie and Liu, Yue and Yang, Zhou and Wang, Kailong and Li, Li and Luo, Xiapu and Lo, David and Grundy, John and Wang, Haoyu},
+  title        = {Large Language Models for Software Engineering: A Systematic Literature Review},
+  journaltitle = {ACM Transactions on Software Engineering and Methodology},
+  year         = {2024},
+  volume       = {33},
+  number       = {8},
+  doi          = {10.1145/3695988},
+}
+
+@inproceedings{wagner2025towards,
+  author       = {Wagner, Stefan and Muñoz Barón, Marvin and Falessi, Davide and Baltes, Sebastian},
+  title        = {Towards Evaluation Guidelines for Empirical Studies Involving {LLMs}},
+  booktitle    = {2025 IEEE/ACM International Workshop on Methodological Issues with Empirical Studies in Software Engineering (WSESE)},
+  year         = {2025},
+  eprint       = {2411.07668},
+  eprinttype   = {arXiv},
+}
+
+@online{baltes2025guidelines,
+  author       = {Baltes, Sebastian and others},
+  title        = {Guidelines for Empirical Studies in Software Engineering Involving Large Language Models},
+  year         = {2025},
+  eprint       = {2508.15503},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.SE},
+  url          = {https://llm-guidelines.org/},
+  urldate      = {2026-12-18},
+}
+
+@article{kapoor2023leakage,
+  author       = {Kapoor, Sayash and Narayanan, Arvind},
+  title        = {Leakage and the Reproducibility Crisis in Machine-Learning-Based Science},
+  journaltitle = {Patterns},
+  year         = {2023},
+  volume       = {4},
+  number       = {9},
+  pages        = {100804},
+  doi          = {10.1016/j.patter.2023.100804},
+}
+
+@article{pineau2021improving,
+  author       = {Pineau, Joelle and Vincent-Lamarre, Philippe and Sinha, Koustuv and Larivière, Vincent and Beygelzimer, Alina and d'Alché-Buc, Florence and Fox, Emily and Larochelle, Hugo},
+  title        = {Improving Reproducibility in Machine Learning Research (A Report from the {NeurIPS} 2019 Reproducibility Program)},
+  journaltitle = {Journal of Machine Learning Research},
+  year         = {2021},
+  volume       = {22},
+  number       = {164},
+  pages        = {1--20},
+  url          = {https://jmlr.org/papers/v22/20-303.html},
+  urldate      = {2026-12-18},
+}
+
+% ---------------------------------------------------------------------
+% BLOQUE 4. TFG de investigación: métodos empíricos y estadística
+% ---------------------------------------------------------------------
+
+@article{hevner2004design,
+  author       = {Hevner, Alan R. and March, Salvatore T. and Park, Jinsoo and Ram, Sudha},
+  title        = {Design Science in Information Systems Research},
+  journaltitle = {MIS Quarterly},
+  year         = {2004},
+  volume       = {28},
+  number       = {1},
+  pages        = {75--105},
+  doi          = {10.2307/25148625},
+}
+
+@article{peffers2007design,
+  author       = {Peffers, Ken and Tuunanen, Tuure and Rothenberger, Marcus A. and Chatterjee, Samir},
+  title        = {A Design Science Research Methodology for Information Systems Research},
+  journaltitle = {Journal of Management Information Systems},
+  year         = {2007},
+  volume       = {24},
+  number       = {3},
+  pages        = {45--77},
+  doi          = {10.2753/MIS0742-1222240302},
+}
+
+@book{wieringa2014design,
+  author       = {Wieringa, Roel J.},
+  title        = {Design Science Methodology for Information Systems and Software Engineering},
+  publisher    = {Springer},
+  location     = {Berlin, Heidelberg},
+  year         = {2014},
+  doi          = {10.1007/978-3-662-43839-8},
+}
+
+
+@book{wohlin2024experimentation,
+  author       = {Wohlin, Claes and Runeson, Per and Höst, Martin and Ohlsson, Magnus C. and Regnell, Björn and Wesslén, Anders},
+  title        = {Experimentation in Software Engineering},
+  edition      = {2},
+  publisher    = {Springer},
+  location     = {Berlin, Heidelberg},
+  year         = {2024},
+  doi          = {10.1007/978-3-662-69306-3},
+}
+
+@article{runeson2009guidelines,
+  author       = {Runeson, Per and Höst, Martin},
+  title        = {Guidelines for Conducting and Reporting Case Study Research in Software Engineering},
+  journaltitle = {Empirical Software Engineering},
+  year         = {2009},
+  volume       = {14},
+  number       = {2},
+  pages        = {131--164},
+  doi          = {10.1007/s10664-008-9102-8},
+}
+
+@report{kitchenham2007guidelines,
+  author       = {Kitchenham, Barbara and Charters, Stuart},
+  title        = {Guidelines for Performing Systematic Literature Reviews in Software Engineering},
+  type         = {Technical Report},
+  number       = {EBSE-2007-01},
+  institution  = {Keele University and Durham University},
+  year         = {2007},
+}
+
+@article{petersen2015guidelines,
+  author       = {Petersen, Kai and Vakkalanka, Sairam and Kuzniarz, Ludwik},
+  title        = {Guidelines for Conducting Systematic Mapping Studies in Software Engineering: An Update},
+  journaltitle = {Information and Software Technology},
+  year         = {2015},
+  volume       = {64},
+  pages        = {1--18},
+  doi          = {10.1016/j.infsof.2015.03.007},
+}
+
+@inproceedings{wohlin2014snowballing,
+  author       = {Wohlin, Claes},
+  title        = {Guidelines for Snowballing in Systematic Literature Studies and a Replication in Software Engineering},
+  booktitle    = {Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering (EASE '14)},
+  publisher    = {ACM},
+  year         = {2014},
+  doi          = {10.1145/2601248.2601268},
+}
+
+
+@online{ralph2021empirical,
+  author       = {Ralph, Paul and others},
+  title        = {Empirical Standards for Software Engineering Research},
+  year         = {2021},
+  eprint       = {2010.03525},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.SE},
+  url          = {https://www2.sigsoft.org/EmpiricalStandards/},
+  urldate      = {2026-12-18},
+}
+
+@article{stol2018abc,
+  author       = {Stol, Klaas-Jan and Fitzgerald, Brian},
+  title        = {The {ABC} of Software Engineering Research},
+  journaltitle = {ACM Transactions on Software Engineering and Methodology},
+  year         = {2018},
+  volume       = {27},
+  number       = {3},
+  pages        = {11:1--11:51},
+  doi          = {10.1145/3241743},
+}
+
+
+@article{demsar2006statistical,
+  author       = {Demšar, Janez},
+  title        = {Statistical Comparisons of Classifiers over Multiple Data Sets},
+  journaltitle = {Journal of Machine Learning Research},
+  year         = {2006},
+  volume       = {7},
+  pages        = {1--30},
+  url          = {https://jmlr.org/papers/v7/demsar06a.html},
+  urldate      = {2026-12-18},
+}
+
+
+@article{garcia2009study,
+  author       = {García, Salvador and Molina, Daniel and Lozano, Manuel and Herrera, Francisco},
+  title        = {A Study on the Use of Non-Parametric Tests for Analyzing the Evolutionary Algorithms' Behaviour: A Case Study on the {CEC}'2005 Special Session on Real Parameter Optimization},
+  journaltitle = {Journal of Heuristics},
+  year         = {2009},
+  volume       = {15},
+  number       = {6},
+  pages        = {617--644},
+  doi          = {10.1007/s10732-008-9080-4},
+}
+
+@article{derrac2011practical,
+  author       = {Derrac, Joaquín and García, Salvador and Molina, Daniel and Herrera, Francisco},
+  title        = {A Practical Tutorial on the Use of Nonparametric Statistical Tests as a Methodology for Comparing Evolutionary and Swarm Intelligence Algorithms},
+  journaltitle = {Swarm and Evolutionary Computation},
+  year         = {2011},
+  volume       = {1},
+  number       = {1},
+  pages        = {3--18},
+  doi          = {10.1016/j.swevo.2011.02.002},
+}
+
+@article{arcuri2014hitchhiker,
+  author       = {Arcuri, Andrea and Briand, Lionel},
+  title        = {A Hitchhiker's Guide to Statistical Tests for Assessing Randomized Algorithms in Software Engineering},
+  journaltitle = {Software Testing, Verification and Reliability},
+  year         = {2014},
+  volume       = {24},
+  number       = {3},
+  pages        = {219--250},
+  doi          = {10.1002/stvr.1486},
+}
+
+@article{vargha2000critique,
+  author       = {Vargha, András and Delaney, Harold D.},
+  title        = {A Critique and Improvement of the {CL} Common Language Effect Size Statistics of {McGraw} and {Wong}},
+  journaltitle = {Journal of Educational and Behavioral Statistics},
+  year         = {2000},
+  volume       = {25},
+  number       = {2},
+  pages        = {101--132},
+  doi          = {10.3102/10769986025002101},
+}
+
+@online{acm2020badging,
+  author       = {{Association for Computing Machinery}},
+  title        = {Artifact Review and Badging -- Current (Version 1.1)},
+  date         = {2020-08-24},
+  url          = {https://www.acm.org/publications/policies/artifact-review-and-badging-current},
+  urldate      = {2026-12-18},
+}
+
+% ---------------------------------------------------------------------
+% BLOQUE 5. Escritura académica y presentación
+% ---------------------------------------------------------------------
+
+@book{zobel2014writing,
+  author       = {Zobel, Justin},
+  title        = {Writing for Computer Science},
+  edition      = {3},
+  publisher    = {Springer},
+  location     = {London},
+  year         = {2014},
+  doi          = {10.1007/978-1-4471-6639-9},
+}
+
+@book{booth2024craft,
+  author       = {Booth, Wayne C. and Colomb, Gregory G. and Williams, Joseph M. and Bizup, Joseph and FitzGerald, William T.},
+  title        = {The Craft of Research},
+  edition      = {5},
+  series       = {Chicago Guides to Writing, Editing, and Publishing},
+  publisher    = {University of Chicago Press},
+  location     = {Chicago},
+  year         = {2024},
+  isbn         = {978-0-226-82667-7},
+}
+
+@inproceedings{shaw2003writing,
+  author       = {Shaw, Mary},
+  title        = {Writing Good Software Engineering Research Papers: Minitutorial},
+  booktitle    = {Proceedings of the 25th International Conference on Software Engineering (ICSE 2003)},
+  publisher    = {IEEE},
+  year         = {2003},
+  pages        = {726--736},
+  doi          = {10.1109/ICSE.2003.1201262},
+}
+
+@book{alley2013craft,
+  author       = {Alley, Michael},
+  title        = {The Craft of Scientific Presentations: Critical Steps to Succeed and Critical Errors to Avoid},
+  edition      = {2},
+  publisher    = {Springer},
+  location     = {New York},
+  year         = {2013},
+  doi          = {10.1007/978-1-4419-8279-7},
+}
+
+% ---------------------------------------------------------------------
+% BLOQUE 7. Referencias de los ejemplos de la plantilla
+% ---------------------------------------------------------------------
+
+@incollection{brooke1996sus,
+  author       = {Brooke, John},
+  title        = {{SUS}: A ``Quick and Dirty'' Usability Scale},
+  booktitle    = {Usability Evaluation in Industry},
+  editor       = {Jordan, Patrick W. and Thomas, B. and Weerdmeester, Bernard A. and McClelland, Ian L.},
+  publisher    = {Taylor \& Francis},
+  location     = {London},
+  year         = {1996},
+  pages        = {189--194},
+}
+
+@article{bangor2009sus,
+  author       = {Bangor, Aaron and Kortum, Philip and Miller, James},
+  title        = {Determining What Individual {SUS} Scores Mean: Adding an Adjective Rating Scale},
+  journaltitle = {Journal of Usability Studies},
+  year         = {2009},
+  volume       = {4},
+  number       = {3},
+  pages        = {114--123},
+}
+
+@book{cohn2009succeeding,
+  author       = {Cohn, Mike},
+  title        = {Succeeding with Agile: Software Development Using {Scrum}},
+  publisher    = {Addison-Wesley},
+  location     = {Boston},
+  year         = {2009},
+  isbn         = {978-0-321-57936-2},
+}
+
+@book{clegg1994case,
+  author       = {Clegg, Dai and Barker, Richard},
+  title        = {Case Method Fast-Track: A {RAD} Approach},
+  publisher    = {Addison-Wesley},
+  year         = {1994},
+  isbn         = {978-0-201-62432-8},
+}
+
+@article{feo1995grasp,
+  author       = {Feo, Thomas A. and Resende, Mauricio G. C.},
+  title        = {Greedy Randomized Adaptive Search Procedures},
+  journaltitle = {Journal of Global Optimization},
+  year         = {1995},
+  volume       = {6},
+  number       = {2},
+  pages        = {109--133},
+  doi          = {10.1007/BF01096763},
+}
+
+@article{mladenovic1997vns,
+  author       = {Mladenović, Nenad and Hansen, Pierre},
+  title        = {Variable Neighborhood Search},
+  journaltitle = {Computers \& Operations Research},
+  year         = {1997},
+  volume       = {24},
+  number       = {11},
+  pages        = {1097--1100},
+  doi          = {10.1016/S0305-0548(97)00031-2},
+}
+
+@article{lopezibanez2016irace,
+  author       = {López-Ibáñez, Manuel and Dubois-Lacoste, Jérémie and Pérez Cáceres, Leslie and Birattari, Mauro and Stützle, Thomas},
+  title        = {The irace Package: Iterated Racing for Automatic Algorithm Configuration},
+  journaltitle = {Operations Research Perspectives},
+  year         = {2016},
+  volume       = {3},
+  pages        = {43--58},
+  doi          = {10.1016/j.orp.2016.09.002},
+}
+
+@article{marti2013cutwidth,
+  author       = {Martí, Rafael and Pantrigo, Juan José and Duarte, Abraham and Pardo, Eduardo G.},
+  title        = {Branch and Bound for the Cutwidth Minimization Problem},
+  journaltitle = {Computers \& Operations Research},
+  year         = {2013},
+  volume       = {40},
+  number       = {1},
+  pages        = {137--149},
+  doi          = {10.1016/j.cor.2012.05.016},
 }

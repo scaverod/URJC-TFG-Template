@@ -1,0 +1,44 @@
+# Ficheros auxiliares de LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.acn
+*.acr
+*.alg
+*.ist
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lol
+*.lot
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.xdy
+*-eps-converted-to.pdf
+_minted*/
+
+# PDF generados (se publican como artefactos/Release desde GitHub Actions)
+/report.pdf
+/variante-*.pdf
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~
+
+# Ejemplos privados: las memorias de otros estudiantes NO se suben al repositorio
+ejemplos/privado/

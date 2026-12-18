@@ -1,0 +1,126 @@
+\chapter{Análisis de requisitos}
+\label{ch:analisis}
+
+\begin{guia}
+    Responde a \textbf{qué debe hacer el sistema} (no cómo). Contenido habitual:
+    \begin{enumerate}
+        \item \textbf{Actores} o perfiles de usuario.
+        \item \textbf{Cómo se obtuvieron los requisitos}: reuniones con el tutor, análisis de la competencia, entrevistas, prototipos.
+        \item \textbf{Historias de usuario} (formato «Como\ldots, quiero\ldots, para\ldots») con \textbf{criterios de aceptación}, que cumplan INVEST~\cite{wake2003invest,cohn2004user}. En el cuerpo, una tabla resumen; en un apéndice, el catálogo completo con sus fichas.
+        \item \textbf{Priorización} (MoSCoW, valor/esfuerzo, puntos de historia).
+        \item \textbf{Requisitos no funcionales}, clasificados según ISO/IEC 25010~\cite{iso25010_2023} y, si es posible, medibles.
+        \item Opcionalmente: diagrama de \textbf{casos de uso}, modelo del dominio y \textbf{prototipos} de la interfaz.
+    \end{enumerate}
+\end{guia}
+
+\begin{cuidado}
+    \begin{itemize}
+        \item \textbf{Diagramas de casos de uso incorrectos}: es de lo que más corrigen los tribunales. Revisa el de la figura~\ref{fig:casos-uso}: actores \emph{fuera} del límite del sistema, casos de uso como verbos en infinitivo, «include» apuntando al caso incluido y «extend» apuntando al caso \emph{base}.
+        \item Presentar requisitos no funcionales como funcionales («la aplicación será fácil de usar») o sin forma de verificarlos.
+        \item 30 páginas de fichas de historias de usuario en el cuerpo de la memoria: van a un apéndice.
+    \end{itemize}
+\end{cuidado}
+
+\begin{investigacion}
+    En un TFG de investigación este capítulo se convierte en el \textbf{planteamiento del problema}: definición formal (modelo matemático, notación), un ejemplo pequeño resuelto a mano con una figura, y la complejidad del problema. Las historias de usuario pueden seguir usándose para organizar las tareas, pero no son el centro del capítulo.
+\end{investigacion}
+
+Este capítulo identifica los actores del sistema, describe cómo se han obtenido los requisitos y los presenta en forma de historias de usuario priorizadas, junto con los requisitos no funcionales, el diagrama de casos de uso y los prototipos iniciales de la interfaz.
+
+\section{Actores}
+
+Brújula distingue tres perfiles de usuario:
+\begin{itemize}
+    \item \textbf{Estudiante}: planifica su trabajo, sube entregas y consulta dudas al asistente.
+    \item \textbf{Tutor/a}: sigue el progreso de sus estudiantes, revisa entregas y registra las actas de las reuniones.
+    \item \textbf{Coordinador/a}: mantiene actualizados los documentos de normativa en los que se basa el asistente.
+\end{itemize}
+
+\section{Obtención de requisitos}
+
+Los requisitos se obtuvieron de tres fuentes: (1) dos reuniones iniciales con el tutor, en su papel de \textit{Product Owner}; (2) el análisis de las herramientas del capítulo~\ref{ch:estado-arte}; y (3) un cuestionario breve a cinco estudiantes que estaban realizando su \gls{tfg}, en el que se les preguntaba por las dificultades de seguimiento más frecuentes.
+
+\section{Historias de usuario}
+
+Los requisitos funcionales se han expresado como 24 historias de usuario. La tabla~\ref{tab:hu-resumen} muestra una selección y su prioridad según el método MoSCoW~\cite{clegg1994case}: \textit{Must} (imprescindible), \textit{Should} (importante), \textit{Could} (deseable) y \textit{Won't} (descartada en esta versión). El catálogo completo, con los criterios de aceptación de cada historia, está en el apéndice~\ref{ap:historias-usuario}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Selección de historias de usuario del \textit{Product Backlog}.}
+    \label{tab:hu-resumen}
+    \begin{tabularx}{\textwidth}{@{}lXccc@{}}
+        \toprule
+        \textbf{ID} & \textbf{Historia de usuario} & \textbf{Prioridad} & \textbf{Puntos} & \textbf{\textit{Sprint}} \\
+        \midrule
+        HU-01 & Como estudiante, quiero iniciar sesión con mi cuenta de la universidad, para no gestionar otra contraseña. & \textit{Must} & 3 & 1 \\
+        HU-05 & Como estudiante, quiero planificar \textit{sprints} con sus historias, para organizar mi trabajo. & \textit{Must} & 5 & 2 \\
+        HU-10 & Como tutor, quiero ver el progreso de todos mis estudiantes, para detectar retrasos a tiempo. & \textit{Must} & 5 & 5 \\
+        HU-11 & Como estudiante, quiero subir una versión de mi memoria, para que mi tutor la revise. & \textit{Must} & 3 & 4 \\
+        HU-12 & Como estudiante, quiero preguntar dudas sobre la normativa en lenguaje natural, para resolverlas sin buscar en varios documentos. & \textit{Must} & 8 & 3 \\
+        HU-14 & Como estudiante, quiero ver la fuente citada en cada respuesta, para comprobarla. & \textit{Should} & 3 & 3 \\
+        HU-09 & Como tutor, quiero registrar el acta de una reunión, para conservar los acuerdos. & \textit{Should} & 2 & 4 \\
+        HU-21 & Como tutor, quiero exportar el historial de un TFG, para adjuntarlo a mi informe. & \textit{Could} & 3 & -- \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Los criterios de aceptación se han escrito en formato \textit{Dado/Cuando/Entonces} (Gherkin), lo que permite convertirlos directamente en pruebas de aceptación automatizadas. El listado~\ref{lst:gherkin} muestra los de la historia HU-12.
+
+\begin{lstlisting}[language=Gherkin, caption={Criterios de aceptación de la historia HU-12 en formato Gherkin.}, label={lst:gherkin}]
+Característica: Asistente sobre la normativa de TFG
+
+  Escenario: Pregunta respondida con la normativa
+    Dado que soy un estudiante autenticado
+    Cuando pregunto "¿Cuántas páginas debe tener la memoria?"
+    Entonces recibo una respuesta en menos de 10 segundos
+    Y la respuesta cita al menos un artículo del reglamento
+
+  Escenario: Pregunta fuera del ámbito de la normativa
+    Dado que soy un estudiante autenticado
+    Cuando pregunto "¿Qué tiempo hará mañana?"
+    Entonces el asistente indica que solo responde sobre la normativa de TFG
+\end{lstlisting}
+
+\section{Requisitos no funcionales}
+
+La tabla~\ref{tab:rnf} recoge los requisitos no funcionales, clasificados según las características de calidad de la norma ISO/IEC 25010~\cite{iso25010_2023} y con un criterio de verificación para cada uno.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Requisitos no funcionales y su criterio de verificación.}
+    \label{tab:rnf}
+    \begin{tabularx}{\textwidth}{@{}lp{2.8cm}XX@{}}
+        \toprule
+        \textbf{ID} & \textbf{Característica} & \textbf{Requisito} & \textbf{Verificación} \\
+        \midrule
+        RNF-01 & Capacidad de interacción & La aplicación cumple el nivel AA de WCAG~2.2~\cite{w3c2023wcag22}. & Auditoría automática y revisión manual con teclado. \\
+        RNF-02 & Eficiencia & El 95\,\% de las respuestas del asistente llegan en menos de 10\,s. & Medición sobre las 40 preguntas de referencia. \\
+        RNF-03 & Seguridad & Los datos personales se almacenan cifrados y no se envían al proveedor del \gls{llm}. & Revisión del código y de las peticiones salientes. \\
+        RNF-04 & Mantenibilidad & Cobertura de pruebas $\geq 80\%$ y sin incidencias críticas en el análisis estático. & Informe de la integración continua. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Casos de uso}
+
+La figura~\ref{fig:casos-uso} muestra el diagrama de casos de uso \gls{uml} del sistema. Subir una entrega \emph{incluye} siempre el envío de una notificación al tutor, mientras que ver la fuente citada \emph{extiende} de forma opcional la consulta al asistente.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{\input{figures/diagramas/casos-de-uso}}
+    \caption{Diagrama de casos de uso de Brújula. Elaboración propia.}
+    \label{fig:casos-uso}
+\end{figure}
+
+\section{Prototipos}
+
+Antes de implementar cada pantalla se elaboró un prototipo de baja fidelidad para validarlo con el tutor. La figura~\ref{fig:wireframe} muestra el del panel del tutor, cuya versión final aparece en la figura~\ref{fig:intro-dashboard}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/capturas/wireframe.png}
+    \caption{Prototipo de baja fidelidad del panel del tutor. Elaboración propia.}
+    \label{fig:wireframe}
+\end{figure}

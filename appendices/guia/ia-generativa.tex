@@ -1,0 +1,67 @@
+\chapter{IA generativa en el TFG}
+\label{ap:ia-generativa}
+
+Los \glspl{llm} pueden aparecer en un TFG de dos maneras muy distintas: como \textbf{herramienta de trabajo} del estudiante (para programar, buscar o revisar textos) o como \textbf{componente del sistema} que se desarrolla. Este apéndice trata ambas.
+
+\section{Qué dicen la normativa y las instituciones}
+
+\begin{normativa}
+    El reglamento de la ETSII de enero de 2026 consideraba fraude usar la IA para generar cualquier parte del TFG. El \textbf{borrador de septiembre de 2026} delega la decisión en el \textbf{tutor o tutora}, que debe especificar el uso permitido; el estudiante debe comprender y revisar todo su trabajo y \textbf{declarar} el uso realizado (art.~1). Comprueba qué versión está vigente.
+\end{normativa}
+
+La tendencia en las universidades es común: la IA se permite como \emph{asistente} bajo la responsabilidad del estudiante, se exige declararla y se prohíbe presentar como propio un texto generado o inventar datos, resultados o referencias. Así lo recogen el informe de Crue sobre la IA generativa en la docencia~\cite{crue2024iag}, el código europeo de integridad en la investigación~\cite{allea2023code}, las directrices de la Comisión Europea~\cite{ec2025living}, la guía de la UNESCO~\cite{miao2023guidance} y las políticas de editoriales como ACM~\cite{acm2025authorship} e IEEE~\cite{ieee_aitext}. La literatura sobre la enseñanza de la informática apunta en la misma dirección: el valor está en el proceso, la explicación y el uso crítico de la herramienta~\cite{prather2023robots,denny2024computing}.
+
+\section{La IA como herramienta de trabajo}
+
+\subsection{Antes de empezar: acuerdo con el tutor}
+
+Acordad \textbf{por escrito}, al inicio del trabajo, qué usos se permiten. Un punto de partida razonable es el de la tabla~\ref{tab:usos-ia}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Usos de la IA generativa en un TFG: una propuesta de punto de partida.}
+    \label{tab:usos-ia}
+    \begin{tabularx}{\textwidth}{@{}XX@{}}
+        \toprule
+        \textbf{Generalmente aceptable (si se declara)} & \textbf{No aceptable} \\
+        \midrule
+        Autocompletar y generar código que \emph{revisas, entiendes y pruebas}. &
+        Redactar la memoria o partes de ella. \\
+        Explicar errores, documentación o conceptos. &
+        Generar datos, resultados o figuras que deberían obtenerse experimentalmente. \\
+        Revisar la ortografía y el estilo de un texto \emph{que ya has escrito}. &
+        Generar o «buscar» referencias bibliográficas sin verificarlas. \\
+        Generar borradores de pruebas que después revisas. &
+        Introducir datos personales o confidenciales en servicios externos. \\
+        Lluvia de ideas que después contrastas con fuentes. &
+        Usar código que no entiendes y no puedes explicar en la defensa. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Durante el trabajo: registrar}
+
+Lleva un registro con la herramienta y su versión, la fecha, la tarea, la parte afectada y cómo verificaste el resultado. Guarda los \textit{prompts} importantes. Las taxonomías de delegación como GAIDeT~\cite{suchikova2025gaidet} o los roles de contribución CRediT~\cite{brand2015beyond} ayudan a describir con precisión qué hizo la herramienta.
+
+\subsection{Al final: declarar}
+
+La plantilla incluye una \textbf{declaración} breve después del resumen (orden \texttt{\textbackslash declaracionIA} en \texttt{frontmatter/resumen.tex}) y un \textbf{registro detallado} en un apéndice (\texttt{appendices/registro-uso-ia.tex}). Si no has usado IA, declara también que no la has usado.
+
+\begin{cuidado}[Lo que detectan los tribunales]
+    Textos que «suenan a ChatGPT» (párrafos genéricos, «pura paja», enumeraciones vacías), referencias inexistentes, diapositivas generadas con imágenes pixeladas y, sobre todo, estudiantes que no saben explicar su propio código. En la defensa te pueden preguntar por cualquier parte del trabajo.
+\end{cuidado}
+
+\section{La IA como componente del sistema}
+
+Si tu TFG integra un \gls{llm}, trátalo como cualquier otro componente de ingeniería: se diseña, se prueba y se evalúa.
+
+\begin{itemize}
+    \item \textbf{Documenta el modelo}: proveedor, nombre y versión exacta, fecha, parámetros y coste por token. Los modelos de las \glspl{api} cambian y se retiran, y eso afecta a la reproducibilidad~\cite{sallou2024breaking}.
+    \item \textbf{Versiona los \textit{prompts}} en el repositorio, igual que el código. Las técnicas de \textit{prompting}~\cite{wei2022chain,white2023prompt} se describen y justifican.
+    \item \textbf{Evalúa con un protocolo}: un conjunto de casos de prueba con respuesta esperada, separado del que usaste para ajustar los \textit{prompts}; métricas definidas (por ejemplo, las de RAGAS para sistemas \acrshort{rag}~\cite{es2024ragas}); varias ejecuciones, porque los modelos no son deterministas; y, si usas un LLM como juez, valídalo con anotaciones humanas~\cite{zheng2023judging}. Una evaluación holística considera también la robustez, los sesgos, la latencia y el coste~\cite{liang2023helm}.
+    \item \textbf{Analiza la seguridad} con el OWASP Top~10 para aplicaciones LLM~\cite{owasp2025llm}: inyección de \textit{prompts}, fuga de información sensible, gestión insegura de las salidas, permisos excesivos de los agentes.
+    \item \textbf{Considera el marco legal}: clasifica el sistema según el nivel de riesgo del Reglamento europeo de IA~\cite{euaiact2024} (un asistente conversacional suele tener riesgo limitado, con la obligación de informar al usuario de que interactúa con una IA), aplica el \gls{rgpd} y respeta las licencias de los modelos y los datos.
+    \item \textbf{Reconoce las amenazas a la validez} propias de los LLM: contaminación de los datos de entrenamiento, deriva entre versiones, dependencia del proveedor~\cite{wagner2025towards,baltes2025guidelines}.
+    \item \textbf{Estima la huella}: el consumo energético del entrenamiento o la inferencia puede estimarse con herramientas como Green Algorithms~\cite{lannelongue2021green}.
+\end{itemize}

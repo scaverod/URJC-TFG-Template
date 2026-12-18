@@ -1,0 +1,30 @@
+% Planificación por sprints (pgfgantt). Una barra por sprint y los hitos del TFG.
+\begin{ganttchart}[
+    x unit=0.42cm, y unit chart=0.55cm, hgrid, vgrid={*1{gray!30, dotted}},
+    time slot format=simple, bar height=0.6,
+    bar/.append style={fill=guiacolor!70, draw=guiacolor!90!black},
+    milestone/.append style={fill=schoolcolor, draw=schoolcolor},
+    group/.append style={fill=gray!60},
+    title label font=\scriptsize, bar label font=\scriptsize, milestone label font=\scriptsize\itshape,
+    group label font=\scriptsize\bfseries]{1}{30}
+    \gantttitle{Semana del proyecto (oct. 2026 -- abr. 2027)}{30} \\
+    \gantttitlelist{1,...,30}{1} \\
+    \ganttgroup{Inicio}{1}{4} \\
+    \ganttbar{Sprint 0: propuesta y estado del arte}{1}{4} \\
+    \ganttmilestone{Acuerdo de tutela}{1} \\
+    \ganttgroup{Desarrollo}{5}{18} \\
+    \ganttbar{Sprint 1: autenticación y TFG}{5}{6} \\
+    \ganttbar{Sprint 2: \textit{sprints} y HU}{7}{8} \\
+    \ganttbar{Sprint 3: asistente RAG}{9}{10} \\
+    \ganttbar{Sprint 4: entregas y actas}{11}{12} \\
+    \ganttbar{Sprint 5: panel del tutor}{13}{14} \\
+    \ganttbar{Sprint 6: despliegue y CI/CD}{15}{16} \\
+    \ganttbar{Sprint 7: validación con usuarios}{17}{18} \\
+    \ganttmilestone{MVP desplegado}{16} \\
+    \ganttgroup{Memoria y defensa}{19}{30} \\
+    \ganttbar{Redacción de la memoria}{12}{26} \\
+    \ganttbar{Revisiones con el tutor}{22}{27} \\
+    \ganttmilestone{Depósito}{27} \\
+    \ganttbar{Preparación de la defensa}{28}{30} \\
+    \ganttmilestone{Defensa}{30}
+\end{ganttchart}

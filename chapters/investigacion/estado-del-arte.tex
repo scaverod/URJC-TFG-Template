@@ -1,0 +1,59 @@
+\chapter{Definición del problema y estado del arte}
+\label{ch:inv-estado-arte}
+
+\begin{guia}
+    Dos partes: la \textbf{definición formal} del problema (notación, función objetivo, restricciones y un \textbf{ejemplo pequeño con figura}) y la \textbf{revisión de la literatura}, explicando cómo se buscó y organizando los trabajos por enfoques. Termina identificando el algoritmo y las instancias de referencia con los que te compararás.
+\end{guia}
+
+\begin{cuidado}
+    Una definición formal sin ejemplo es difícil de seguir, y un ejemplo sin definición formal no es riguroso. Pon los dos. Define toda la notación antes de usarla y mantenla igual en toda la memoria.
+\end{cuidado}
+
+Este capítulo define formalmente el problema de minimización del ancho de corte, ilustra la definición con un ejemplo y revisa los principales métodos propuestos en la literatura para resolverlo.
+
+\section{Definición formal}
+
+Sea $G=(V,E)$ un grafo no dirigido con $n=|V|$ vértices y $m=|E|$ aristas. Una \textbf{ordenación lineal} es una biyección $\pi: V \rightarrow \{1, \ldots, n\}$ que asigna a cada vértice una posición. Para cada posición $p \in \{1,\ldots,n-1\}$, el \textbf{corte} $C_\pi(p)$ es el número de aristas con un extremo en las posiciones $1,\ldots,p$ y el otro en las posiciones $p+1,\ldots,n$:
+\begin{equation}
+    C_\pi(p) = \left| \{ (u,v) \in E : \pi(u) \leq p < \pi(v) \} \right|.
+\end{equation}
+
+El \textbf{ancho de corte} de la ordenación es el máximo de sus cortes, y el \gls{cmp} consiste en encontrar la ordenación que lo minimiza:
+\begin{equation}
+    \label{eq:cmp}
+    \mathrm{CW}(G) = \min_{\pi \in \Pi} \; \max_{1 \leq p < n} C_\pi(p),
+\end{equation}
+donde $\Pi$ es el conjunto de las $n!$ ordenaciones posibles.
+
+\section{Ejemplo}
+
+La figura~\ref{fig:ejemplo-cmp} muestra un grafo de cinco vértices dispuesto en la ordenación $\pi = (A, B, C, D, E)$. Los cortes son $C_\pi = (2, 3, 2, 1)$, por lo que el ancho de corte de esta ordenación es~3.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[v/.style={circle, draw, thick, fill=investigacioncolor!15, minimum size=7mm, font=\small}]
+        \foreach \l [count=\i] in {A,B,C,D,E} \node[v] (\l) at (2*\i,0) {\l};
+        \draw[thick] (A) -- (B);
+        \draw[thick] (A) to[bend left=45] (C);
+        \draw[thick] (B) to[bend left=45] (D);
+        \draw[thick] (B) to[bend right=40] (E);
+        \foreach \x/\c in {3/2, 5/3, 7/2, 9/1} {
+            \draw[dashed, schoolcolor] (\x,-0.8) -- (\x,1.6);
+            \node[font=\scriptsize, text=schoolcolor] at (\x,-1.05) {$C=\c$};
+        }
+    \end{tikzpicture}
+    \caption{Ordenación lineal de un grafo con ancho de corte 3. Las líneas discontinuas marcan los cortes. Elaboración propia.}
+    \label{fig:ejemplo-cmp}
+\end{figure}
+
+\section{Revisión de la literatura}
+
+\begin{investigacion}[Cómo documentar la búsqueda]
+    Indica las bases de datos (Scopus, Web of Science, Google Scholar, dblp), la cadena de búsqueda, el periodo, los criterios de inclusión y exclusión y el número de trabajos en cada fase. Aunque un TFG no exige una revisión sistemática completa~\cite{kitchenham2007guidelines}, contar el procedimiento hace la revisión reproducible.
+\end{investigacion}
+
+La búsqueda se realizó en Scopus y Google Scholar con la cadena \texttt{(\textquotedbl{}cutwidth\textquotedbl{} OR \textquotedbl{}cut width\textquotedbl{}) AND (minimization OR heuristic OR metaheuristic)}, sin restricción de fecha, y se completó revisando las referencias de los trabajos encontrados (\textit{snowballing}~\cite{wohlin2014snowballing}). Los enfoques identificados se agrupan en métodos exactos, como el algoritmo de ramificación y acotación de Martí et al.~\cite{marti2013cutwidth}, que resuelve de forma óptima instancias pequeñas y proporciona el conjunto de instancias de referencia habitual, y métodos metaheurísticos, entre los que destacan las variantes de búsqueda de vecindad variable~\cite{mladenovic1997vns}. El algoritmo de referencia de este trabajo es el mejor método metaheurístico publicado para el conjunto de instancias utilizado.
+
+\begin{cuidado}
+    En la plantilla, la revisión es deliberadamente breve. En tu TFG, describe cada trabajo relevante (qué propone, cómo lo evalúa, qué resultados obtiene) y resume la revisión en una tabla: enfoque, año, tipo de método e instancias.
+\end{cuidado}

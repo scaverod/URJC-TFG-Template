@@ -1,0 +1,9 @@
+% Método científico integrado con sprints (TFG de investigación)
+\begin{tikzpicture}[
+    st/.style={draw, thick, rounded corners=4pt, fill=investigacioncolor!10, align=center, font=\scriptsize, minimum width=2.4cm, minimum height=0.9cm},
+    arr/.style={-{Stealth[length=2mm]}, thick}]
+    \foreach \t/\a [count=\i] in {Observación/90, Pregunta de\\investigación/30, Hipótesis/-30, Diseño del\\experimento/-90, Experimentación\\y análisis/-150, Conclusión y\\difusión/150}
+        \node[st] (n\i) at (\a:2.9) {\t};
+    \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/1} \draw[arr] (n\i) -- (n\j);
+    \node[align=center, font=\scriptsize\itshape] at (0,0) {cada vuelta\\= uno o varios\\\textit{sprints}};
+\end{tikzpicture}

@@ -1,0 +1,101 @@
+\chapter{Experimentación}
+\label{ch:inv-experimentacion}
+
+\begin{guia}
+    El corazón de un TFG de investigación. Orden recomendado:
+    \begin{enumerate}
+        \item \textbf{Entorno}: hardware, sistema operativo, lenguaje y versiones, semillas.
+        \item \textbf{Instancias o conjuntos de datos}: origen, tamaño, características; separa las de \textbf{ajuste} de las de \textbf{evaluación final}.
+        \item \textbf{Métricas}: defínelas \emph{antes} de las tablas (valor medio, desviación respecto al mejor conocido, número de mejores, tiempo).
+        \item \textbf{Experimentación preliminar}: ajuste de parámetros (preferiblemente automático, con irace~\cite{lopezibanez2016irace} u Optuna) y análisis de componentes.
+        \item \textbf{Experimentación final}: comparación con el estado del arte \textbf{con tests estadísticos}.
+        \item \textbf{Discusión} y \textbf{amenazas a la validez}.
+    \end{enumerate}
+\end{guia}
+
+\begin{cuidado}[Lo que preguntan los tribunales]
+    «¿Es estadísticamente significativa la mejora?», «¿Cuántas ejecuciones? ¿Cómo controlas la aleatoriedad?», «¿Has usado las mismas instancias para ajustar y para comparar?», «7 instancias son pocas», «¿Por qué tantos decimales?». Responde a todas en la memoria antes de que te las hagan.
+\end{cuidado}
+
+\begin{consejo}[Tablas y gráficas desde los datos]
+    Las tablas y la gráfica de este capítulo se generan \textbf{directamente de los ficheros CSV} de \texttt{figures/datos/} con \texttt{pgfplotstable} y \texttt{pgfplots}. Si repites un experimento, vuelves a ejecutar el \textit{script} y la memoria se actualiza sola, sin copiar números a mano. Los datos de este ejemplo son \textbf{ilustrativos}: los genera \texttt{generar\_datos\_ejemplo.py}.
+\end{consejo}
+
+Este capítulo describe el diseño experimental, los resultados del ajuste de parámetros y del análisis de componentes, la comparación final con el algoritmo de referencia y su análisis estadístico, y termina con la discusión de los resultados y de las amenazas a su validez.
+
+\section{Diseño experimental}
+
+\paragraph{Entorno.} Todos los experimentos se ejecutaron en un ordenador con un procesador de 8 núcleos a 3,2\,GHz y 16\,GB de RAM, con Ubuntu 24.04 y Java~21. Cada algoritmo se ejecutó de forma secuencial con una semilla fija por instancia, registrada junto a los resultados.
+
+\paragraph{Instancias.} Se utilizaron 36 instancias de grafos de entre 40 y 400 vértices: 6 para el ajuste de parámetros y las 30 restantes para la evaluación final. Ninguna instancia se usó en ambas fases.
+
+\paragraph{Métricas.} Para cada algoritmo se informa del valor medio de la función objetivo (\textit{Valor}), la desviación porcentual media respecto al mejor valor conocido (\textit{Desv.}), el número de instancias en que se alcanza el mejor valor conocido (\textit{\#Mejores}) y el tiempo medio de ejecución en segundos (\textit{Tiempo}).
+
+\section{Experimentación preliminar}
+
+El parámetro $\alpha$ y el número de iteraciones se ajustaron con irace~\cite{lopezibanez2016irace} sobre las 6 instancias de ajuste, con un presupuesto de 1\,000 ejecuciones. La configuración seleccionada fue $\alpha = 0{,}25$. Para responder a la pregunta PI1, se evaluaron por separado la fase constructiva sola (GRASP-C) y el método completo (GRASP-BL).
+
+\section{Experimentación final}
+
+La tabla~\ref{tab:resumen-experimentos} resume los resultados sobre las 30 instancias de evaluación; el detalle por instancia está en el apéndice~\ref{ap:resultados-instancia}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Resumen de resultados sobre las 30 instancias de evaluación (datos ilustrativos).}
+    \label{tab:resumen-experimentos}
+    \pgfplotstabletypeset[
+        col sep=comma, string type,
+        columns={algoritmo,valor,desv,mejores,tiempo},
+        columns/algoritmo/.style={column name=\textbf{Algoritmo}, column type=l},
+        columns/valor/.style={column name=\textbf{Valor}, column type=r, numeric type, fixed, fixed zerofill, precision=2},
+        columns/desv/.style={column name=\textbf{Desv. (\%)}, column type=r, numeric type, fixed, fixed zerofill, precision=2},
+        columns/mejores/.style={column name=\textbf{\#Mejores}, column type=r},
+        columns/tiempo/.style={column name=\textbf{Tiempo (s)}, column type=r, numeric type, fixed, fixed zerofill, precision=2},
+        every head row/.style={before row=\toprule, after row=\midrule},
+        every last row/.style={after row=\bottomrule},
+    ]{figures/datos/resumen.csv}
+\end{table}
+
+La figura~\ref{fig:boxplot} muestra la distribución de las desviaciones por instancia. GRASP-BL obtiene desviaciones menores y menos dispersas que el algoritmo de referencia, mientras que la fase constructiva sola queda lejos de ambos.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.85\textwidth, height=6cm,
+            boxplot/draw direction=y,
+            ylabel={Desviación respecto al mejor conocido (\%)},
+            xtick={1,2,3}, xticklabels={Referencia, GRASP-C, GRASP-BL},
+            ymajorgrids, grid style={gray!25},
+            tick label style={font=\small}, label style={font=\small}]
+            \addplot+[boxplot, fill=gray!30, draw=gray!70!black, mark=*, mark options={gray}]
+                table[col sep=comma, y=ref]{figures/datos/desviaciones.csv};
+            \addplot+[boxplot, fill=consejocolor!30, draw=consejocolor!70!black, mark=*, mark options={consejocolor}]
+                table[col sep=comma, y=grasp_c]{figures/datos/desviaciones.csv};
+            \addplot+[boxplot, fill=investigacioncolor!30, draw=investigacioncolor!70!black, mark=*, mark options={investigacioncolor}]
+                table[col sep=comma, y=grasp_bl]{figures/datos/desviaciones.csv};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Distribución de la desviación por instancia de cada algoritmo (datos ilustrativos). Elaboración propia.}
+    \label{fig:boxplot}
+\end{figure}
+
+\section{Análisis estadístico}
+
+\begin{investigacion}[Qué test usar]
+    Los resultados de algoritmos sobre un conjunto de instancias rara vez cumplen los supuestos de los tests paramétricos, así que se recomiendan \textbf{tests no paramétricos}~\cite{demsar2006statistical,garcia2009study,derrac2011practical}: \textbf{Wilcoxon} de rangos con signo para comparar dos algoritmos y \textbf{Friedman} con un test \textit{post hoc} (Holm, Nemenyi) para comparar varios. Informa también del \textbf{tamaño del efecto} (por ejemplo, $\hat{A}_{12}$ de Vargha y Delaney~\cite{vargha2000critique,arcuri2014hitchhiker}): una diferencia puede ser significativa y a la vez irrelevante. Para algoritmos estocásticos, usa varias ejecuciones independientes por instancia.
+\end{investigacion}
+
+El test de Friedman confirma que existen diferencias significativas entre los tres algoritmos ($\chi^2 = 52{,}15$, $p < 0{,}001$). La comparación por pares con el test de Wilcoxon de rangos con signo entre GRASP-BL y el algoritmo de referencia también resulta significativa ($p = 0{,}011$), con un nivel de significación de $0{,}05$.
+
+\section{Discusión}
+
+Respecto a la pregunta PI1, la fase constructiva por sí sola produce soluciones con una desviación media del 20\,\%, que la búsqueda local reduce al 1,08\,\%: la búsqueda local es el componente que más contribuye a la calidad. Respecto a la pregunta PI2, GRASP-BL alcanza el mejor valor conocido en 23 de las 30 instancias, frente a 16 del algoritmo de referencia, en menos de la mitad de tiempo, y la mejora es estadísticamente significativa.
+
+\section{Amenazas a la validez}
+
+\begin{guia}
+    Toda investigación tiene limitaciones; reconocerlas es una muestra de rigor. Clasifícalas en validez \textbf{interna} (¿hay otra explicación para los resultados?), \textbf{externa} (¿se generalizan?), \textbf{de constructo} (¿mides lo que crees medir?) y \textbf{de conclusión} (¿son correctos los análisis estadísticos?)~\cite{wohlin2024experimentation}.
+\end{guia}
+
+\textbf{Validez interna}: los resultados del algoritmo de referencia se tomaron de su publicación original, obtenidos en otro hardware; para mitigarlo, se compara también el tiempo escalado según la potencia de los procesadores. \textbf{Validez externa}: las instancias proceden de un único conjunto de referencia y no incluyen grafos de más de 400 vértices. \textbf{Validez de conclusión}: se han usado tests no paramétricos y se ha separado el conjunto de ajuste del de evaluación para evitar el sobreajuste de los parámetros.

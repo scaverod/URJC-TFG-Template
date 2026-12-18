@@ -1,0 +1,91 @@
+\chapter{Resultados y validación}
+\label{ch:resultados}
+
+\begin{guia}
+    Demuestra que \textbf{lo construido funciona y cumple los objetivos}. Contenido habitual:
+    \begin{enumerate}
+        \item \textbf{El producto final}: capturas de las pantallas principales, comentadas (no un álbum de fotos: cada captura con su explicación).
+        \item \textbf{Pruebas}: estrategia (pirámide de pruebas), número de pruebas, cobertura, trazabilidad con los criterios de aceptación, análisis estático.
+        \item \textbf{Validación con usuarios}: test de usabilidad (\gls{sus}), encuestas, entrevistas. Describe la muestra y el procedimiento.
+        \item \textbf{Evaluación de componentes específicos}: rendimiento, accesibilidad, calidad del modelo o del asistente.
+        \item \textbf{Limitaciones} y \textbf{amenazas a la validez}.
+    \end{enumerate}
+    Todo resultado debe ir acompañado de su \textbf{interpretación}: ¿es bueno? ¿comparado con qué?
+\end{guia}
+
+\begin{cuidado}
+    \begin{itemize}
+        \item No tener este capítulo. «¿Resultados? ¿Verificación? ¿Validación?» aparece en muchos informes de tribunal.
+        \item Afirmar sin medir: «la aplicación es rápida» ($\to$ ¿cuánto tarda?, ¿con cuántos usuarios?).
+        \item Tablas y gráficas sin comentar, o curvas sin unidades ni leyenda.
+    \end{itemize}
+\end{cuidado}
+
+\begin{investigacion}
+    Este capítulo se convierte en \textbf{Experimentación}: entorno, instancias, ajuste de parámetros, experimentos preliminares y finales, \textbf{tests estadísticos} y discusión. Consulta el capítulo de experimentación de la modalidad de investigación.
+\end{investigacion}
+
+Este capítulo presenta la versión final de Brújula y los resultados de su validación: las pruebas automatizadas, la evaluación del asistente de normativa y el estudio de usabilidad. Termina con un análisis de las limitaciones de la validación.
+
+\section{Producto final}
+
+La aplicación final cubre 21 de las 24 historias de usuario del \textit{backlog}: todas las de prioridad \textit{Must} y \textit{Should} y dos de las cinco \textit{Could}. El panel del tutor (figura~\ref{fig:intro-dashboard}) resume los indicadores del curso y el estado de cada estudiante. La figura~\ref{fig:asistente} muestra el asistente respondiendo dos preguntas frecuentes: cada respuesta incluye el artículo de la normativa del que procede y la interfaz recuerda que se trata de una respuesta generada por \gls{ia}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/capturas/asistente.png}
+    \caption{Asistente de normativa respondiendo con las fuentes citadas. Elaboración propia.}
+    \label{fig:asistente}
+\end{figure}
+
+\begin{consejo}[Capturas de pantalla]
+    Haz las capturas a alta resolución (en un navegador, con un factor de escala de 2), con datos de ejemplo realistas pero \textbf{sin datos personales reales}, y recórtalas para que se vea solo lo relevante. Si la interfaz está en otro idioma, explícalo.
+\end{consejo}
+
+\section{Pruebas automatizadas}
+
+La estrategia de pruebas sigue la pirámide de pruebas~\cite{cohn2009succeeding} (figura~\ref{fig:piramide}): una base amplia de pruebas unitarias rápidas, un conjunto menor de pruebas de integración de la \gls{api} con la base de datos y unas pocas pruebas de extremo a extremo que recorren los flujos críticos en un navegador. Las pruebas de aceptación se derivaron de los criterios Gherkin de cada historia (listado~\ref{lst:gherkin}).
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/diagramas/piramide-pruebas}
+    \caption{Distribución de las pruebas automatizadas según la pirámide de pruebas. Elaboración propia.}
+    \label{fig:piramide}
+\end{figure}
+
+Las 259 pruebas se ejecutan en la integración continua en unos cuatro minutos. La cobertura de líneas alcanza el 84\,\% (objetivo OE6: $\geq 80\%$) y el análisis estático no presenta incidencias críticas.
+
+\section{Evaluación del asistente}
+
+\begin{iagen}[Cómo evaluar un componente basado en LLM]
+    No basta con «lo he probado y responde bien». Construye un \textbf{conjunto de evaluación} (preguntas con respuesta de referencia) \emph{distinto} del que usaste para ajustar los \textit{prompts}, define \textbf{métricas} (exactitud, fidelidad a las fuentes, tasa de rechazo correcto~\cite{es2024ragas}), repite las ejecuciones (los LLM no son deterministas) e informa de la versión del modelo, la fecha, el coste y la latencia. Si usas otro LLM como juez~\cite{zheng2023judging}, valida sus juicios con una muestra anotada a mano. Las guías de Wagner et al.~\cite{wagner2025towards} y Sallou et al.~\cite{sallou2024breaking} recogen las amenazas a la validez típicas.
+\end{iagen}
+
+El asistente se evaluó con un conjunto de 40 preguntas elaborado con el tutor a partir de dudas reales: 34 sobre la normativa y 6 fuera de su ámbito, que el asistente debía rechazar. Ninguna de ellas se utilizó durante el ajuste del \textit{prompt}. Cada pregunta se lanzó tres veces y dos personas valoraron cada respuesta como correcta o incorrecta, resolviendo los desacuerdos por consenso. La tabla~\ref{tab:eval-asistente} resume los resultados.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Evaluación del asistente sobre 40 preguntas $\times$ 3 ejecuciones (datos ilustrativos).}
+    \label{tab:eval-asistente}
+    \begin{tabular}{@{}lr@{}}
+        \toprule
+        \textbf{Métrica} & \textbf{Valor} \\
+        \midrule
+        Respuestas correctas (sobre las 34 preguntas de normativa) & 90,2\,\% \\
+        Respuestas con la fuente correcta citada                    & 94,1\,\% \\
+        Preguntas fuera de ámbito rechazadas correctamente          & 6 de 6 \\
+        Latencia (percentil 95)                                     & 6,8\,s \\
+        Coste total de la evaluación                                & 0,94\,€ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+El asistente supera el umbral del 85\,\% fijado en el objetivo OE5. Los errores se concentraron en preguntas que combinaban información de dos artículos distintos, por ejemplo sobre plazos de depósito y fechas de tribunales grupales.
+
+\section{Estudio de usabilidad}
+
+Doce personas (ocho estudiantes de último curso y cuatro docentes) realizaron cinco tareas representativas con la aplicación y rellenaron después el cuestionario \gls{sus}~\cite{brooke1996sus}. Los participantes firmaron un consentimiento informado y los resultados se trataron de forma anónima. La puntuación media fue de 81,0 (desviación típica 7,4), por encima de la media de referencia de 68 y en la franja calificada como «buena» a «excelente»~\cite{bangor2009sus}, lo que cumple el objetivo OE6.
+
+\section{Limitaciones de la validación}
+
+La muestra del estudio de usabilidad es pequeña y procede de una sola escuela, por lo que los resultados no pueden generalizarse. El conjunto de 40 preguntas, aunque construido a partir de dudas reales, no cubre todos los casos posibles, y los resultados del asistente dependen de la versión concreta del modelo utilizado en abril de 2027.

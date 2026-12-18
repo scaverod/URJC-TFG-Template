@@ -1,0 +1,10 @@
+% Pirámide de pruebas (Cohn, 2009) con los datos del proyecto
+\begin{tikzpicture}[font=\small]
+    \fill[iagencolor!25] (-4.5,0) -- (4.5,0) -- (3,1.4) -- (-3,1.4) -- cycle;
+    \fill[iagencolor!45] (-3,1.4) -- (3,1.4) -- (1.5,2.8) -- (-1.5,2.8) -- cycle;
+    \fill[iagencolor!70] (-1.5,2.8) -- (1.5,2.8) -- (0,4.2) -- cycle;
+    \node at (0,0.7) {\textbf{Unitarias}: 212 pruebas (pytest, Vitest)};
+    \node at (0,2.1) {\textbf{Integración}: 38 (API + BD)};
+    \node[align=center, font=\scriptsize] at (0,3.3) {\textbf{E2E}\\9};
+    \draw[-{Stealth}, thick] (5.2,0.2) -- node[right, align=left, font=\scriptsize]{más lentas,\\más caras,\\más frágiles} (5.2,4);
+\end{tikzpicture}

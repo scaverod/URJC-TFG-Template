@@ -1,59 +1,119 @@
-# Plantilla para Memoria de TFGs y TFMs de la Universidad Rey Juan Carlos
+# Plantilla LaTeX y guía para el TFG en la URJC
 
-Este repositorio contiene una plantilla no oficial para el desarrollo de la memoria
-de Trabajos Fin de Grado (TFG) y Trabajos Fin de Máster (TFM) en la Universidad Rey Juan Carlos. 
+[![Compilar](https://github.com/scaverod/URJC-TFG-Template/actions/workflows/compilar.yml/badge.svg)](https://github.com/scaverod/URJC-TFG-Template/actions/workflows/compilar.yml)
 
-Esta plantilla es una adaptación de la plantilla de la Universidad Politécnica de Madrid (UPM) que podrás localizar en [https://github.com/blazaid/UPM-Report-Template](https://github.com/blazaid/UPM-Report-Template). La plantilla se ofrece bajo la licencia
-[Creative Commons 4.0 BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+Plantilla **no oficial** para la memoria de Trabajos Fin de Grado (TFG) y Fin de
+Máster (TFM) de la Universidad Rey Juan Carlos, pensada sobre todo para la
+**Escuela Técnica Superior de Ingeniería Informática (ETSII)**.
 
-## Descripción
+No es solo un formato: la memoria de ejemplo es **a la vez una guía y un TFG
+completo**. Cada capítulo explica qué hay que contar, qué exige la normativa y qué
+errores señalan los tribunales, y a continuación lo muestra con el ejemplo de un
+TFG ficticio. Cuando terminas, un interruptor quita todas las ayudas y deja la
+memoria lista para entregar.
 
-La memoria es un componente esencial en la presentación de TFG y TFM. Esta plantilla
-proporciona (o al menos lo intenta) una estructura y formato predefinidos que tratan
-de facilitar la creación y presentación de la memoria.
+![Misma página con la guía activada y desactivada](docs/img/guia-vs-final.png)
 
-### Características
+## Qué incluye
 
-- Estructura clara y coherente para una memoria académica.
-- Diseño profesional y agradable a la vista.
-- Portada y contraportada personalizables con el logotipo de la UPM y otros detalles
-  como la escuela.
-- Secciones predefinidas para resumen, introducción, objetivos, metodología, resultados,
-  conclusiones, referencias, etc.
-- Citas y referencias bibliográficas en formato adecuado.
-- Plantillas de cuadros y figuras para facilitar la presentación de datos.
-- Utiliza el formato LaTeX para garantizar la calidad tipográfica y la facilidad de edición.
+- **Dos modalidades de TFG** con la estructura habitual de cada una:
+  - **Desarrollo** (por defecto): una aplicación web con un asistente basado en LLM. Incluye historias de usuario con criterios en Gherkin, diagrama de casos de uso, arquitectura C4, modelo de datos, Scrum con Gantt y *burndown*, presupuesto, pruebas y SUS.
+  - **Investigación**: una metaheurística para un problema de optimización, con hipótesis y preguntas de investigación, pseudocódigo, experimentación y tests estadísticos. Tablas y gráficas se generan directamente desde ficheros CSV.
+- **Cajas didácticas** que desaparecen con `guia=false`: qué contar, ejemplo, consejo, errores frecuentes, normativa, adaptación para investigación y uso de IA generativa.
+- **Apéndices de guía**: hoja de ruta del TFG en la ETSII (de la elección del tema a la nota), tipos de TFG, uso responsable de la IA generativa, cómo escribir, **cómo preparar la defensa** (con la rúbrica del tribunal) y manual de LaTeX.
+- **Declaración de uso de IA generativa** y apéndice de registro de uso, como recomiendan la Crue y la nueva normativa.
+- Portada oficial de la ETSII (Anexo I), resumen en español e inglés, glosario y siglas, licencia Creative Commons configurable (Anexo IV) y contador automático de páginas.
+- **Diagramas como código** (TikZ/pgfplots): editables, versionables y nítidos a cualquier tamaño.
+- **Bibliografía comentada** con más de 80 referencias seleccionadas: metodologías, requisitos, arquitectura, seguridad, IA generativa, investigación empírica y estadística ([`recursos/`](recursos/README.md)).
+- **Normativa** de la ETSII y de la URJC ([`normativa/`](normativa/README.md)) e índice comentado de **TFG reales** que sirven de referencia ([`ejemplos/`](ejemplos/README.md)).
+- Compilación automática en **GitHub Actions**: cada *release* publica los PDF de ejemplo.
 
-### Requisitos
+![Algunas páginas de la memoria de ejemplo](docs/img/paginas.png)
 
-Para utilizar esta plantilla, es necesario:
+## Empezar
 
-- Un sistema de composición de documentos LaTeX instalado en tu computadora.
-- Soporte de XeLaTex.
-- Familiaridad básica con LaTeX y su funcionamiento.
-- Editor de texto compatible con LaTeX (por ejemplo, TeXstudio, Texmaker, etc.).
+### Overleaf
 
-O también puedes usar el editor de textos Overleaf, online y que tiene disponible
-la plantilla directamente para su uso
-[en este enlace](https://giphy.com/stickers/work-progress-workinprogress-Lr4HRF6DEEJo90SQXF).
+1. Descarga el repositorio como ZIP (*Code → Download ZIP*).
+2. En Overleaf: *New Project → Upload Project* y sube el ZIP.
+3. En *Menu → Settings*, elige el compilador **XeLaTeX** y el documento principal `report.tex`.
 
-## Contribución
+### En tu ordenador
 
-Si deseas contribuir a este proyecto, puedes realizar los siguientes pasos:
+Necesitas una distribución de TeX reciente (TeX Live, MacTeX o MiKTeX) con
+`latexmk`, `biber` y `makeglossaries`.
 
-- Haz un fork de este repositorio.
-- Realiza los cambios o mejoras que desees en tu propio fork.
-- Envía una solicitud de extracción (_pull request_) con tus cambios propuestos.
+```bash
+make            # memoria con guía, modalidad de desarrollo   → report.pdf
+make investigacion   # memoria con guía, modalidad de investigación
+make final      # memoria sin las cajas de guía
+make limpiar    # borra los ficheros auxiliares
+```
 
-## Licencia
+Sin `make`: `latexmk report.tex` (la configuración está en `latexmkrc`).
 
-Esta plantilla se distribuye bajo la licencia Creative Commons 4.0 BY-NC-SA. Puedes
-utilizarla, modificarla y compartir tus cambios siempre que se respeten los términos de la
-licencia.
+### Los dos interruptores
 
-## Contacto
+En `report.tex`:
 
-Si tienes alguna pregunta o sugerencia sobre esta plantilla, no dudes en ponerte en contacto
-conmingo: [sergio.cavero@urjc.es](mailto:sergio.cavero@urjc.es)
+```latex
+\providecommand{\modoGuia}{true}          % false: quita todas las cajas de ayuda
+\providecommand{\modalidadTFG}{desarrollo} % o investigacion
+```
 
-_Este proyecto no es oficial y no está afiliado ni respaldado por la Universidad Rey Juan Carlos._
+`variante-sin-guia.tex` y `variante-investigacion.tex` compilan las otras
+combinaciones sin tocar `report.tex`. Cuando empieces tu TFG, elige la modalidad,
+borra los capítulos que no uses y sustituye el texto de ejemplo por el tuyo.
+
+## Opciones de la clase
+
+```latex
+\documentclass[school=etsii, type=tfg, degree=GIS, authorsex=f, directorsex=m,
+               academicyear=2026/2027, licencia=by-sa, guia=true]{urjc-report}
+```
+
+| Opción | Valores |
+|---|---|
+| `school` | `etsii` (para otra escuela, añade su bloque en `urjc-report.cls`) |
+| `type` | `tfg`, `tfm` |
+| `degree` | código del grado (`GIS`, `GII`, `GIC`, `GDDV`…); la lista completa está en el apéndice «Escuelas y titulaciones» |
+| `authorsex`, `directorsex` | `m`, `f` (ajusta «autor/a», «tutor/a») |
+| `licencia` | `by`, `by-sa`, `by-nd`, `by-nc`, `by-nc-sa`, `by-nc-nd` o `ninguna` |
+| `guia` | `true`, `false` |
+
+## Estructura
+
+```
+report.tex                  Documento principal: datos del TFG y orden de capítulos
+urjc-report.cls             La clase: formato, portada, cajas de guía, utilidades
+frontmatter/                Resumen y abstract, agradecimientos, glosario y siglas
+chapters/                   Capítulos de la modalidad de desarrollo
+chapters/investigacion/     Capítulos de la modalidad de investigación
+appendices/                 Apéndices de la memoria (historias de usuario, despliegue, registro de IA…)
+appendices/guia/            Apéndices de guía (solo con guia=true)
+figures/diagramas/          Diagramas TikZ (casos de uso, C4, Gantt, burndown…)
+figures/capturas/           Capturas de pantalla del ejemplo
+figures/datos/              CSV de los experimentos y el script que los genera
+references.bib              Bibliografía (comentada en recursos/README.md)
+normativa/                  Reglamentos de la ETSII y de la URJC
+recursos/                   Lecturas recomendadas por tema
+ejemplos/                   Índice de TFG reales de referencia
+```
+
+## Antes de usarla
+
+- **La normativa cambia casi cada curso.** La guía resume la vigente a finales de 2026; comprueba siempre la versión publicada en la web de la ETSII y, ante cualquier duda, pregunta a tu tutor.
+- Los datos del ejemplo (cifras, nombres, capturas, resultados) son **ilustrativos**. No los cites como reales.
+- La plantilla no sustituye a tu tutor: acordad con él o ella la estructura, el alcance y el uso de la IA generativa.
+
+## Créditos y licencia
+
+Basada en la [plantilla de la UPM](https://github.com/blazaid/UPM-Report-Template)
+(`blazaid`) y adaptada a la URJC. Mantenida por Sergio Cavero (ETSII, URJC).
+Se distribuye con licencia
+[Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Los documentos de `normativa/` pertenecen a sus autores (URJC y Crue) y se incluyen
+como copia de consulta.
+
+¿Has encontrado un error o tienes una mejora? Abre un
+[*issue*](https://github.com/scaverod/URJC-TFG-Template/issues) o un *pull request*.

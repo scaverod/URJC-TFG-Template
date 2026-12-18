@@ -1,0 +1,62 @@
+\chapter{Escribir la memoria: estilo y errores frecuentes}
+\label{ap:escritura}
+
+La presentación escrita vale el 30\,\% de la nota y condiciona la impresión del tribunal sobre todo lo demás. Este apéndice reúne las recomendaciones de estilo más útiles y los errores que los tribunales de la ETSII han señalado con más frecuencia en TFG reales entre 2021 y 2026. Para profundizar, \textit{Writing for Computer Science} de Zobel~\cite{zobel2014writing} y \textit{The Craft of Research}~\cite{booth2024craft} son lecturas muy recomendables.
+
+\section{Cómo escribir}
+
+\begin{itemize}
+    \item \textbf{Escribe para un ingeniero que no conoce tu proyecto}. Ni des por sabido lo específico de tu trabajo ni expliques lo básico del grado.
+    \item \textbf{Cada capítulo y cada sección empiezan con un párrafo} que anuncia su contenido. Nunca dos títulos seguidos.
+    \item \textbf{Un párrafo, una idea}. Frases cortas. Evita las frases de relleno («cabe destacar que», «es importante mencionar que»).
+    \item \textbf{Persona y tiempo verbal consistentes}. Lo habitual es la forma impersonal («se ha desarrollado») o la primera persona del plural, y el pasado para lo que hiciste. No mezcles.
+    \item \textbf{Afirma solo lo que puedas demostrar}. Cada afirmación necesita una cita, un dato o un experimento.
+    \item \textbf{Términos en otros idiomas en cursiva}, siempre igual (\textit{framework}, \textit{sprint}). Si existe un término en español extendido, úsalo.
+    \item \textbf{Siglas}: se definen la primera vez que aparecen; las inglesas, con su forma inglesa («LLM, del inglés \textit{Large Language Model}»). La plantilla lo hace automáticamente con \texttt{\textbackslash gls}. En español, las siglas no llevan plural con «s».
+    \item \textbf{Lenguaje igualitario}: sigue las recomendaciones de la carpeta \texttt{normativa/}~\cite{igualdad2024lenguaje}.
+    \item \textbf{Números}: coma decimal en español (3,14), el mismo número de decimales en toda una tabla, unidades siempre, espacio fino entre número y unidad (\texttt{10\textbackslash,s}). Ojo: dentro de una fórmula escribe \texttt{\$80\textbackslash\%\$}, sin \texttt{\textbackslash,}, porque \texttt{babel} en español ya añade el espacio antes del signo de porcentaje en modo matemático.
+\end{itemize}
+
+\section{Figuras, tablas y código}
+
+\begin{itemize}
+    \item Toda figura y tabla se \textbf{referencia en el texto} antes de aparecer («la figura~3.2 muestra\ldots», con mayúscula o minúscula, pero siempre igual) y se comenta.
+    \item Toda figura que no sea tuya lleva su \textbf{fuente}: «Obtenida de~[x]», «Adaptada de~[x]». En las tuyas puedes indicar «Elaboración propia».
+    \item Diagramas \textbf{vectoriales} (PDF, SVG, TikZ) o capturas a alta resolución. Nada de capturas borrosas ni de diagramas exportados con la cuadrícula del editor.
+    \item Las figuras y las tablas no se salen de los márgenes. El texto de una figura tiene que poder leerse a tamaño de impresión.
+    \item Si la memoria está en español, también deberían estarlo las figuras.
+    \item Código: fragmentos breves, como texto y no como imagen, con fondo claro, pie y número.
+\end{itemize}
+
+\section{Bibliografía}
+
+\begin{itemize}
+    \item Un \textbf{único estilo} de citación en toda la memoria; la plantilla usa IEEE.
+    \item Fuentes de calidad: libros, artículos de revistas y congresos, estándares y documentación oficial. Los blogs, solo como complemento.
+    \item Entradas \textbf{completas}: autores, título, año, editorial o revista y DOI o URL con fecha de consulta.
+    \item La cita va \textbf{antes del punto} y unida a la palabra con un espacio fino: \texttt{texto\textasciitilde\textbackslash cite\{clave\}.}
+    \item \textbf{Nunca cites algo que no hayas leído}, y menos una referencia propuesta por un LLM sin comprobarla: inventan referencias con total naturalidad.
+    \item Usa un gestor de referencias (Zotero, JabRef) y exporta a Bib\TeX{}. El fichero \texttt{references.bib} de la plantilla ya contiene más de 80 referencias verificadas sobre metodología, requisitos, pruebas, IA e investigación.
+\end{itemize}
+
+\section{Errores más frecuentes según los tribunales}
+
+\begin{cuidado}[Los 15 errores más repetidos (2021--2026)]
+    \begin{enumerate}
+        \item Títulos seguidos sin texto entre ellos; capítulos con una sola sección.
+        \item Palabras en inglés unas veces en cursiva y otras no; anglicismos innecesarios.
+        \item Siglas no definidas, definidas varias veces o que no coinciden con la lista.
+        \item Bibliografía desordenada, con estilos mezclados o referencias incompletas.
+        \item Figuras sin fuente, borrosas o sin referenciar en el texto.
+        \item Tablas que se salen de los márgenes o con decimales inconsistentes.
+        \item Mayúsculas inconsistentes en los títulos; tildes olvidadas en las mayúsculas.
+        \item Mezcla de primera persona e impersonal o de presente y futuro.
+        \item Resumen sin resultados o de más de una página.
+        \item Objetivos del TFG confundidos con los de la aplicación.
+        \item Metodología declarada pero no demostrada.
+        \item Diagramas \gls{uml} incorrectos, sobre todo de casos de uso.
+        \item Ausencia de resultados, pruebas o validación.
+        \item Conclusiones que no valoran el cumplimiento de los objetivos.
+        \item Repositorio inaccesible o con todos los \textit{commits} en la última semana.
+    \end{enumerate}
+\end{cuidado}

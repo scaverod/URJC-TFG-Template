@@ -1,38 +1,79 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GLOSARIO Y SIGLAS
+% Se carga en el preámbulo (\loadglsentries). Úsalos en el texto con:
+%   \gls{clave}       -> primera vez: forma larga (CORTA); después: CORTA
+%   \acrshort{clave}  -> solo la sigla       \acrlong{clave} -> solo la forma larga
+%   \glspl{clave}     -> plural
+% Solo aparecen en la lista final las entradas que se usan en el texto.
+% Siglas en inglés: forma larga en inglés y en cursiva («del inglés ...»).
+% En español las siglas no tienen plural con «s»: define shortplural={SIGLA}.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% ---------- Términos ----------
+\newglossaryentry{sprint}{
+    name={\textit{sprint}},
+    description={Iteración de duración fija (habitualmente de una a cuatro semanas) en la que se construye un incremento del producto}
+}
+\newglossaryentry{historia-usuario}{
+    name={historia de usuario},
+    plural={historias de usuario},
+    description={Descripción breve de una funcionalidad desde el punto de vista de quien la usa, con el formato «Como \textit{rol}, quiero \textit{acción}, para \textit{beneficio}» y unos criterios de aceptación verificables}
+}
+\newglossaryentry{metaheuristica}{
+    name={metaheurística},
+    plural={metaheurísticas},
+    description={Estrategia de alto nivel que guía a otros métodos heurísticos para explorar el espacio de soluciones de un problema de optimización y escapar de óptimos locales}
+}
+\newglossaryentry{embedding}{
+    name={\textit{embedding}},
+    description={Representación de un texto como vector numérico de forma que textos de significado parecido quedan próximos en el espacio vectorial}
+}
+
+% ---------- Siglas ----------
+\newacronym[shortplural={TFG}, longplural={Trabajos Fin de Grado}]{tfg}{TFG}{Trabajo Fin de Grado}
+\newacronym[shortplural={TFM}, longplural={Trabajos Fin de Máster}]{tfm}{TFM}{Trabajo Fin de Máster}
+\newacronym{etsii}{ETSII}{Escuela Técnica Superior de Ingeniería Informática}
+\newacronym{urjc}{URJC}{Universidad Rey Juan Carlos}
+\newacronym[longplural={inteligencias artificiales}]{ia}{IA}{inteligencia artificial}
+\newacronym[shortplural={LLM}, longplural={modelos extensos de lenguaje, del inglés \textit{Large Language Models}}]{llm}{LLM}{modelo extenso de lenguaje, del inglés \textit{Large Language Model}}
+\newacronym{rag}{RAG}{generación aumentada por recuperación, del inglés \textit{Retrieval-Augmented Generation}}
+\newacronym[shortplural={API}, longplural={interfaces de programación de aplicaciones, del inglés \textit{Application Programming Interfaces}}]{api}{API}{interfaz de programación de aplicaciones, del inglés \textit{Application Programming Interface}}
+\newacronym[shortplural={HU}, longplural={historias de usuario}]{hu}{HU}{historia de usuario}
+\newacronym{rf}{RF}{requisito funcional}
+\newacronym{rnf}{RNF}{requisito no funcional}
+\newacronym{uml}{UML}{lenguaje unificado de modelado, del inglés \textit{Unified Modeling Language}}
+\newacronym{ci}{CI/CD}{integración y despliegue continuos, del inglés \textit{Continuous Integration / Continuous Delivery}}
+\newacronym{sus}{SUS}{escala de usabilidad del sistema, del inglés \textit{System Usability Scale}}
+\newacronym{rgpd}{RGPD}{Reglamento General de Protección de Datos}
+\newacronym{ods}{ODS}{Objetivos de Desarrollo Sostenible}
+\newacronym{wcag}{WCAG}{pautas de accesibilidad al contenido web, del inglés \textit{Web Content Accessibility Guidelines}}
+\newacronym{adr}{ADR}{registro de decisión de arquitectura, del inglés \textit{Architecture Decision Record}}
+\newacronym{grasp}{GRASP}{procedimiento de búsqueda voraz, aleatorizado y adaptativo, del inglés \textit{Greedy Randomized Adaptive Search Procedure}}
+\newacronym{cmp}{CMP}{problema de minimización del ancho de corte, del inglés \textit{Cutwidth Minimization Problem}}
+\newacronym{bl}{BL}{búsqueda local}
+\newacronym{mvp}{MVP}{producto mínimo viable, del inglés \textit{Minimum Viable Product}}
+
+% ---------- Entradas de demostración ----------
+% Las usa SOLO el apéndice de LaTeX de la guía. Puedes borrarlas cuando
+% quites los apéndices de la guía (si no se usan, no se imprimen).
 \newglossaryentry{arco-perdicion}{
-        name=Arco de la Perdición,
-        description={Arco único que posee poderes destructivos capaz de desatar grandes catástrofes y de traer desgracias a aquellos que se encuentren en su camino}
+    name=Arco de la Perdición,
+    description={Arco legendario de poderes destructivos (ejemplo de término que se escribe con mayúscula)}
 }
 \newglossaryentry{hacha-batalla}{
-        name=hacha de batalla,
-        description={Herramienta antigua utilizada en combate, caracterizada por su doble función de arma y herramienta}
+    name=hacha de batalla,
+    plural=hachas de batalla,
+    description={Arma antigua de combate (ejemplo de término que se escribe en minúscula)}
 }
 \newglossaryentry{python}{
     name={Python},
     plural={Pythonacos},
-    description={El mejor lenguaje de programación}
+    description={Lenguaje de programación (ejemplo de plural personalizado)}
 }
 \newacronym[
-    longplural={inteligencias artificiales}
-    ]{ia}{IA}{inteligencia artificial}
-\newacronym[
-    longplural={organizaciones no gubernamentales},
-    shortplural={ONG}
-    ]{ong}{ONG}{organización no gubernamental}
-\newacronym[
-    description={Proyecto o trabajo a realizar al final de una titulación de Grado},
-    longplural={Trabajo Fin de Grado}
-    ]{tfg}{TFG}{Trabajo Fin de Grado}
-\newacronym[
-    description={Proyecto o trabajo a realizar al final de una titulación de Máster},
-    longplural={Trabajo Fin de Máster}
-    ]{tfm}{TFM}{Trabajo Fin de Máster}
-\newacronym[
-    description={Role-Playing Game. Juego de rol},
+    description={\textit{Role-Playing Game}. Juego de rol},
     shortplural={RPG}
     ]{rpg}{RPG}{\textit{Role-Playing Game}}
 \newacronym[
-    description={S.P.E.C.I.A.L es la sigla usada para los atributos de Fuerza (\textbf{S}trenght), Percepción (\textbf{P}erception), Resistencia (\textbf{E}ndurance), Carisma, (\textbf{C}harisma), Inteligencia, (\textbf{I}ntelligence), Agilidad, (\textbf{A}gility), y Suerte (\textbf{L}uck)},
-    ]{special}{SPECIAL}{\textit{Strenght, Perception, Endurance, Charisma, Intelligence, Agility \& Luck}}
-
-
-
+    description={Siglas de los atributos \textit{Strength, Perception, Endurance, Charisma, Intelligence, Agility} y \textit{Luck}},
+    ]{special}{SPECIAL}{\textit{Strength, Perception, Endurance, Charisma, Intelligence, Agility \& Luck}}

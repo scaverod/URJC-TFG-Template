@@ -1,0 +1,51 @@
+\chapter{Objetivos}
+\label{ch:objetivos}
+
+\begin{guia}
+    Los objetivos son \textbf{el contrato del TFG}: en las conclusiones tendrás que decir, uno por uno, si se han cumplido y en qué grado, y la rúbrica del tribunal valora específicamente su «formulación y adecuación» (7,5\,\% de la nota). Incluye:
+    \begin{itemize}
+        \item Un \textbf{objetivo general}: una frase que resume la finalidad del trabajo.
+        \item Entre 4 y 8 \textbf{objetivos específicos}: en infinitivo, verificables y que juntos alcanzan el general.
+        \item Opcionalmente, el \textbf{alcance} (qué queda fuera) y los objetivos formativos o personales.
+    \end{itemize}
+    Un buen objetivo es específico, medible, alcanzable, relevante y acotado en el tiempo (\textit{SMART}). Pregúntate: ¿cómo demostraré al final que lo he conseguido?
+\end{guia}
+
+\begin{cuidado}
+    \begin{itemize}
+        \item \textbf{Confundir el objetivo del TFG con el de la aplicación}. «Que el usuario pueda gestionar sus tareas» es un requisito de la aplicación; «Desarrollar y validar una aplicación que\ldots» es un objetivo del TFG.
+        \item Objetivos no verificables: «aprender React», «hacer una aplicación útil».
+        \item Escribir los objetivos de la \emph{memoria} («describir el estado del arte») en lugar de los del trabajo.
+    \end{itemize}
+\end{cuidado}
+
+\begin{investigacion}
+    Formula \textbf{preguntas de investigación} (PI1, PI2\ldots) o \textbf{hipótesis} contrastables antes de los objetivos. Por ejemplo: «H1: la búsqueda local basada en inserciones reduce el ancho de corte respecto al estado del arte en tiempos de cómputo comparables». Cada pregunta o hipótesis debe responderse explícitamente en las conclusiones. Consulta la modalidad de investigación de esta plantilla.
+\end{investigacion}
+
+Este capítulo define la finalidad del trabajo mediante un objetivo general, que se concreta en un conjunto de objetivos específicos verificables, y delimita su alcance.
+
+\section{Objetivo general}
+
+El objetivo general de este trabajo es \textbf{diseñar, desarrollar, desplegar y validar una aplicación web que centralice el seguimiento de los Trabajos Fin de Grado e incorpore un asistente basado en \glspl{llm} capaz de responder dudas sobre la normativa citando sus fuentes}.
+
+\section{Objetivos específicos}
+
+Para alcanzar el objetivo general se plantean los siguientes objetivos específicos:
+
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=*]
+    \item \label{oe:analisis} Analizar las herramientas existentes para la gestión de trabajos académicos y los asistentes conversacionales basados en \glspl{llm}, identificando sus limitaciones.
+    \item \label{oe:requisitos} Especificar los requisitos del sistema mediante historias de usuario priorizadas, validadas con el tutor en su papel de \textit{Product Owner}.
+    \item \label{oe:arquitectura} Diseñar una arquitectura modular que separe la gestión del TFG del asistente, de forma que el proveedor del \gls{llm} pueda sustituirse sin afectar al resto del sistema.
+    \item \label{oe:implementacion} Implementar la aplicación aplicando una adaptación de Scrum y prácticas de integración continua.
+    \item \label{oe:asistente} Construir un asistente \acrshort{rag} sobre la normativa de TFG de la \gls{etsii} y evaluarlo con un conjunto de preguntas de referencia, con un objetivo de al menos un 85\,\% de respuestas correctas.
+    \item \label{oe:validacion} Validar la aplicación mediante pruebas automatizadas (cobertura mínima del 80\,\%) y un estudio de usabilidad con usuarios reales (\gls{sus} superior a 68, la media de referencia).
+\end{enumerate}
+
+\begin{consejo}
+    Fíjate en que los objetivos OE5 y OE6 incluyen un \textbf{umbral numérico}. Así, en las conclusiones podrás decir objetivamente si se han cumplido. Y numéralos (OE1, OE2\ldots) para poder referirte a ellos en el resto de la memoria.
+\end{consejo}
+
+\section{Alcance}
+
+Quedan fuera del alcance de este trabajo la integración con la plataforma oficial de gestión de TFG de la universidad (gestion2.urjc.es/tfg), para la que no existe una \gls{api} pública, y la gestión de la convocatoria y evaluación de tribunales, que se realiza a través de dicha plataforma. Brújula complementa, y no sustituye, los procedimientos oficiales.

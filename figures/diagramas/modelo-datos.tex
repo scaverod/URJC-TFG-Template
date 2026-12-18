@@ -1,0 +1,17 @@
+% Modelo de datos (entidad-relación simplificado, notación de cardinalidades)
+\begin{tikzpicture}[
+    ent/.style={rectangle split, rectangle split parts=2, draw, thick, font=\scriptsize, align=left,
+                rectangle split part fill={schoolcolor!80!black, white}, text width=3.1cm, inner sep=3pt},
+    rel/.style={thick}, card/.style={font=\scriptsize}]
+    \node[ent] (usu) at (0,0) {\textcolor{white}{\textbf{Usuario}}\nodepart{two}\underline{id}\\nombre\\email\\rol \{est, tut, coo\}};
+    \node[ent] (tfg) at (6.5,0) {\textcolor{white}{\textbf{TFG}}\nodepart{two}\underline{id}\\título\\curso\\estado};
+    \node[ent] (spr) at (13,0) {\textcolor{white}{\textbf{Sprint}}\nodepart{two}\underline{id}\\número\\inicio, fin\\objetivo};
+    \node[ent] (hu)  at (13,-4.2) {\textcolor{white}{\textbf{HistoriaUsuario}}\nodepart{two}\underline{id}\\descripción\\prioridad (MoSCoW)\\puntos, estado};
+    \node[ent] (ent) at (6.5,-4.2) {\textcolor{white}{\textbf{Entrega}}\nodepart{two}\underline{id}\\fichero, versión\\fecha\\comentario tutor};
+    \node[ent] (reu) at (0,-4.2) {\textcolor{white}{\textbf{Reunión}}\nodepart{two}\underline{id}\\fecha\\acta\\acuerdos};
+    \draw[rel] (usu) -- node[card, above, pos=0.15]{1..2} node[card, above, pos=0.85]{0..*} node[card, below, align=center]{tutoriza /\\realiza} (tfg);
+    \draw[rel] (tfg) -- node[card, above, pos=0.15]{1} node[card, above, pos=0.85]{1..*} node[card, below]{se divide en} (spr);
+    \draw[rel] (spr) -- node[card, right, pos=0.2]{1} node[card, right, pos=0.8]{0..*} node[card, left]{incluye} (hu);
+    \draw[rel] (tfg) -- node[card, right, pos=0.2]{1} node[card, right, pos=0.8]{0..*} node[card, left]{recibe} (ent);
+    \draw[rel] (tfg.south west) -- node[card, right, pos=0.2]{1} node[card, right, pos=0.85]{0..*} node[card, sloped, above]{tiene} (reu.north east);
+\end{tikzpicture}

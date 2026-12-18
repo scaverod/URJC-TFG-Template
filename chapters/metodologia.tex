@@ -1,0 +1,122 @@
+\chapter{Metodología}
+\label{ch:metodologia}
+
+\begin{guia}
+    Cuenta \textbf{cómo has trabajado}, no solo qué metodología existe. Estructura recomendada:
+    \begin{enumerate}
+        \item Metodología elegida y \textbf{por qué} (frente a qué alternativas). Breve: no hace falta explicar la historia de todas las metodologías.
+        \item \textbf{Cómo la has adaptado} a un proyecto de una persona: roles, duración de los \textit{sprints}, reuniones, artefactos, definición de «terminado».
+        \item \textbf{Planificación} (Gantt o tabla de \textit{sprints} con fechas reales) y \textbf{seguimiento} (tablero, \textit{burndown}, desviaciones).
+        \item Herramientas de gestión, control de versiones y calidad.
+        \item \textbf{Uso de IA generativa} durante el proceso (resumen; el detalle va en un apéndice).
+        \item Opcional pero muy valorado: \textbf{presupuesto o coste} del proyecto.
+    \end{enumerate}
+    La metodología vale el 15\,\% de la nota en la rúbrica del tribunal («apropiada y bien aplicada»).
+\end{guia}
+
+\begin{cuidado}
+    \textbf{«No basta con decir \textit{Agile}»}. Es el comentario más repetido sobre este capítulo. Demuestra que la metodología se aplicó de verdad con \textbf{evidencias}: \textit{sprints} con fechas, capturas del tablero en distintos momentos, \textit{burndown}, actas de reuniones, historial de \textit{commits}. Y no copies la teoría de Scrum: cita la guía oficial~\cite{schwaber2020scrum} y cuenta tu adaptación.
+\end{cuidado}
+
+\begin{investigacion}
+    Combina la organización del trabajo (Scrum, Kanban) con el \textbf{método de investigación}: método científico, \textit{Design Science Research}~\cite{hevner2004design,peffers2007design}, experimento controlado~\cite{wohlin2024experimentation} o estudio de caso~\cite{runeson2009guidelines}. Nómbralo y explica cómo se refleja en el trabajo: por ejemplo, cada \textit{sprint} cierra una vuelta del ciclo hipótesis--experimento--análisis.
+\end{investigacion}
+
+Este capítulo describe la metodología de desarrollo seguida, cómo se ha adaptado a las características de un \gls{tfg}, la planificación realizada frente a la ejecución real, las herramientas utilizadas y el coste estimado del proyecto.
+
+\section{Elección de la metodología}
+
+Se consideraron un modelo en cascada y dos metodologías ágiles, Scrum y Kanban~\cite{anderson2010kanban}. El modelo en cascada se descartó porque los requisitos del asistente no podían fijarse al inicio: su viabilidad dependía de experimentar con la recuperación de fragmentos y con distintos modelos. Entre las metodologías ágiles se eligió Scrum~\cite{schwaber2020scrum} porque sus iteraciones de duración fija encajan con un calendario de reuniones quincenales con el tutor y producen incrementos que pueden revisarse en cada una de ellas.
+
+\section{Adaptación de Scrum al TFG}
+
+Scrum está pensado para equipos de tres a nueve personas, por lo que se ha adaptado como sigue:
+
+\begin{itemize}
+    \item \textbf{Roles}: el tutor actúa como \textit{Product Owner} (prioriza el \textit{backlog} y acepta los incrementos) y la autora asume los papeles de \textit{Scrum Master} y equipo de desarrollo.
+    \item \textbf{\textit{Sprints}} de dos semanas, con un objetivo explícito cada uno.
+    \item \textbf{Eventos}: la reunión quincenal con el tutor combina la revisión del \textit{sprint} terminado, una breve retrospectiva y la planificación del siguiente. La reunión diaria se sustituye por un registro escrito del avance en el tablero.
+    \item \textbf{Artefactos}: \textit{Product Backlog} de historias de usuario (capítulo~\ref{ch:analisis}), \textit{Sprint Backlog} en un tablero Kanban y un incremento desplegado al final de cada \textit{sprint}.
+    \item \textbf{Definición de terminado}: una historia está terminada cuando cumple sus criterios de aceptación, tiene pruebas automatizadas, ha pasado la integración continua y está desplegada en el entorno de pruebas.
+\end{itemize}
+
+La figura~\ref{fig:tablero} muestra el tablero del \textit{sprint}~3 en mitad de la iteración.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/capturas/sprint.png}
+    \caption{Tablero del \textit{sprint}~3 (asistente de normativa) en su primera semana. Elaboración propia.}
+    \label{fig:tablero}
+\end{figure}
+
+\section{Planificación y seguimiento}
+
+El proyecto se organizó en un \textit{sprint} inicial de análisis y siete \textit{sprints} de desarrollo, como muestra el diagrama de Gantt de la figura~\ref{fig:gantt}. La redacción de la memoria se solapó con los últimos \textit{sprints}, una práctica recomendable para no acumular toda la escritura al final.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{\input{figures/diagramas/gantt}}
+    \caption{Planificación del proyecto por \textit{sprints} e hitos. Elaboración propia.}
+    \label{fig:gantt}
+\end{figure}
+
+\begin{consejo}[Diagramas como código]
+    El Gantt anterior, el \textit{burndown} y el resto de diagramas de esta plantilla están escritos con TikZ/pgfplots en \texttt{figures/diagramas/}: se versionan con Git y no se pixelan. Alternativas igual de válidas son PlantUML, Mermaid o draw.io exportando a PDF o SVG. Lo que debes evitar son las capturas borrosas de diagramas.
+\end{consejo}
+
+El seguimiento se realizó con un gráfico de trabajo pendiente (\textit{burndown}) del proyecto (figura~\ref{fig:burndown}). El \textit{sprint}~3, dedicado a integrar el \gls{llm}, avanzó más despacio de lo previsto porque hubo que rehacer la estrategia de troceado de los documentos; la desviación se absorbió en los \textit{sprints} siguientes reduciendo el alcance de dos historias de prioridad baja.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/diagramas/burndown}
+    \caption{Gráfico de trabajo pendiente (\textit{burndown}) del proyecto. Elaboración propia.}
+    \label{fig:burndown}
+\end{figure}
+
+\begin{consejo}
+    Contar las desviaciones y cómo las resolviste es una \emph{fortaleza}, no una debilidad: demuestra que la planificación se usó para tomar decisiones. Una planificación ideal que se cumple al milímetro despierta sospechas.
+\end{consejo}
+
+\section{Herramientas}
+
+\begin{itemize}
+    \item \textbf{Gestión}: GitHub Projects (tablero Kanban e \textit{issues} enlazadas a las historias).
+    \item \textbf{Control de versiones}: Git con GitHub Flow (una rama por historia y \textit{pull request} hacia \texttt{main}) y mensajes de \textit{commit} con el formato \textit{Conventional Commits}.
+    \item \textbf{Integración continua}: GitHub Actions ejecuta en cada \textit{push} el análisis estático, las pruebas y la medición de cobertura.
+    \item \textbf{Calidad}: SonarQube Cloud para el análisis estático del código.
+    \item \textbf{Memoria}: \LaTeX{} con esta plantilla, en Overleaf sincronizado con GitHub.
+\end{itemize}
+
+\section{Uso de inteligencia artificial generativa}
+
+\begin{iagen}
+    Si tu tutor o tutora ha autorizado el uso de IA (normativa de la ETSII, borrador de septiembre de 2026, art.~1), dedica aquí un párrafo a \emph{cómo} se ha integrado en el proceso y remite al apéndice con el registro detallado. Distingue claramente la \textbf{IA como herramienta de trabajo} (se declara) de la \textbf{IA como componente del producto} (se diseña, se prueba y se evalúa en los capítulos técnicos).
+\end{iagen}
+
+Al inicio del proyecto se acordó con el tutor el uso permitido de herramientas de \gls{ia} generativa: asistencia en la programación con revisión obligatoria de todo el código generado y revisión de estilo de textos ya redactados, quedando excluida la generación de contenido de la memoria, datos o referencias. Cada uso relevante se registró en el momento en que se produjo; el registro completo se encuentra en el apéndice~\ref{ap:registro-ia}.
+
+\section{Coste del proyecto}
+
+\begin{guia}[Presupuesto]
+    Los tribunales preguntan a menudo «¿cuánto ha costado esto?». Una tabla sencilla con horas dedicadas por un coste por hora de referencia (cita la fuente: convenio colectivo, encuesta salarial), equipos amortizados, servicios en la nube y coste de las \glspl{api} de \glspl{llm} (tokens consumidos) es suficiente.
+\end{guia}
+
+La tabla~\ref{tab:coste} recoge el coste estimado del proyecto. El coste de personal se calcula a partir de las 360 horas registradas en el tablero y de un coste de 22\,€/hora para un perfil de ingeniería júnior.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Coste estimado del proyecto (datos ilustrativos).}
+    \label{tab:coste}
+    \begin{tabular}{@{}lr@{}}
+        \toprule
+        \textbf{Concepto} & \textbf{Coste (€)} \\
+        \midrule
+        Personal (360\,h $\times$ 22\,€/h)               & 7\,920,00 \\
+        Equipo portátil (amortización 6 meses de 48)      &   150,00 \\
+        Servidor en la nube (6 meses)                     &    72,00 \\
+        \gls{api} del \gls{llm} (desarrollo y evaluación) &    18,40 \\
+        \midrule
+        \textbf{Total}                                    & \textbf{8\,160,40} \\
+        \bottomrule
+    \end{tabular}
+\end{table}

@@ -1,60 +1,128 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  PLANTILLA DE MEMORIA DE TFG · ETSII · Universidad Rey Juan Carlos
+%  https://github.com/scaverod/URJC-TFG-Template
+%
+%  Este es el ÚNICO fichero que tienes que configurar. Compila con XeLaTeX
+%  (en Overleaf: Menú > Compilador > XeLaTeX).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% ---------------------------------------------------------------------------
+% 1. MODO GUÍA Y MODALIDAD
+%
+%  \modoGuia      true  -> se muestran las cajas de ayuda (qué contar, errores
+%                          frecuentes, normativa...) y los apéndices de la guía.
+%                 false -> versión limpia, la que se entrega.
+%  \modalidadTFG  desarrollo    -> TFG de desarrollo de software (lo habitual).
+%                 investigacion -> TFG de investigación (optimización, ML...).
+%
+%  Cuando empieces a escribir TU memoria, borra los capítulos de la modalidad
+%  que no uses y deja solo la lista de \input que te interese (sección 5).
+% ---------------------------------------------------------------------------
+\providecommand{\modoGuia}{true}
+\providecommand{\modalidadTFG}{desarrollo}
+
+% ---------------------------------------------------------------------------
+% 2. DATOS DEL TRABAJO
+%
+%  school       etsii
+%  type         tfg | tfm
+%  degree       GCID | GDDV | GIA | GIC | GICIB | GII | GIS | MAT (ver apéndice)
+%  authorsex    m | f    (autor / autora)
+%  directorsex  m | f    (tutor / tutora)
+%  licencia     by | by-sa | by-nd | by-nc | by-nc-sa | by-nc-nd | ninguna
+%               (la normativa ETSII ofrece CC BY, CC BY-SA, CC BY-ND u otra)
+% ---------------------------------------------------------------------------
 \documentclass[%
     school=etsii,%
     type=tfg,%
-    degree=MAT,%
-    authorsex=m,%
+    degree=GIS,%
+    authorsex=f,%
     directorsex=m,%
-    academicyear=2025/2026,
+    academicyear=2026/2027,%
+    licencia=by-sa,%
+    guia=\modoGuia,%
 ]{urjc-report}
 
 \addbibresource{references.bib}
+\loadglsentries{frontmatter/glossary}  % siglas y términos (antes de \begin{document})
 
-\title{Plantilla de Trabajos Fin de Grado de la ETSII de la URJC}
-\author{Autora Proyecto}
-\bibauthor{Proyecto, A.}
-\director{Sergio Cavero}
-\bibdirector{Proyecto, D.}
+\ifthenelse{\equal{\modalidadTFG}{investigacion}}{%
+    \title{Algoritmos GRASP para el problema de minimización del ancho de corte}
+}{%
+    \title{Brújula: plataforma web para el seguimiento de Trabajos Fin de Grado con un asistente basado en modelos de lenguaje}
+}
+\author{Nombre Apellido Apellido}
+\bibauthor{Apellido Apellido, Nombre}
+\director{Nombre del Tutor}
+\bibdirector{Apellido, Nombre del Tutor}
+% Cotutor/a (opcional): [m|f]{Nombre}{Apellido, Nombre}
+% \codirector[f]{Nombre de la Cotutora}{Apellido, Nombre}
 
+\githuburl{https://github.com/usuario/repositorio-del-tfg}
+
+% Portadas: 1 = primera, 2 = segunda, 0 = no mostrar.
+% Para el depósito usa SOLO la portada oficial (Anexo I de la normativa).
 \mostrarPortadaOficial{1}
-% \mostrarPortadaNoficial{2} No usar para depositar la memoria
+% \mostrarPortadaNoficial{2}
 
-\codirector[m]{Codirectora Proyecto}{Proyecto, C.}
-
-\githuburl{https://github.com/yourusername/yourrepository}
-
-
-\abstract{spanish}{
-    El resumen de un \acrlong{tfg} o de un \acrlong{tfm} condensa en tres o cuatro párrafos el contenido de la memoria. Se debe dar por sentado que el lector podrá tener una idea clara de lo que trata, y suele ser la primera barrera donde decide si continúa leyendo o no el texto.
-    
-    \textbf{Condensado no quiere decir incompleto}. Debe contener la información más destacable. Lo ideal es que ocupe entre media y una cara de un folio A4. Comenzará por el propósito y principales objetivos de la memoria. Luego hablaremos sobre los aspectos más destacables de la metodología empleada, seguido de los resultados obtenidos. Por último se presentarán las conclusiones de forma condensada.
-    
-    Debe tener un estilo claro y conciso, sin ambigüedades de ningún tipo. Además, al ser un resumen de todo el contenido, ni que decir tiene que deberá ser lo último que elaboraremos, y deberá mantener una absoluta fidelidad con el contenido de la memoria.
-}
-\keywords{spanish}{Cuatro o cinco; Expresiones clave; Que resuman; Nuestro proyecto o; Investigación}
-
-\abstract{english}{
-    This section must contain the summary that we have written before in Spanish, but in English, as well as the keywords.
-}
-\keywords{english}{Four or five; Key Expressions; Summarising; Our Project or; Research}
+% ---------------------------------------------------------------------------
+% 3. RESUMEN, ABSTRACT Y DECLARACIÓN DE IA (se escriben al FINAL)
+% ---------------------------------------------------------------------------
+\input{frontmatter/resumen}
 
 \acknowledgements{
-    Aquí los agradecimientos que quieras dar. Y si no quieres, borras la entrada \texttt{\textbackslash acknowledgements} de \texttt{report.tex} y ya está.
+    \input{frontmatter/agradecimientos}
 }
 
+% ---------------------------------------------------------------------------
+% 4. DOCUMENTO
+% ---------------------------------------------------------------------------
 \begin{document}
 
-\include{frontmatter/glossary}
+\ifthenelse{\equal{\modalidadTFG}{investigacion}}{%
+    % ------------------- TFG DE INVESTIGACIÓN -------------------
+    \input{chapters/investigacion/introduccion}
+    \input{chapters/investigacion/estado-del-arte}
+    \input{chapters/investigacion/propuesta}
+    \input{chapters/investigacion/experimentacion}
+    \input{chapters/investigacion/conclusiones}
+}{%
+    % ------------------- TFG DE DESARROLLO ----------------------
+    \input{chapters/introduccion}
+    \input{chapters/objetivos}
+    \input{chapters/estado-del-arte}
+    \input{chapters/metodologia}
+    \input{chapters/analisis}
+    \input{chapters/diseno-implementacion}
+    \input{chapters/resultados}
+    \input{chapters/conclusiones}
+}
 
-\input{chapters/introduccion}
-\input{chapters/configuracion}
-\input{chapters/componentes}
-\input{chapters/licencia}
-
+% ---------------------------------------------------------------------------
+% 5. APÉNDICES (no cuentan en las 40-60 páginas)
+% ---------------------------------------------------------------------------
 \appendix
 
-\input{appendices/escuelas-y-titulos}
-\input{appendices/ampliar}
-\input{appendices/paquetes}
-\input{appendices/historias-de-usuario}
+\ifthenelse{\equal{\modalidadTFG}{investigacion}}{%
+    \input{appendices/resultados-por-instancia}
+}{%
+    \input{appendices/historias-de-usuario}
+    \input{appendices/manual-despliegue}
+}
+\input{appendices/registro-uso-ia}
+
+% Apéndices de la GUÍA: solo aparecen con \modoGuia = true.
+% Cuando escribas tu memoria puedes borrar estas líneas (o dejarlas: con
+% guia=false no se imprimen).
+\siGuia{%
+    \input{appendices/guia/portadilla}
+    \input{appendices/guia/hoja-de-ruta}
+    \input{appendices/guia/tipos-de-tfg}
+    \input{appendices/guia/ia-generativa}
+    \input{appendices/guia/escritura}
+    \input{appendices/guia/defensa}
+    \input{appendices/guia/latex}
+    \input{appendices/guia/escuelas-y-titulos}
+}
 
 \end{document}

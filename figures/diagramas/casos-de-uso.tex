@@ -1,0 +1,35 @@
+% Diagrama de casos de uso UML (correcto): límite del sistema, actores fuera,
+% <<include>> apunta al caso incluido (obligatorio), <<extend>> apunta al caso
+% BASE que se extiende (opcional).
+\begin{tikzpicture}[
+    uc/.style={ellipse, draw, thick, minimum width=3.6cm, minimum height=0.9cm, align=center, font=\small, fill=white},
+    actor/.style={font=\small, align=center},
+    rel/.style={-{Stealth[length=2.5mm]}, dashed},
+    every node/.append style={inner sep=2pt}]
+    % Límite del sistema
+    \draw[thick, rounded corners=2pt] (-2.6,-5.6) rectangle (8.9,3.4);
+    \node[anchor=north west, font=\sffamily\bfseries] at (-2.5,3.35) {Brújula};
+    % Casos de uso
+    \node[uc] (login)   at (0,2.4)   {Iniciar sesión};
+    \node[uc] (sprint)  at (0,1.0)   {Planificar \textit{sprint}};
+    \node[uc] (entrega) at (0,-0.4)  {Subir entrega};
+    \node[uc] (pregunta)at (0,-1.8)  {Consultar normativa\\al asistente};
+    \node[uc] (revisar) at (0,-3.2)  {Revisar entrega};
+    \node[uc] (acta)    at (0,-4.6)  {Registrar acta};
+    \node[uc] (notif)   at (6.4,-0.4){Notificar por correo};
+    \node[uc] (fuente)  at (6.4,-2.2){Ver fuente citada};
+    \node[uc] (indexar) at (6.4,2.2) {Actualizar documentos\\indexados};
+    % Actores
+    \node[actor] (est) at (-4.8,0.3) {\Huge\faIcon{user}\\Estudiante};
+    \node[actor] (tut) at (-4.8,-3.6){\Huge\faIcon{user-tie}\\Tutor/a};
+    \node[actor] (coo) at (11.0,2.2)  {\Huge\faIcon{user-cog}\\Coordinador/a};
+    % Asociaciones
+    \foreach \cu in {login,sprint,entrega,pregunta} \draw (est) -- (\cu.west);
+    \foreach \cu in {login,revisar,acta} \draw (tut) -- (\cu.west);
+    \draw (coo) -- (indexar.east);
+    % Generalización: el tutor también puede usar el asistente
+    \draw (tut) -- (pregunta.west);
+    % Relaciones entre casos de uso
+    \draw[rel] (entrega) -- node[above, font=\scriptsize]{«include»} (notif);
+    \draw[rel] (fuente) -- node[below, font=\scriptsize]{«extend»} (pregunta);
+\end{tikzpicture}

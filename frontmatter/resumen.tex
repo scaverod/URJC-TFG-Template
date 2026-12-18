@@ -1,0 +1,76 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% RESUMEN, ABSTRACT, PALABRAS CLAVE Y DECLARACIÓN DE USO DE IA
+% Escríbelos al final: resumen lo que HAS HECHO y lo que HAS CONSEGUIDO.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\abstract{spanish}{
+    \begin{normativa}
+        El resumen es \textbf{obligatorio} y ocupa \textbf{una página} como máximo; las palabras clave también son obligatorias y pueden ir en la misma página (art.~16 del reglamento de TFG de la ETSII).
+    \end{normativa}
+    \begin{guia}[Cómo escribir el resumen]
+        Cuatro párrafos, en este orden: (1) \textbf{problema y contexto}; (2) \textbf{qué has hecho y cómo} (metodología y tecnologías clave); (3) \textbf{resultados concretos, con cifras}; (4) \textbf{conclusión} principal. Sin siglas sin expandir, sin citas y sin figuras. Es lo primero que lee el tribunal y lo último que se escribe.
+    \end{guia}
+    \begin{cuidado}
+        «Resumen sin resultados ni conclusiones» es uno de los comentarios más repetidos de los tribunales. Si tu resumen solo cuenta lo que \emph{ibas} a hacer, está incompleto.
+    \end{cuidado}
+    \ifthenelse{\equal{\modalidadTFG}{investigacion}}{%
+    El problema de minimización del ancho de corte (\textit{Cutwidth Minimization Problem}) consiste en ordenar los vértices de un grafo sobre una línea de forma que el número máximo de aristas que atraviesan cualquier punto de corte sea mínimo. Es un problema NP-difícil con aplicaciones en el diseño de circuitos integrados, el dibujo de grafos y la compilación de redes neuronales para hardware específico.
+
+    Este trabajo propone dos variantes del método GRASP (\textit{Greedy Randomized Adaptive Search Procedure}) que combinan un constructivo voraz aleatorizado con una búsqueda local basada en inserciones eficientes. El diseño de los algoritmos se ha ajustado con la herramienta \textit{irace} sobre un subconjunto de instancias distinto del utilizado en la evaluación final, siguiendo un protocolo experimental reproducible.
+
+    Sobre 30 instancias de referencia, la variante propuesta (GRASP-BL) alcanza el mejor valor conocido en 23 de ellas, con una desviación media del 1,08\,\% y un tiempo medio de 7,2 segundos, frente a 16 instancias y 16,7 segundos del algoritmo de referencia del estado del arte; la diferencia es estadísticamente significativa (test de Wilcoxon, $p = 0{,}011$). \textbf{(Datos ilustrativos de la plantilla.)}
+
+    Los resultados confirman que la búsqueda local basada en inserciones es el componente que más contribuye a la calidad de las soluciones, y abren la puerta a su hibridación con estrategias de memoria a largo plazo.
+    }{%
+    El seguimiento de un Trabajo Fin de Grado suele repartirse entre correos, documentos compartidos y reuniones sin registro, lo que dificulta tanto al estudiantado como al profesorado saber en qué punto está cada trabajo y resolver dudas recurrentes sobre la normativa.
+
+    Este trabajo presenta \textit{Brújula}, una aplicación web que centraliza la planificación por \textit{sprints}, las entregas y las actas de reunión de cada TFG, e incorpora un asistente conversacional que responde preguntas sobre la normativa mediante generación aumentada por recuperación (\acrshort{rag}) citando siempre el artículo de origen. El desarrollo ha seguido una adaptación de Scrum a un equipo de una persona, con siete \textit{sprints} de dos semanas y 24 historias de usuario priorizadas con el método MoSCoW.
+
+    La aplicación se ha desplegado en contenedores con integración continua, alcanza una cobertura de pruebas del 84\,\%, obtiene una puntuación media de 81 en la escala de usabilidad SUS con 12 participantes y su asistente responde correctamente al 90\,\% de un conjunto de 40 preguntas de referencia. \textbf{(Datos ilustrativos de la plantilla.)}
+
+    El resultado demuestra que un asistente \acrshort{rag} acotado a fuentes oficiales puede reducir las consultas repetitivas sin renunciar a la trazabilidad de las respuestas.
+    }
+}
+\keywords{spanish}{%
+    \ifthenelse{\equal{\modalidadTFG}{investigacion}}{%
+        optimización combinatoria; metaheurísticas; GRASP; ancho de corte; ordenación lineal de grafos}{%
+        aplicación web; modelos de lenguaje; generación aumentada por recuperación; Scrum; gestión de TFG}}
+
+% El abstract en inglés NO es obligatorio en la ETSII, pero es muy recomendable
+% (repositorio institucional, visibilidad internacional). Si no lo quieres,
+% borra estas dos órdenes y la página desaparece.
+\abstract{english}{
+    \ifthenelse{\equal{\modalidadTFG}{investigacion}}{%
+    The Cutwidth Minimization Problem consists of arranging the vertices of a graph on a line so that the maximum number of edges crossing any cut is minimised. This work proposes two GRASP variants that combine a randomised greedy constructive method with an efficient insertion-based local search. On 30 benchmark instances, the proposed variant reaches the best-known value in 23 of them, with an average deviation of 1.08\,\%, and significantly improves on the state-of-the-art reference (Wilcoxon test, $p = 0.011$). \textbf{(Illustrative data.)}
+    }{%
+    Supervising a bachelor's thesis usually involves scattered emails, shared documents and unrecorded meetings. This work presents \textit{Brújula}, a web application that centralises sprint planning, submissions and meeting minutes, and includes a retrieval-augmented generation (RAG) assistant that answers questions about the regulations while always citing its sources. Developed with a one-person adaptation of Scrum, the application reaches 84\,\% test coverage, a mean SUS score of 81 and 90\,\% accuracy on a 40-question benchmark. \textbf{(Illustrative data.)}
+    }
+}
+\keywords{english}{%
+    \ifthenelse{\equal{\modalidadTFG}{investigacion}}{%
+        combinatorial optimisation; metaheuristics; GRASP; cutwidth; linear graph layout}{%
+        web application; large language models; retrieval-augmented generation; Scrum; thesis management}}
+
+% ---------------------------------------------------------------------------
+% Declaración de uso de IA generativa
+% Obligatoria si has usado IA (borrador de reglamento ETSII, sept. 2026, art. 1):
+% "el estudiante debe comprender y revisar el contenido de su trabajo, y
+% declarar el uso que ha hecho de estas herramientas".
+% El detalle va en el apéndice "Registro de uso de IA generativa".
+% ---------------------------------------------------------------------------
+\declaracionIA{
+    \begin{iagen}[Qué es esta página]
+        Una declaración breve y honesta de \textbf{qué herramientas} de IA generativa has usado, \textbf{para qué}, \textbf{en qué partes} y \textbf{cómo has verificado} el resultado. El uso de IA lo autoriza y delimita tu tutor o tutora: acordadlo al principio del trabajo y por escrito. Si no has usado ninguna, dilo también. Más detalles en el apéndice de la guía sobre IA generativa.
+    \end{iagen}
+
+    En la realización de este trabajo se han utilizado herramientas de inteligencia artificial generativa en los términos acordados con el tutor al inicio del proyecto:
+
+    \begin{itemize}
+        \item \textbf{Asistente de programación} (GitHub Copilot, 2026): autocompletado de código repetitivo y generación de borradores de pruebas unitarias. Todo el código ha sido revisado, comprendido y probado por la autora.
+        \item \textbf{Asistente conversacional} (un LLM de propósito general, 2026): explicación de errores de compilación y revisión ortográfica y de estilo de borradores \emph{escritos previamente por la autora}.
+        \ifthenelse{\equal{\modalidadTFG}{investigacion}}{}{%
+        \item \textbf{Componente del producto}: el asistente de Brújula utiliza un LLM a través de una API; su diseño y evaluación se describen en los capítulos~\ref{ch:diseno} y~\ref{ch:resultados}.}
+    \end{itemize}
+
+    No se ha utilizado IA generativa para redactar el contenido de la memoria, generar resultados, datos o referencias bibliográficas, ni para elaborar figuras. El detalle de cada uso figura en el apéndice~\ref{ap:registro-ia}. La autora asume la plena responsabilidad del contenido de este trabajo.
+}

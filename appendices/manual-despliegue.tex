@@ -1,0 +1,28 @@
+\chapter{Manual de despliegue}
+\label{ap:despliegue}
+
+\begin{guia}
+    Un tribunal (o tú dentro de dos años) debe poder \textbf{reproducir} tu sistema. Indica requisitos, pasos de instalación, configuración (variables de entorno, \emph{nunca} claves reales) y cómo ejecutar las pruebas. Si el README del repositorio ya lo cuenta bien, resume aquí y enlaza. En TFG de investigación, este apéndice explica cómo reproducir los experimentos: versiones, semillas, scripts que generan tablas y figuras y, si es posible, un DOI de Zenodo para el código y los datos~\cite{acm2020badging}.
+\end{guia}
+
+\begin{cuidado}
+    Repositorio privado, enlace roto o un QR que no funciona en la defensa. Comprueba el enlace desde una ventana de incógnito antes del depósito. Y recuerda que el software también se sube a la plataforma de TFG junto a la memoria (Anexo III del reglamento de la ETSII).
+\end{cuidado}
+
+Este apéndice describe cómo desplegar Brújula en un servidor propio.
+
+\section{Requisitos}
+
+Un servidor con Docker 27 o superior y Docker Compose, 2\,GB de memoria y acceso a la \gls{api} de un proveedor de \glspl{llm}.
+
+\section{Instalación}
+
+\begin{lstlisting}[language=bash, caption={Despliegue de Brújula con Docker Compose.}, label={lst:despliegue}]
+git clone https://github.com/usuario/repositorio-del-tfg.git
+cd repositorio-del-tfg
+cp .env.example .env          # rellenar LLM_API_KEY y DATABASE_URL
+docker compose up -d --build
+docker compose exec api python -m brujula.indexar normativa/
+\end{lstlisting}
+
+La aplicación queda disponible en el puerto 8080. Las pruebas se ejecutan con \texttt{docker compose exec api pytest}.

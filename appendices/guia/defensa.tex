@@ -1,0 +1,102 @@
+\chapter{La defensa}
+\label{ap:defensa}
+
+La defensa vale el 20\,\% de la nota directamente, pero influye en todo lo demás: es el momento en que el tribunal comprueba que el trabajo es tuyo y que lo entiendes. Este apéndice describe el acto, cómo preparar la presentación y las preguntas que más se repiten.
+
+\begin{normativa}[Arts.~6 y~11 del reglamento de la ETSII]
+    La defensa es \textbf{pública y presencial} (el borrador de septiembre de 2026 excluye expresamente la defensa en remoto). Dispones de un máximo de \textbf{15 minutos} de exposición y después hay un turno de preguntas cuya duración decide el tribunal.
+\end{normativa}
+
+\section{Cómo se evalúa}
+
+La tabla~\ref{tab:rubrica} resume la rúbrica que utilizan los tribunales de la ETSII. Fíjate en dos cosas: la complejidad técnica pesa el 35\,\% de la nota y hace falta al menos un 5 en el bloque de calidad del trabajo para aprobar.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Rúbrica de evaluación de los tribunales de TFG de la ETSII.}
+    \label{tab:rubrica}
+    \begin{tabularx}{\textwidth}{@{}lXr@{}}
+        \toprule
+        \textbf{Bloque} & \textbf{Criterio} & \textbf{Peso} \\
+        \midrule
+        \multirow{4}{*}{\shortstack[l]{Presentación\\escrita (30\,\%)}}
+            & Descripción del contexto y del problema (incluida la bibliografía) & 7,5\,\% \\
+            & Formulación y adecuación de los objetivos & 7,5\,\% \\
+            & Orden y claridad en la descripción de la propuesta & 7,5\,\% \\
+            & Conclusiones y resultados & 7,5\,\% \\
+        \midrule
+        \multirow{2}{*}{\shortstack[l]{Calidad del\\trabajo (50\,\%)*}}
+            & Metodología de trabajo, apropiada y bien aplicada & 15\,\% \\
+            & Complejidad técnica & 35\,\% \\
+        \midrule
+        \multirow{2}{*}{\shortstack[l]{Presentación\\oral (20\,\%)}}
+            & Claridad, terminología adecuada y duración apropiada & 10\,\% \\
+            & Comunicación con el tribunal y dominio del tema & 10\,\% \\
+        \bottomrule
+        \multicolumn{3}{@{}l}{\footnotesize * Se necesita al menos un 5 en este bloque.}
+    \end{tabularx}
+\end{table}
+
+\section{El acto de defensa}
+
+\begin{enumerate}
+    \item El presidente del tribunal te presenta, mientras se proyecta la portada de tu presentación.
+    \item Agradeces la presentación («Muchas gracias, señor presidente / señora presidenta\ldots») y, si no se ha leído, dices el título.
+    \item Expones tu trabajo: \textbf{15 minutos como máximo}; lo ideal son entre 12 y 14.
+    \item Cierras: «Hasta aquí mi presentación. Muchas gracias por su atención; quedo a su disposición para las preguntas que consideren oportunas».
+    \item El tribunal hace comentarios y preguntas. Escucha hasta el final sin interrumpir, trata al tribunal de usted y responde con sinceridad: «no lo sé» es mejor que inventar.
+    \item Sales de la sala mientras el tribunal delibera y, al volver, te comunican la calificación.
+\end{enumerate}
+
+\section{La presentación}
+
+Una estructura que funciona para la mayoría de los TFG, a razón de una diapositiva por minuto aproximadamente:
+
+\begin{enumerate}
+    \item \textbf{Portada} completa: logotipos, grado, «Trabajo Fin de Grado», título, autoría, tutela y fecha.
+    \item \textbf{Índice}, que puede repetirse como separador marcando la sección actual.
+    \item \textbf{Contexto y motivación}: empieza con un problema concreto, no con tu biografía.
+    \item \textbf{Objetivos}.
+    \item \textbf{Estado del arte}: la tabla comparativa.
+    \item \textbf{Metodología}: qué hiciste y cómo, con evidencias (tablero, \textit{sprints}).
+    \item \textbf{Solución}: requisitos clave, arquitectura e implementación. La parte con más trabajo merece más tiempo.
+    \item \textbf{Resultados}: \textbf{demostración} (mejor un vídeo preparado, con la versión en directo como extra) y validación con cifras.
+    \item \textbf{Conclusiones y trabajo futuro}.
+    \item Diapositiva final con «Gracias» y tus datos.
+\end{enumerate}
+
+\begin{consejo}[Diapositivas]
+    \begin{itemize}
+        \item \textbf{Número de diapositiva en todas} («7/18»). Es el fallo que más señalan los tribunales, porque lo necesitan para hacer las preguntas.
+        \item Un mensaje por diapositiva: título en forma de frase y una imagen o gráfica que lo demuestre, en lugar de viñetas~\cite{alley2013craft}.
+        \item Poco texto, letra de 16 puntos como mínimo, alto contraste (fondo claro; los proyectores apagan los colores) y gráficas legibles desde el fondo de la sala.
+        \item Sin animaciones ni transiciones. Exporta a PDF con las fuentes incrustadas y lleva una copia en una memoria USB.
+        \item Los vídeos, descargados; no dependas de la red de la sala.
+    \end{itemize}
+\end{consejo}
+
+\begin{cuidado}[Errores frecuentes en la defensa]
+    Pasarse de tiempo (con 5 minutos dedicados a la motivación), leer las diapositivas o salir con papeles, dar la espalda al tribunal o ponerse delante de la proyección, tutear, empezar con «Bueno, empezamos», demostraciones que fallan (vídeos que no cargan, botones que llevan a un error 404) y diapositivas generadas con IA con imágenes de baja resolución.
+\end{cuidado}
+
+\section{Preguntas que se repiten}
+
+Prepara una respuesta para cada una:
+
+\begin{itemize}
+    \item \textbf{Motivación}: ¿de dónde surge la idea? ¿por qué este TFG?
+    \item \textbf{Metodología}: ¿cuántos \textit{sprints} y de qué duración? ¿qué roles? ¿cómo estimaste? ¿por qué ágil o por qué cascada?
+    \item \textbf{Decisiones técnicas}: ¿por qué esta tecnología y no otra? ¿qué alternativas descartaste?
+    \item \textbf{Pruebas y calidad}: ¿qué pruebas hay? ¿qué cobertura? ¿has probado con usuarios?
+    \item \textbf{Repositorio}: ¿dónde está el código? ¿cómo organizaste las ramas? ¿por qué casi todos los \textit{commits} son del último mes?
+    \item \textbf{Datos y legalidad}: ¿cumple el \gls{rgpd}? ¿qué licencias tienen tu código y lo que reutilizas?
+    \item \textbf{Accesibilidad, escalabilidad y coste}: ¿cumple las WCAG? ¿qué pasaría con 10\,000 usuarios? ¿cuánto cuesta mantenerlo?
+    \item \textbf{IA}: ¿qué herramientas usaste, para qué y cómo verificaste lo que generaban?
+    \item \textbf{Reflexión}: ¿qué has aprendido? ¿qué cambiarías si empezases de nuevo?
+    \item \textbf{Investigación}: ¿es significativa la mejora? ¿cuántas instancias y ejecuciones? ¿cómo ajustaste los parámetros? ¿se pueden reproducir los resultados?
+\end{itemize}
+
+\begin{consejo}
+    Ensaya al menos una vez delante de tu tutor y cronométrate. Grábate: verás muletillas y gestos que no notas. Las diapositivas de reserva (detalles técnicos, resultados adicionales) son muy útiles para responder a preguntas previsibles.
+\end{consejo}

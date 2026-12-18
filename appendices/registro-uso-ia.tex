@@ -1,0 +1,30 @@
+\chapter{Registro de uso de IA generativa}
+\label{ap:registro-ia}
+
+\begin{iagen}[Qué es este apéndice]
+    El detalle de la declaración de uso de IA de las páginas iniciales. Para cada uso relevante: herramienta y versión, fechas, \textbf{tarea delegada}, parte del trabajo afectada y \textbf{cómo se verificó} el resultado. Las taxonomías de delegación como GAIDeT~\cite{suchikova2025gaidet} ayudan a describir la tarea con precisión. Regístralo \emph{mientras trabajas}: reconstruirlo al final es casi imposible. Si no has usado IA, basta con una frase que lo diga.
+\end{iagen}
+
+\begin{cuidado}
+    No uses la IA para \textbf{generar datos o resultados}, \textbf{inventar referencias} (los LLM las inventan con total naturalidad) ni \textbf{redactar la memoria}. Los tribunales detectan los textos que «suenan a ChatGPT» y preguntan en la defensa por las partes generadas. Y no introduzcas datos personales o confidenciales en servicios externos.
+\end{cuidado}
+
+La tabla~\ref{tab:registro-ia} recoge los usos de herramientas de \gls{ia} generativa durante el trabajo, de acuerdo con lo pactado con el tutor al inicio del proyecto. \ifthenelse{\equal{\modalidadTFG}{investigacion}}{}{El \gls{llm} que forma parte de Brújula no se incluye aquí: su diseño y evaluación se describen en los capítulos~\ref{ch:diseno} y~\ref{ch:resultados}.}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Registro de uso de herramientas de IA generativa.}
+    \label{tab:registro-ia}
+    \begin{tabularx}{\textwidth}{@{}p{2.3cm}p{1.6cm}XXX@{}}
+        \toprule
+        \textbf{Herramienta} & \textbf{Fechas} & \textbf{Tarea delegada} & \textbf{Parte afectada} & \textbf{Verificación} \\
+        \midrule
+        GitHub Copilot & oct. 2026 -- mar. 2027 & Autocompletado de código y borradores de pruebas unitarias. & Código fuente y \texttt{tests/}. & Revisión línea a línea; ejecución en CI; se corrigieron aserciones incorrectas. \\
+        LLM conversacional (versión de 2026) & nov. 2026 & Explicación de errores de configuración de Docker. & Despliegue. & Contraste con la documentación oficial. \\
+        LLM conversacional (versión de 2026) & abr. 2027 & Revisión ortográfica y de estilo de capítulos ya redactados. & Todos los capítulos. & Aceptación selectiva de sugerencias; el contenido no se modificó. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Todas las referencias bibliográficas han sido localizadas y consultadas por la autora en sus fuentes originales.

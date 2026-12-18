@@ -1,0 +1,80 @@
+\chapter{Estado del arte}
+\label{ch:estado-arte}
+
+\begin{guia}
+    Demuestra que conoces el terreno antes de construir. Tiene dos partes:
+    \begin{enumerate}
+        \item \textbf{Marco teórico o conceptos previos}: lo que el tribunal necesita saber para entender el resto (sin dar nada por supuesto, pero sin explicar lo que se aprende en primero).
+        \item \textbf{Soluciones existentes}: aplicaciones, herramientas o trabajos similares, analizados con los \emph{mismos criterios} y resumidos en una \textbf{tabla comparativa} que deje ver el hueco que cubre tu trabajo.
+    \end{enumerate}
+    Cierra con una conclusión del tipo «ninguna de las soluciones analizadas ofrece X y Y a la vez, por lo que\ldots». Si el análisis es largo, deja en el cuerpo la tabla resumen y lleva las fichas detalladas a un apéndice. Extensión orientativa: 5--10 páginas.
+\end{guia}
+
+\begin{cuidado}
+    \begin{itemize}
+        \item Referencias solo a blogs y páginas comerciales. Combina documentación oficial con \textbf{artículos, libros y estándares}. Cita siempre la URL de cada herramienta analizada.
+        \item Describir aplicaciones una tras otra sin compararlas: sin tabla ni conclusión no hay estado del arte, hay un catálogo.
+        \item Copiar descripciones de las webs de los productos. Redacta con tus palabras y cita.
+    \end{itemize}
+\end{cuidado}
+
+\begin{investigacion}
+    En un TFG de investigación el estado del arte es una \textbf{revisión de la literatura científica}: describe cómo buscaste (bases de datos, cadena de búsqueda, criterios de inclusión), sigue una versión ligera de las guías de revisión sistemática~\cite{kitchenham2007guidelines} o de mapeo~\cite{petersen2015guidelines} y completa con \textit{snowballing}~\cite{wohlin2014snowballing}. Organiza los trabajos por enfoques (exactos, heurísticos, metaheurísticos\ldots) y termina identificando el algoritmo de referencia con el que te compararás.
+\end{investigacion}
+
+Este capítulo introduce los conceptos necesarios para entender el trabajo y analiza las soluciones existentes en dos ámbitos: la gestión del seguimiento de trabajos académicos y los asistentes conversacionales basados en modelos de lenguaje. El capítulo termina con una comparativa que justifica la necesidad de Brújula.
+
+\section{Conceptos previos}
+
+\subsection{Modelos extensos de lenguaje}
+
+Un \gls{llm} es una red neuronal entrenada sobre grandes volúmenes de texto para predecir la siguiente palabra de una secuencia. Esta capacidad, combinada con técnicas de ajuste por instrucciones, les permite responder preguntas, resumir o generar código. Su principal limitación para este trabajo es que pueden producir respuestas verosímiles pero falsas, sin indicar de dónde procede la información~\cite{liang2023helm}.
+
+\subsection{Generación aumentada por recuperación}
+
+La generación aumentada por recuperación (\acrshort{rag}) combina un \gls{llm} con un sistema de búsqueda: ante cada pregunta se recuperan los fragmentos más relevantes de una colección documental y se entregan al modelo como contexto, de forma que la respuesta se apoye en ellos y pueda citarlos~\cite{lewis2020rag}. La búsqueda suele realizarse sobre representaciones vectoriales (\glspl{embedding}) de los textos. La evaluación de estos sistemas mide tanto la calidad de la recuperación como la fidelidad de la respuesta al contexto~\cite{es2024ragas}.
+
+\section{Herramientas para el seguimiento de trabajos académicos}
+
+\begin{consejo}
+    Define \textbf{antes} los criterios de comparación (las columnas de la tabla) y analiza cada herramienta con ellos. Así el texto y la tabla cuentan lo mismo y el lector puede comparar.
+\end{consejo}
+
+Se han analizado cuatro categorías de soluciones utilizadas en la práctica para el seguimiento de un TFG: plataformas institucionales de gestión, herramientas generalistas de gestión de proyectos, entornos de aprendizaje virtual y asistentes conversacionales de propósito general. Los criterios de comparación son: soporte de planificación ágil, registro de reuniones, vista agregada para el profesorado, asistencia sobre la normativa con fuentes citadas y coste.
+
+\begin{itemize}
+    \item \textbf{Plataforma institucional de TFG}: gestiona el procedimiento administrativo (acuerdo de tutela, depósito, tribunal), pero no el día a día del trabajo.
+    \item \textbf{Herramientas de gestión de proyectos} (GitHub Projects, Trello, Notion): permiten tableros Kanban y planificación por iteraciones, pero no están pensadas para la relación tutor-estudiante ni ofrecen una vista de varios proyectos de distintos estudiantes.
+    \item \textbf{Aula virtual} (Moodle): facilita entregas y comunicación, pero su estructura de asignatura no encaja con proyectos individuales de larga duración.
+    \item \textbf{Asistentes conversacionales generalistas}: responden con fluidez, pero sin acceso garantizado a la normativa vigente de la escuela y sin citar fuentes verificables.
+\end{itemize}
+
+La tabla~\ref{tab:comparativa} resume el análisis.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Comparativa de las soluciones analizadas. \faIcon{check}: sí; \faIcon{adjust}: parcial; \faIcon{times}: no.}
+    \label{tab:comparativa}
+    \begin{tabularx}{\textwidth}{@{}lCCCCc@{}}
+        \toprule
+        \textbf{Solución} & \textbf{Planificación ágil} & \textbf{Actas} & \textbf{Vista tutor} & \textbf{Normativa con fuentes} & \textbf{Coste} \\
+        \midrule
+        Plataforma institucional & \faIcon{times} & \faIcon{times} & \faIcon{adjust} & \faIcon{times} & Gratuita \\
+        GitHub Projects          & \faIcon{check} & \faIcon{times} & \faIcon{times} & \faIcon{times} & Gratuita \\
+        Notion                   & \faIcon{check} & \faIcon{check} & \faIcon{adjust} & \faIcon{times} & \textit{Freemium} \\
+        Moodle                   & \faIcon{times} & \faIcon{adjust} & \faIcon{check} & \faIcon{times} & Gratuita \\
+        Asistente LLM generalista& \faIcon{times} & \faIcon{times} & \faIcon{times} & \faIcon{adjust} & \textit{Freemium} \\
+        \midrule
+        \textbf{Brújula}         & \faIcon{check} & \faIcon{check} & \faIcon{check} & \faIcon{check} & Gratuita \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{consejo}[Tablas]
+    Esta plantilla llama «Tabla» a los cuadros (opción \texttt{es-tabla} de \texttt{babel} en la clase; sin ella, \LaTeX{} escribe «Cuadro»). Elige un término y úsalo siempre. El pie de las tablas va \emph{encima}; el de las figuras, \emph{debajo}. Usa \texttt{booktabs} (sin líneas verticales), alinea los números a la derecha y usa siempre el mismo número de decimales.
+\end{consejo}
+
+\section{Conclusiones del análisis}
+
+Ninguna de las soluciones analizadas combina la planificación ágil del trabajo, el registro de reuniones, una vista agregada para el profesorado y un asistente que responda sobre la normativa \emph{citando el artículo de origen}. Las herramientas generalistas obligan a repartir la información entre varias aplicaciones, y los asistentes de propósito general no garantizan respuestas basadas en la normativa vigente. Este hueco es el que cubre Brújula.
