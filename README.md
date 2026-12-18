@@ -24,7 +24,7 @@ memoria lista para entregar.
   Las dos primeras tienen una memoria de ejemplo completa. Son solo una muestra concreta de cada línea: *Brújula*, una web con un asistente basado en LLM, y un algoritmo de optimización con datos y gráficas generados desde CSV.
 - **Cajas didácticas** que desaparecen con `guia=false`: qué contar, ejemplo, consejo, errores frecuentes, normativa, adaptación para investigación, para datos y uso de IA generativa.
 - **Apéndices de guía**: hoja de ruta del TFG en la ETSII (de la elección del tema a la nota), líneas de TFG y cómo combinarlas, uso responsable de la IA generativa, cómo escribir, **cómo preparar la defensa** (con la rúbrica del tribunal) y manual de LaTeX.
-- **Declaración de uso de IA generativa** y apéndice de registro de uso, como recomiendan la Crue y la nueva normativa.
+- **Apéndice de declaración de uso de IA generativa** con su registro detallado, como pide el borrador de normativa de la ETSII y como hacen otras universidades (anexo obligatorio en la UC3M).
 - Portada oficial de la ETSII (Anexo I), resumen en español e inglés, glosario y siglas, licencia Creative Commons configurable (Anexo IV) y contador automático de páginas.
 - **Diagramas como código** (TikZ/pgfplots): editables, versionables y nítidos a cualquier tamaño.
 - **Bibliografía comentada** con más de 80 referencias seleccionadas: metodologías, requisitos, arquitectura, seguridad, IA generativa, investigación empírica y estadística ([`recursos/`](recursos/README.md)).
@@ -133,7 +133,7 @@ Basada en la [plantilla de la UPM](https://github.com/blazaid/UPM-Report-Templat
 (`blazaid`) y adaptada a la URJC. Mantenida por Sergio Cavero (ETSII, URJC).
 Se distribuye con licencia
 [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-Los documentos de `normativa/` pertenecen a sus autores (URJC y Crue) y se incluyen
+Los documentos de `normativa/` pertenecen a sus autores y se incluyen
 como copia de consulta.
 
 ¿Has encontrado un error o tienes una mejora? Abre un

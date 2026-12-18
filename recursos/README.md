@@ -41,9 +41,10 @@ directamente con `\cite{clave}`. Las marcadas con 🔓 son de acceso abierto.
 
 | Recurso | Para qué sirve |
 |---|---|
-| Crue, *La IA generativa en la docencia universitaria* (2024) `[crue2024iag]` | Marco de referencia en las universidades españolas. |
+| Crue, *La IA generativa en la docencia universitaria* (2024) `[crue2024iag]` | Oportunidades, riesgos y recomendaciones generales para las universidades españolas (no regula el TFG). |
+| 🔓 [UC3M, presentación del TFG en la EPS 2026-27](https://www.uc3m.es/secretaria-virtual/media/secretaria-virtual/doc/archivo/doc_presentacion-tfg-2627/presentacion_tfg_eps_2026-27.pdf) `[uc3m2026presentaciontfg]` · 🔓 [UAM, formulario de declaración](https://www.uam.es/educacion/media/doc/1607061509646/formulariodeclaracion-uso-ia-tfguam.pdf) `[uam2025declaracionia]` | Ejemplos de declaración obligatoria de uso de IA en el TFG (anexo en la UC3M, formulario en la UAM). |
 | 🔓 [ALLEA, Código europeo de integridad en la investigación (2023)](https://allea.org/wp-content/uploads/2023/06/European-Code-of-Conduct-Revised-Edition-2023.pdf) `[allea2023code]` (CC BY) | Integridad académica, incluido el uso de IA. |
-| 🔓 [Comisión Europea, *Living guidelines on GenAI in research* (2025)](https://research-and-innovation.ec.europa.eu/document/download/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en) `[ec2025living]` | Pautas europeas de uso responsable. |
+| 🔓 [Comisión Europea, *Living guidelines on GenAI in research* (4.ª versión, 2026)](https://research-and-innovation.ec.europa.eu/document/download/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en) `[ec2025living]` | Pautas europeas de uso responsable. |
 | Suchikova et al., GAIDeT (2025) `[suchikova2025gaidet]` | Taxonomía para declarar qué tareas se delegaron en la IA. |
 | 🔓 [Reglamento europeo de IA](https://eur-lex.europa.eu/legal-content/ES/TXT/PDF/?uri=OJ:L_202401689) `[euaiact2024]` | Clasificación por riesgo y obligaciones de transparencia. |
 | Lewis et al., RAG (NeurIPS 2020) `[lewis2020rag]` · Es et al., RAGAS (2024) `[es2024ragas]` | Generación aumentada por recuperación y su evaluación. |
