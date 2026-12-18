@@ -8,6 +8,8 @@ authors:
     affiliation: "Universidad Rey Juan Carlos"
 repository-code: "https://github.com/scaverod/URJC-TFG-Template"
 license: CC-BY-NC-SA-4.0
+version: "1.0.0"
+date-released: "2026-12-18"
 keywords:
   - LaTeX
   - TFG

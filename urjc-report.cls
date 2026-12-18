@@ -1,5 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{urjc-report}
+\ProvidesClass{urjc-report}[2026/12/18 v1.0 Plantilla URJC-TFG-Template]
+% Versión de la plantilla (https://github.com/scaverod/URJC-TFG-Template/releases)
+\newcommand{\versionplantilla}{1.0}
+\newcommand{\fechaversionplantilla}{diciembre de 2026}
 
 \LoadClass[12pt,a4paper,oneside]{book}
 
@@ -425,7 +428,7 @@
 \hypersetup{
     pdfauthor={\@author},
     pdftitle={\@title},
-    pdfcreator={\@author},
+    pdfcreator={URJC-TFG-Template v\versionplantilla},
     pdfproducer={},
     breaklinks=true,
     linktoc=all,

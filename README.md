@@ -20,6 +20,8 @@ memoria lista para entregar.
 
 ![Misma página con la guía activada y desactivada](docs/img/guia-vs-final.png)
 
+**Versión actual: 1.0** (diciembre de 2026) · [Descargar los PDF de ejemplo](https://github.com/scaverod/URJC-TFG-Template/releases/latest) · [Historial de cambios](CHANGELOG.md)
+
 ## Qué incluye
 
 - **Tres líneas de TFG**, combinables entre sí:
