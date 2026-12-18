@@ -47,11 +47,18 @@ Necesitas una distribución de TeX reciente (TeX Live, MacTeX o MiKTeX) con
 `latexmk`, `biber` y `makeglossaries`.
 
 ```bash
-make            # memoria con guía, modalidad de desarrollo   → report.pdf
-make investigacion   # memoria con guía, modalidad de investigación
-make final      # memoria sin las cajas de guía
-make limpiar    # borra los ficheros auxiliares
+make                 # memoria con guía, línea de desarrollo  → pdf/memoria-guia-desarrollo.pdf
+make investigacion   # memoria con guía, línea de investigación → pdf/memoria-guia-investigacion.pdf
+make final           # memoria sin las cajas de guía           → pdf/memoria-ejemplo-sin-guia.pdf
+make todo            # las tres
+make limpiar         # borra pdf/ y cualquier resto de compilación
 ```
+
+`make` compila en una carpeta temporal del sistema y la borra al terminar: en el
+proyecto solo quedan los PDF de `pdf/`. Así se evita además un problema real: las
+carpetas sincronizadas con **OneDrive**, iCloud o Dropbox pueden dejar vacío el
+fichero `.aux` mientras LaTeX lo escribe, y la compilación falla sin un error claro.
+En macOS, TeX Live se instala con `brew install texlive`.
 
 Sin `make`: `latexmk report.tex` (la configuración está en `latexmkrc`).
 
