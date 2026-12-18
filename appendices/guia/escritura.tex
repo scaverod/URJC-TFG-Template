@@ -9,7 +9,9 @@ La presentación escrita vale el 30\,\% de la nota y condiciona la impresión de
     \item \textbf{Escribe para un ingeniero que no conoce tu proyecto}. Ni des por sabido lo específico de tu trabajo ni expliques lo básico del grado.
     \item \textbf{Cada capítulo y cada sección empiezan con un párrafo} que anuncia su contenido. Nunca dos títulos seguidos.
     \item \textbf{Un párrafo, una idea}. Frases cortas. Evita las frases de relleno («cabe destacar que», «es importante mencionar que»).
-    \item \textbf{Persona y tiempo verbal consistentes}. Lo habitual es la forma impersonal («se ha desarrollado») o la primera persona del plural, y el pasado para lo que hiciste. No mezcles.
+    \item \textbf{Persona: decídela antes de empezar y no la cambies.} Lo recomendable es la \textbf{forma impersonal} («se ha desarrollado», «se eligió»); la primera persona del plural («hemos desarrollado») es aceptable si tu tutor la prefiere. La primera del singular («he desarrollado», «mi aplicación») no se usa, salvo en los agradecimientos y en las historias de usuario («Como estudiante, quiero\ldots»).
+    \item \textbf{Tiempo verbal según lo que cuentas}: \textbf{pasado} para el trabajo realizado («se evaluó con 12 usuarios»); \textbf{presente} para lo que contiene la memoria y para lo que sigue siendo cierto («el capítulo~4 describe», «el sistema usa una arquitectura en capas»); \textbf{futuro} solo en el trabajo futuro. Evita el futuro para anunciar capítulos («en el capítulo 4 se verá»): usa el presente.
+    \item \textbf{Pocas secciones}. Cada título resta espacio y fragmenta la lectura. Una sección de un solo párrafo («Alcance», «Limitaciones», «Conclusiones del análisis») casi siempre cabe dentro de otra.
     \item \textbf{Afirma solo lo que puedas demostrar}. Cada afirmación necesita una cita, un dato o un experimento.
     \item \textbf{Términos en otros idiomas en cursiva}, siempre igual (\textit{framework}, \textit{sprint}). Si existe un término en español extendido, úsalo.
     \item \textbf{Siglas}: se definen la primera vez que aparecen; las inglesas, con su forma inglesa («LLM, del inglés \textit{Large Language Model}»). La plantilla lo hace automáticamente con \texttt{\textbackslash gls}. En español, las siglas no llevan plural con «s».
@@ -20,7 +22,8 @@ La presentación escrita vale el 30\,\% de la nota y condiciona la impresión de
 \section{Figuras, tablas y código}
 
 \begin{itemize}
-    \item Toda figura y tabla se \textbf{referencia en el texto} antes de aparecer («la figura~3.2 muestra\ldots», con mayúscula o minúscula, pero siempre igual) y se comenta.
+    \item \textbf{Toda figura, tabla, listado y apéndice se cita en el texto}: las figuras y tablas antes de aparecer («la figura~3.2 muestra\ldots») y comentadas; los apéndices, en el capítulo donde se usan y en la estructura de la memoria. Si algo no se cita, sobra. Los nombres de las partes de la obra van en \textbf{minúscula} («el capítulo~3», «la figura~2.1», «el apéndice~B»), como indica la \textit{Ortografía} de la RAE; solo llevan mayúscula al principio de frase.
+    \item El script \texttt{herramientas/comprobar\_memoria.py} busca automáticamente figuras, tablas y apéndices sin citar, figuras sin origen, títulos seguidos sin párrafo y expresiones en primera persona del singular.
     \item Toda figura que no sea tuya lleva su \textbf{fuente}: «Obtenida de~[x]», «Adaptada de~[x]». En las tuyas puedes indicar «Elaboración propia».
     \item Diagramas \textbf{vectoriales} (PDF, SVG, TikZ) o capturas a alta resolución. Nada de capturas borrosas ni de diagramas exportados con la cuadrícula del editor.
     \item Las figuras y las tablas no se salen de los márgenes. El texto de una figura tiene que poder leerse a tamaño de impresión.

@@ -1,0 +1,6 @@
+description = "Revisa la memoria del TFG: normativa, contenido técnico y redacción (tres revisores)"
+prompt = """
+Lee el fichero ia/revisar-memoria.md de este repositorio y sigue sus instrucciones
+para revisar la memoria del TFG. Haz las tres revisiones (normativa, contenido y
+redacción) por separado y genera los informes y el resumen que indica.
+"""

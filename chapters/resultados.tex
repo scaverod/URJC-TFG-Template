@@ -8,7 +8,7 @@
         \item \textbf{Pruebas}: estrategia (pirámide de pruebas), número de pruebas, cobertura, trazabilidad con los criterios de aceptación, análisis estático.
         \item \textbf{Validación con usuarios}: test de usabilidad (\gls{sus}), encuestas, entrevistas. Describe la muestra y el procedimiento.
         \item \textbf{Evaluación de componentes específicos}: rendimiento, accesibilidad, calidad del modelo o del asistente.
-        \item \textbf{Limitaciones} y \textbf{amenazas a la validez}.
+        \item Las \textbf{limitaciones} de cada evaluación, contadas junto a sus resultados y no en una sección aparte.
     \end{enumerate}
     Todo resultado debe ir acompañado de su \textbf{interpretación}: ¿es bueno? ¿comparado con qué?
 \end{guia}
@@ -29,7 +29,7 @@
     Mide la \textbf{calidad de los datos} antes y después del \textit{pipeline}: registros descartados y por qué, porcentaje de ausentes, duplicados eliminados, validaciones automáticas superadas. Presenta el análisis de los datos con pocas gráficas bien comentadas, documenta el conjunto resultante con una \textit{datasheet}~\cite{gebru2021datasheets} y, si lo publicas, sigue los principios FAIR~\cite{wilkinson2016fair}. Si alimenta un modelo, separa los datos de prueba antes de cualquier transformación que aprenda de ellos para evitar fugas de información~\cite{kapoor2023leakage}.
 \end{datos}
 
-Este capítulo presenta la versión final de Brújula y los resultados de su validación: las pruebas automatizadas, la evaluación del asistente de normativa y el estudio de usabilidad. Termina con un análisis de las limitaciones de la validación.
+Este capítulo presenta la versión final de Brújula y los resultados de su validación: las pruebas automatizadas, la evaluación del asistente de normativa y el estudio de usabilidad, cada uno con sus limitaciones.
 
 \section{Producto final}
 
@@ -84,12 +84,8 @@ El asistente se evaluó con un conjunto de 40 preguntas elaborado con el tutor a
     \end{tabular}
 \end{table}
 
-El asistente supera el umbral del 85\,\% fijado en el objetivo OE5. Los errores se concentraron en preguntas que combinaban información de dos artículos distintos, por ejemplo sobre plazos de depósito y fechas de tribunales grupales.
+El asistente supera el umbral del 85\,\% fijado en el objetivo OE5. Los errores se concentraron en preguntas que combinaban información de dos artículos distintos, por ejemplo sobre plazos de depósito y fechas de tribunales grupales. El conjunto de 40 preguntas, aunque construido a partir de dudas reales, no cubre todos los casos posibles, y los resultados dependen de la versión concreta del modelo utilizada en abril de 2027.
 
 \section{Estudio de usabilidad}
 
-Doce personas (ocho estudiantes de último curso y cuatro docentes) realizaron cinco tareas representativas con la aplicación y rellenaron después el cuestionario \gls{sus}~\cite{brooke1996sus}. Los participantes firmaron un consentimiento informado y los resultados se trataron de forma anónima. La puntuación media fue de 81,0 (desviación típica 7,4), por encima de la media de referencia de 68 y en la franja calificada como «buena» a «excelente»~\cite{bangor2009sus}, lo que cumple el objetivo OE6.
-
-\section{Limitaciones de la validación}
-
-La muestra del estudio de usabilidad es pequeña y procede de una sola escuela, por lo que los resultados no pueden generalizarse. El conjunto de 40 preguntas, aunque construido a partir de dudas reales, no cubre todos los casos posibles, y los resultados del asistente dependen de la versión concreta del modelo utilizado en abril de 2027.
+Doce personas (ocho estudiantes de último curso y cuatro docentes) realizaron cinco tareas representativas con la aplicación y rellenaron después el cuestionario \gls{sus}~\cite{brooke1996sus}. Los participantes firmaron un consentimiento informado y los resultados se trataron de forma anónima. La puntuación media fue de 81,0 (desviación típica 7,4), por encima de la media de referencia de 68 y en la franja calificada como «buena» a «excelente»~\cite{bangor2009sus}, lo que cumple el objetivo OE6. La muestra es pequeña y procede de una sola escuela, por lo que estos resultados no pueden generalizarse.

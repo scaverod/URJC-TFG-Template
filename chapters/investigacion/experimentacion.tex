@@ -94,12 +94,10 @@ El test de Friedman confirma que existen diferencias significativas entre los tr
 
 \section{Discusión}
 
-Respecto a la pregunta PI1, la fase constructiva por sí sola produce soluciones con una desviación media del 20\,\%, que la búsqueda local reduce al 1,08\,\%: la búsqueda local es el componente que más contribuye a la calidad. Respecto a la pregunta PI2, GRASP-BL alcanza el mejor valor conocido en 23 de las 30 instancias, frente a 16 del algoritmo de referencia, en menos de la mitad de tiempo, y la mejora es estadísticamente significativa.
-
-\section{Amenazas a la validez}
-
-\begin{guia}
-    Toda investigación tiene limitaciones; reconocerlas es una muestra de rigor. Clasifícalas en validez \textbf{interna} (¿hay otra explicación para los resultados?), \textbf{externa} (¿se generalizan?), \textbf{de constructo} (¿mides lo que crees medir?) y \textbf{de conclusión} (¿son correctos los análisis estadísticos?)~\cite{wohlin2024experimentation}.
+\begin{guia}[Amenazas a la validez]
+    Toda investigación tiene limitaciones; reconocerlas es una muestra de rigor. Clasifícalas en validez \textbf{interna} (¿hay otra explicación para los resultados?), \textbf{externa} (¿se generalizan?), \textbf{de constructo} (¿mides lo que crees medir?) y \textbf{de conclusión} (¿son correctos los análisis estadísticos?)~\cite{wohlin2024experimentation}. Van dentro de la discusión; no necesitan una sección propia.
 \end{guia}
 
-\textbf{Validez interna}: los resultados del algoritmo de referencia se tomaron de su publicación original, obtenidos en otro hardware; para mitigarlo, se compara también el tiempo escalado según la potencia de los procesadores. \textbf{Validez externa}: las instancias proceden de un único conjunto de referencia y no incluyen grafos de más de 400 vértices. \textbf{Validez de conclusión}: se han usado tests no paramétricos y se ha separado el conjunto de ajuste del de evaluación para evitar el sobreajuste de los parámetros.
+Respecto a la pregunta PI1, la fase constructiva por sí sola produce soluciones con una desviación media del 20\,\%, que la búsqueda local reduce al 1,08\,\%: la búsqueda local es el componente que más contribuye a la calidad. Respecto a la pregunta PI2, GRASP-BL alcanza el mejor valor conocido en 23 de las 30 instancias, frente a 16 del algoritmo de referencia, en menos de la mitad de tiempo, y la mejora es estadísticamente significativa.
+
+Estos resultados deben leerse teniendo en cuenta varias amenazas a la validez. En cuanto a la \textbf{validez interna}, los resultados del algoritmo de referencia se tomaron de su publicación original, obtenidos en otro hardware; para mitigarlo, se compara también el tiempo escalado según la potencia de los procesadores. En cuanto a la \textbf{validez externa}, las instancias proceden de un único conjunto de referencia y no incluyen grafos de más de 400 vértices. Para proteger la \textbf{validez de conclusión}, se han usado tests no paramétricos y se ha separado el conjunto de ajuste del de evaluación para evitar el sobreajuste de los parámetros.

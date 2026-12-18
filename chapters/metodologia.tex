@@ -4,18 +4,17 @@
 \begin{guia}
     Cuenta \textbf{cómo has trabajado}, no solo qué metodología existe. Estructura recomendada:
     \begin{enumerate}
-        \item Metodología elegida y \textbf{por qué} (frente a qué alternativas). Breve: no hace falta explicar la historia de todas las metodologías.
-        \item \textbf{Cómo la has adaptado} a un proyecto de una persona: roles, duración de los \textit{sprints}, reuniones, artefactos, definición de «terminado».
-        \item \textbf{Planificación} (Gantt o tabla de \textit{sprints} con fechas reales) y \textbf{seguimiento} (tablero, \textit{burndown}, desviaciones).
-        \item Herramientas de gestión, control de versiones y calidad.
-        \item \textbf{Uso de IA generativa} durante el proceso (resumen; el detalle va en un apéndice).
-        \item Opcional pero muy valorado: \textbf{presupuesto o coste} del proyecto.
+        \item Metodología elegida y \textbf{por qué}, frente a qué alternativas. No tiene por qué ser Scrum: un modelo \textbf{iterativo e incremental}, uno \textbf{basado en prototipos} o Kanban son igual de válidos si encajan con el proyecto. Breve: no expliques la historia de todas las metodologías.
+        \item \textbf{Cómo la has adaptado} a un proyecto de una persona: roles, duración de las iteraciones, reuniones, artefactos, definición de «terminado».
+        \item \textbf{Planificación} (Gantt o tabla de iteraciones con fechas reales), \textbf{seguimiento} (tablero, \textit{burndown}, desviaciones) y, muy valorado, el \textbf{coste} del proyecto.
+        \item Herramientas de gestión, control de versiones y calidad, incluido el uso de IA generativa (el detalle va en un apéndice).
     \end{enumerate}
+    Cuatro secciones bastan: cada sección de más es espacio que falta para el contenido técnico.
     La metodología vale el 15\,\% de la nota en la rúbrica del tribunal («apropiada y bien aplicada»).
 \end{guia}
 
 \begin{cuidado}
-    \textbf{«No basta con decir \textit{Agile}»}. Es el comentario más repetido sobre este capítulo. Demuestra que la metodología se aplicó de verdad con \textbf{evidencias}: \textit{sprints} con fechas, capturas del tablero en distintos momentos, \textit{burndown}, actas de reuniones, historial de \textit{commits}. Y no copies la teoría de Scrum: cita la guía oficial~\cite{schwaber2020scrum} y cuenta tu adaptación.
+    \textbf{«No basta con decir \textit{Agile}»}. Es el comentario más repetido sobre este capítulo. Demuestra que la metodología se aplicó de verdad con \textbf{evidencias}: iteraciones con fechas, capturas del tablero en distintos momentos, \textit{burndown}, actas de reuniones, historial de \textit{commits}. Y no copies la teoría de Scrum: cita la guía oficial~\cite{schwaber2020scrum} y cuenta tu adaptación.
 \end{cuidado}
 
 \begin{investigacion}
@@ -26,15 +25,43 @@
     Combina la organización del trabajo con un \textbf{proceso de datos} reconocido, como CRISP-DM~\cite{chapman2000crisp}: comprensión del problema, comprensión de los datos, preparación, modelado o explotación, evaluación y despliegue. Es un proceso iterativo: cuenta qué vueltas diste al \textit{pipeline} (por ejemplo, una fuente nueva o una regla de limpieza que cambió los resultados) y en qué \textit{sprint}.
 \end{datos}
 
-Este capítulo describe la metodología de desarrollo seguida, cómo se ha adaptado a las características de un \gls{tfg}, la planificación realizada frente a la ejecución real, las herramientas utilizadas y el coste estimado del proyecto.
+Este capítulo justifica la metodología de desarrollo elegida, describe cómo se ha adaptado a las características de un \gls{tfg}, compara la planificación con la ejecución real y el coste del proyecto, y presenta las herramientas utilizadas.
 
 \section{Elección de la metodología}
 
-Se consideraron un modelo en cascada y dos metodologías ágiles, Scrum y Kanban~\cite{anderson2010kanban}. El modelo en cascada se descartó porque los requisitos del asistente no podían fijarse al inicio: su viabilidad dependía de experimentar con la recuperación de fragmentos y con distintos modelos. Entre las metodologías ágiles se eligió Scrum~\cite{schwaber2020scrum} porque sus iteraciones de duración fija encajan con un calendario de reuniones quincenales con el tutor y producen incrementos que pueden revisarse en cada una de ellas.
+\begin{guia}[No todo tiene que ser Scrum]
+    Elige la metodología por las características del proyecto, sobre todo por \textbf{cuánto se conocen los requisitos al empezar}, y justifícalo frente a las alternativas. Una tabla breve como la~\ref{tab:metodologias} basta; adáptala a tu caso.
+\end{guia}
+
+La elección se hizo a partir de la incertidumbre de los requisitos: al empezar no se sabía si un asistente basado en \gls{llm} podría responder con fiabilidad sobre la normativa, de modo que la metodología debía permitir experimentar pronto y cambiar el plan. La tabla~\ref{tab:metodologias} resume las alternativas consideradas.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Metodologías consideradas y su encaje en este trabajo.}
+    \label{tab:metodologias}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Metodología} & \textbf{Cuándo encaja} & \textbf{Encaje en este trabajo} \\
+        \midrule
+        Cascada~\cite{royce1970managing} & Requisitos estables y conocidos desde el principio. & Descartada: la viabilidad del asistente era incierta. \\
+        Iterativa e incremental~\cite{larman2003iterative} & El producto crece en versiones que se revisan con el cliente. & Adecuada; es la base de la adaptación elegida. \\
+        Basada en prototipos~\cite{sommerville2016software} & La interfaz o la viabilidad técnica deben validarse antes de construir. & Usada dentro de cada iteración para las pantallas y el asistente. \\
+        Kanban~\cite{anderson2010kanban} & Flujo continuo de tareas sin plazos fijos. & Descartada como marco único: no fija revisiones periódicas. \\
+        Scrum~\cite{schwaber2020scrum} & Equipos de 3 a 9 personas con iteraciones de duración fija. & Elegida, \textbf{adaptada} a una sola persona. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Se eligió una adaptación de Scrum porque sus iteraciones de duración fija encajan con un calendario de reuniones quincenales con el tutor y producen incrementos revisables en cada una de ellas. Dentro de cada iteración, las pantallas y el asistente se validaron primero con prototipos.
 
 \section{Adaptación de Scrum al TFG}
 
-Scrum está pensado para equipos de tres a nueve personas, por lo que se ha adaptado como sigue:
+\begin{cuidado}[«Scrum es imposible en un TFG»]
+    Es un comentario habitual de los tribunales, y tienen razón si se aplica tal cual: Scrum está pensado para un equipo de 3 a 9 personas con roles separados, reuniones diarias y un cliente real~\cite{schwaber2020scrum}. En un TFG hay una sola persona. Se puede usar, pero hay que decir \textbf{qué se ha adaptado y por qué}: quién hace de \textit{Product Owner}, qué eventos se mantienen o se fusionan, cuánto dura cada iteración y qué se considera terminado. Si la adaptación es muy grande, es más honesto llamarla «metodología iterativa e incremental inspirada en Scrum».
+\end{cuidado}
+
+Scrum no puede aplicarse tal cual a un trabajo individual, por lo que se ha adaptado como sigue:
 
 \begin{itemize}
     \item \textbf{Roles}: el tutor actúa como \textit{Product Owner} (prioriza el \textit{backlog} y acepta los incrementos) y la autora asume los papeles de \textit{Scrum Master} y equipo de desarrollo.
@@ -81,31 +108,11 @@ El seguimiento se realizó con un gráfico de trabajo pendiente (\textit{burndow
     Contar las desviaciones y cómo las resolviste es una \emph{fortaleza}, no una debilidad: demuestra que la planificación se usó para tomar decisiones. Una planificación ideal que se cumple al milímetro despierta sospechas.
 \end{consejo}
 
-\section{Herramientas}
-
-\begin{itemize}
-    \item \textbf{Gestión}: GitHub Projects (tablero Kanban e \textit{issues} enlazadas a las historias).
-    \item \textbf{Control de versiones}: Git con GitHub Flow (una rama por historia y \textit{pull request} hacia \texttt{main}) y mensajes de \textit{commit} con el formato \textit{Conventional Commits}.
-    \item \textbf{Integración continua}: GitHub Actions ejecuta en cada \textit{push} el análisis estático, las pruebas y la medición de cobertura.
-    \item \textbf{Calidad}: SonarQube Cloud para el análisis estático del código.
-    \item \textbf{Memoria}: \LaTeX{} con esta plantilla, en Overleaf sincronizado con GitHub.
-\end{itemize}
-
-\section{Uso de inteligencia artificial generativa}
-
-\begin{iagen}
-    Si tu tutor o tutora ha autorizado el uso de IA (normativa de la ETSII, borrador de septiembre de 2026, art.~1), dedica aquí un párrafo a \emph{cómo} se ha integrado en el proceso y remite al apéndice con el registro detallado. Distingue claramente la \textbf{IA como herramienta de trabajo} (se declara) de la \textbf{IA como componente del producto} (se diseña, se prueba y se evalúa en los capítulos técnicos).
-\end{iagen}
-
-Al inicio del proyecto se acordó con el tutor el uso permitido de herramientas de \gls{ia} generativa: asistencia en la programación con revisión obligatoria de todo el código generado y revisión de estilo de textos ya redactados, quedando excluida la generación de contenido de la memoria, datos o referencias. Cada uso relevante se registró en el momento en que se produjo; la declaración y el registro completo se encuentran en el apéndice~\ref{ap:declaracion-ia}.
-
-\section{Coste del proyecto}
-
-\begin{guia}[Presupuesto]
-    Los tribunales preguntan a menudo «¿cuánto ha costado esto?». Una tabla sencilla con horas dedicadas por un coste por hora de referencia (cita la fuente: convenio colectivo, encuesta salarial), equipos amortizados, servicios en la nube y coste de las \glspl{api} de \glspl{llm} (tokens consumidos) es suficiente.
+\begin{guia}[Coste del proyecto]
+    Los tribunales preguntan a menudo «¿cuánto ha costado esto?». Una tabla sencilla con horas dedicadas por un coste por hora de referencia (cita la fuente: convenio colectivo, encuesta salarial), equipos amortizados, servicios en la nube y coste de las \glspl{api} de \glspl{llm} (tokens consumidos) es suficiente. No necesita una sección propia.
 \end{guia}
 
-La tabla~\ref{tab:coste} recoge el coste estimado del proyecto. El coste de personal se calcula a partir de las 360 horas registradas en el tablero y de un coste de 22\,€/hora para un perfil de ingeniería júnior.
+Con el esfuerzo real registrado se estimó el coste del proyecto, recogido en la tabla~\ref{tab:coste}. El coste de personal se calcula a partir de las 360 horas registradas en el tablero y de un coste de 22\,€/hora para un perfil de ingeniería júnior.
 
 \begin{table}[htbp]
     \centering
@@ -124,3 +131,21 @@ La tabla~\ref{tab:coste} recoge el coste estimado del proyecto. El coste de pers
         \bottomrule
     \end{tabular}
 \end{table}
+
+\section{Herramientas}
+
+El proyecto se apoyó en las siguientes herramientas de gestión, desarrollo y calidad:
+
+\begin{itemize}
+    \item \textbf{Gestión}: GitHub Projects (tablero Kanban e \textit{issues} enlazadas a las historias).
+    \item \textbf{Control de versiones}: Git con GitHub Flow (una rama por historia y \textit{pull request} hacia \texttt{main}) y mensajes de \textit{commit} con el formato \textit{Conventional Commits}.
+    \item \textbf{Integración continua}: GitHub Actions ejecuta en cada \textit{push} el análisis estático, las pruebas y la medición de cobertura.
+    \item \textbf{Calidad}: SonarQube Cloud para el análisis estático del código.
+    \item \textbf{Memoria}: \LaTeX{} con esta plantilla, en Overleaf sincronizado con GitHub.
+\end{itemize}
+
+\begin{iagen}
+    Si tu tutor o tutora ha autorizado el uso de IA (normativa de la ETSII, borrador de septiembre de 2026, art.~1), dedica un párrafo a \emph{cómo} se ha integrado en el proceso y remite al apéndice con el registro detallado. Distingue claramente la \textbf{IA como herramienta de trabajo} (se declara) de la \textbf{IA como componente del producto} (se diseña, se prueba y se evalúa en los capítulos técnicos).
+\end{iagen}
+
+Al inicio del proyecto se acordó con el tutor el uso permitido de herramientas de \gls{ia} generativa: asistencia en la programación con revisión obligatoria de todo el código generado y revisión de estilo de textos ya redactados, quedando excluida la generación de contenido de la memoria, datos o referencias. Cada uso relevante se registró en el momento en que se produjo; la declaración y el registro completo se encuentran en el apéndice~\ref{ap:declaracion-ia}.

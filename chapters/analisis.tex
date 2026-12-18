@@ -120,11 +120,27 @@ La figura~\ref{fig:casos-uso} muestra el diagrama de casos de uso \gls{uml} del 
 
 \section{Prototipos}
 
-Antes de implementar cada pantalla se elaboró un prototipo de baja fidelidad para validarlo con el tutor. La figura~\ref{fig:wireframe} muestra el del panel del tutor, cuya versión final aparece en la figura~\ref{fig:intro-dashboard}.
+Antes de implementar cada pantalla se elaboró un prototipo de baja fidelidad para validarlo con el tutor. La figura~\ref{fig:prototipo-final} compara el del panel del tutor (figura~\ref{fig:wireframe}) con su versión final (figura~\ref{fig:panel-final}): se mantuvo la distribución, y la tabla de estudiantes ganó una columna con el estado de la última entrega a petición del tutor.
+
+\begin{consejo}[Subfiguras]
+    Para comparar dos imágenes, usa \texttt{subfigure} (paquete \texttt{subcaption}, ya cargado en la clase): cada subfigura tiene su letra y su etiqueta, y puedes citarlas por separado. Las anchuras de las subfiguras deben sumar algo menos que \texttt{\textbackslash textwidth}.
+\lstinputlisting[language={[LaTeX]TeX}]{sources/subfiguras.tex}
+\end{consejo}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{figures/capturas/wireframe.png}
-    \caption{Prototipo de baja fidelidad del panel del tutor. Elaboración propia.}
-    \label{fig:wireframe}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/capturas/wireframe.png}
+        \caption{Prototipo de baja fidelidad.}
+        \label{fig:wireframe}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/capturas/dashboard.png}
+        \caption{Versión final.}
+        \label{fig:panel-final}
+    \end{subfigure}
+    \caption{Evolución del panel del tutor, del prototipo a la versión final. Elaboración propia.}
+    \label{fig:prototipo-final}
 \end{figure}

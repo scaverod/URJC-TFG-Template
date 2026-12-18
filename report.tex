@@ -27,9 +27,10 @@
 %  school       etsii
 %  type         tfg | tfm
 %  degree       GCID | GDDV | GIA | GIC | GICIB | GII | GIS | MAT (ver apéndice)
-%  autor        autor | autora       Forma de las etiquetas de la portada
-%  tutor        tutor | tutora       (género gramatical de la palabra)
-%  cotutor      cotutor | cotutora   (solo si hay cotutor/a)
+%  genero-autor    masculino | femenino | neutro   Género gramatical de las
+%  genero-tutor    masculino | femenino | neutro   etiquetas de la portada:
+%  genero-cotutor  masculino | femenino | neutro   Autor/Autora/Autoría, etc.
+%                  (neutro, por defecto, sigue la guía de lenguaje igualitario)
 %  licencia     by | by-sa | by-nd | by-nc | by-nc-sa | by-nc-nd | ninguna
 %               (la normativa ETSII ofrece CC BY, CC BY-SA, CC BY-ND u otra)
 % ---------------------------------------------------------------------------
@@ -37,9 +38,9 @@
     school=etsii,%
     type=tfg,%
     degree=GIS,%
-    autor=autora,%
-    tutor=tutor,%
-    cotutor=cotutora,%
+    genero-autor=femenino,%
+    genero-tutor=masculino,%
+    genero-cotutor=femenino,%
     academicyear=2026/2027,%
     licencia=by-sa,%
     guia=\modoGuia,%

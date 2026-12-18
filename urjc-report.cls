@@ -78,15 +78,20 @@
 \DeclareStringOption{type}
 \DeclareStringOption{degree}
 \DeclareStringOption{academicyear}
-% Forma (género gramatical) con la que se escriben las etiquetas de la
-% portada. Se indica la propia palabra:
-%   autor   = autor   | autora
-%   tutor   = tutor   | tutora      (art. 7 de la normativa ETSII: un tutor/a
-%   cotutor = cotutor | cotutora     y, opcionalmente, un cotutor/a)
+% Género gramatical de las etiquetas de la portada y los créditos
+% (art. 7 de la normativa ETSII: un tutor/a y, opcionalmente, un cotutor/a):
+%   genero-autor   = masculino | femenino | neutro   -> Autor   | Autora   | Autoría
+%   genero-tutor   = masculino | femenino | neutro   -> Tutor   | Tutora   | Tutoría
+%   genero-cotutor = masculino | femenino | neutro   -> Cotutor | Cotutora | Cotutoría
+% «neutro» usa sustantivos abstractos, como recomienda la guía de lenguaje
+% igualitario de las universidades (normativa/), en lugar de barras (Autor/a).
+\DeclareStringOption[neutro]{genero-autor}
+\DeclareStringOption[neutro]{genero-tutor}
+\DeclareStringOption[neutro]{genero-cotutor}
+% Opciones antiguas, aceptadas por compatibilidad
 \DeclareStringOption{autor}
 \DeclareStringOption{tutor}
 \DeclareStringOption{cotutor}
-% Opciones antiguas (m | f), aceptadas por compatibilidad
 \DeclareStringOption{authorsex}
 \DeclareStringOption{directorsex}
 \DeclareStringOption{codirectorsex}
@@ -196,24 +201,36 @@
     \PackageError{urjc-report}{Degree}{Falta el parámetro 'degree'}
 }{}
 
-% Forma de las etiquetas: las opciones nuevas (autor, tutor, cotutor) se
-% traducen a los indicadores internos m/f que usa el resto de la clase.
-\ifthenelse{\equal{\@urjc@autor}{autor}}{\def\@urjc@authorsex{m}}{}
-\ifthenelse{\equal{\@urjc@autor}{autora}}{\def\@urjc@authorsex{f}}{}
-\ifthenelse{\equal{\@urjc@tutor}{tutor}}{\def\@urjc@directorsex{m}}{}
-\ifthenelse{\equal{\@urjc@tutor}{tutora}}{\def\@urjc@directorsex{f}}{}
-\def\@urjc@cotutorsex{\@urjc@codirectorsex}
-\ifthenelse{\equal{\@urjc@cotutor}{cotutor}}{\def\@urjc@cotutorsex{m}}{}
-\ifthenelse{\equal{\@urjc@cotutor}{cotutora}}{\def\@urjc@cotutorsex{f}}{}
-\newcommand{\authorsex}{\@urjc@authorsex}
-\ifthenelse{\not \( \equal{\authorsex}{m} \or \equal{\authorsex}{f} \)}{
-    \PackageError{urjc-report}{Forma de autor}{Falta la opción 'autor' (autor o autora)}
-}{}
-
-\newcommand{\directorsex}{\@urjc@directorsex}
-\ifthenelse{\not \( \equal{\directorsex}{m} \or \equal{\directorsex}{f} \)}{
-    \PackageError{urjc-report}{Forma de tutor}{Falta la opción 'tutor' (tutor o tutora)}
-}{}
+% Etiquetas según el género gramatical. Indicadores internos: m, f, n.
+\newcommand{\@urjc@genero}[2]{% #1 = valor de la opción, #2 = macro destino
+    \ifthenelse{\equal{#1}{masculino}\OR\equal{#1}{m}}{\def#2{m}}{%
+    \ifthenelse{\equal{#1}{femenino}\OR\equal{#1}{f}}{\def#2{f}}{%
+    \ifthenelse{\equal{#1}{neutro}\OR\equal{#1}{n}}{\def#2{n}}{%
+        \PackageError{urjc-report}{Valor de género no válido: '#1'}{Usa masculino, femenino o neutro}}}}}
+\edef\@urjc@tmp{\csname @urjc@genero-autor\endcsname}\@urjc@genero{\@urjc@tmp}{\@urjc@ga}
+\edef\@urjc@tmp{\csname @urjc@genero-tutor\endcsname}\@urjc@genero{\@urjc@tmp}{\@urjc@gt}
+\edef\@urjc@tmp{\csname @urjc@genero-cotutor\endcsname}\@urjc@genero{\@urjc@tmp}{\@urjc@gc}
+% Compatibilidad: autor=autora, tutor=tutor, cotutor=cotutora o authorsex=m...
+\ifthenelse{\equal{\@urjc@autor}{autor}}{\def\@urjc@ga{m}}{}
+\ifthenelse{\equal{\@urjc@autor}{autora}}{\def\@urjc@ga{f}}{}
+\ifthenelse{\equal{\@urjc@tutor}{tutor}}{\def\@urjc@gt{m}}{}
+\ifthenelse{\equal{\@urjc@tutor}{tutora}}{\def\@urjc@gt{f}}{}
+\ifthenelse{\equal{\@urjc@cotutor}{cotutor}}{\def\@urjc@gc{m}}{}
+\ifthenelse{\equal{\@urjc@cotutor}{cotutora}}{\def\@urjc@gc{f}}{}
+\ifthenelse{\equal{\@urjc@authorsex}{}}{}{\let\@urjc@ga\@urjc@authorsex}
+\ifthenelse{\equal{\@urjc@directorsex}{}}{}{\let\@urjc@gt\@urjc@directorsex}
+\ifthenelse{\equal{\@urjc@codirectorsex}{}}{}{\let\@urjc@gc\@urjc@codirectorsex}
+\newcommand{\@urjc@etiqueta}[4]{% #1 = indicador; #2, #3, #4 = masculino, femenino, neutro
+    \ifthenelse{\equal{#1}{m}}{#2}{\ifthenelse{\equal{#1}{f}}{#3}{#4}}}
+\newcommand{\@urjc@lblautor}{\@urjc@etiqueta{\@urjc@ga}{Autor}{Autora}{Autoría}}
+\newcommand{\@urjc@lbltutor}{\@urjc@etiqueta{\@urjc@gt}{Tutor}{Tutora}{Tutoría}}
+% Con dos tutores: «Tutoras» solo si ambas son femeninas; «Tutoría» si alguno es neutro
+\newcommand{\@urjc@lbltutores}{%
+    \ifthenelse{\equal{\@urjc@gt}{n}\OR\equal{\@urjc@cg}{n}}{Tutoría}{%
+    \ifthenelse{\equal{\@urjc@gt}{f}\AND\equal{\@urjc@cg}{f}}{Tutoras}{Tutores}}}
+% Compatibilidad con código antiguo que use \authorsex o \directorsex
+\newcommand{\authorsex}{\@urjc@ga}
+\newcommand{\directorsex}{\@urjc@gt}
 
 
 
@@ -235,6 +252,7 @@
 \newcommand{\codirector}[3][]{%
     \gdef\@codirector{#2}%
     \gdef\@codirectorsex{#1}%
+    \ifthenelse{\equal{#1}{}}{}{\@urjc@genero{#1}{\@urjc@cg}}%
     \gdef\@bibcodirector{#3}%
 }
 
@@ -243,12 +261,11 @@
 %   \cotutor{Nombre Apellidos}{Apellidos, Nombre}     (opcional)
 \newcommand{\tutor}[2]{\gdef\@director{#1}\gdef\@bibdirector{#2}}
 \newcommand{\cotutor}[2]{\gdef\@codirector{#1}\gdef\@bibcodirector{#2}}
-% ¿Hay cotutor/a? y etiqueta: argumento opcional de \codirector >
-% opción cotutor de la clase > «Cotutor/a»
+% ¿Hay cotutor/a? y su etiqueta: argumento opcional de \codirector >
+% opción genero-cotutor de la clase
 \newcommand{\@urjc@haycotutor}[2]{\ifthenelse{\equal{\@codirector}{}}{#2}{#1}}
-\newcommand{\@urjc@cotutorlabel}{%
-    \ifthenelse{\equal{\@codirectorsex}{}}{\edef\@urjc@cs{\@urjc@cotutorsex}}{\edef\@urjc@cs{\@codirectorsex}}%
-    \ifthenelse{\equal{\@urjc@cs}{m}}{Cotutor}{\ifthenelse{\equal{\@urjc@cs}{f}}{Cotutora}{Cotutor/a}}}
+\let\@urjc@cg\@urjc@gc
+\newcommand{\@urjc@cotutorlabel}{\@urjc@etiqueta{\@urjc@cg}{Cotutor}{Cotutora}{Cotutoría}}
 \newcommand{\@codirector}{} % Inicializar la macro del nombre del codirector para que esté vacía
 \newcommand{\@codirectorsex}{} % Inicializar la macro codirector sex para que esté vacía
 \newcommand{\@bibcodirector}{} % Inicializar la macro nombre del babero codirector para que esté vacía
@@ -686,8 +703,8 @@
         \vfill
         \parbox[b]{\linewidth}{%
             \normalsize
-            \textbf{\ifthenelse{\equal{\authorsex}{m}}{Autor}{Autora}}: \@author\\*[1em]
-            \textbf{\ifthenelse{\equal{\directorsex}{m}}{Tutor}{Tutora}}: \@director\\*[1em]
+            \textbf{\@urjc@lblautor}: \@author\\*[1em]
+            \textbf{\@urjc@lbltutor}: \@director\\*[1em]
             \@urjc@haycotutor{\textbf{\@urjc@cotutorlabel}: \@codirector\\*[1em]}{}%
             Madrid, \@date
         }
@@ -743,11 +760,11 @@
 
         \vspace{2.5cm}
         \begin{tabular}{rl}
-            \textbf{\ifthenelse{\equal{\authorsex}{m}}{Autor}{Autora}:}
+            \textbf{\@urjc@lblautor:}
                 & \@author \\[1em]
             \textbf{\ifthenelse{\equal{\@codirector}{}}%
-                {\ifthenelse{\equal{\directorsex}{m}}{Tutor}{Tutora}}%
-                {Tutores}:}
+                {\@urjc@lbltutor}%
+                {\@urjc@lbltutores}:}
                 & \@director
             \@urjc@haycotutor{\\[0.3em] & \@codirector}{}%
         \end{tabular}
@@ -801,14 +818,8 @@
     \par{
         \textit{\@title}\\
         \reporttype, \today\\
-        \textbf{\ifthenelse{\equal{\authorsex}{m}}%
-            {Autor}%
-            {Autora}%
-        }: \@author\\
-        \textbf{\ifthenelse{\equal{\directorsex}{m}}%
-            {Tutor}%
-            {Tutora}%
-        }: \@director
+        \textbf{\@urjc@lblautor}: \@author\\
+        \textbf{\@urjc@lbltutor}: \@director
         \@urjc@haycotutor{\\\textbf{\@urjc@cotutorlabel}: \@codirector}{}
             \ifthenelse{\isundefined{\@githuburl}}{}{%
                     \ifthenelse{\equal{\@githuburl}{}}{}{%
@@ -831,7 +842,7 @@
             @thesis\{citekey,\\
                 title   = \{\@title\},\\
                 author  = \{\@bibauthor\},\\
-                note    = \{\@urjc@haycotutor{Tutores}{\ifthenelse{\equal{\directorsex}{m}}{Tutor}{Tutora}}: \@bibdirector\@urjc@haycotutor{~ y \@bibcodirector}{}\},\\
+                note    = \{\@urjc@haycotutor{\@urjc@lbltutores}{\@urjc@lbltutor}: \@bibdirector\@urjc@haycotutor{~ y \@bibcodirector}{}\},\\
                 institution = \{\universityname, \schoolname\},\\
                 year    = \{\the\year\},\\
                 month   = \{\the\month\},\\

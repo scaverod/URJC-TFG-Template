@@ -17,7 +17,7 @@
     La normativa es la misma para todos los TFG: 40--60 páginas desde la introducción, resumen de una página y las mismas partes obligatorias. Entre las partes recomendadas, «Experimentos / validación» ocupa aquí el papel central~\cite{etsii2026normativatfg}.
 \end{normativa}
 
-Este capítulo presenta el problema abordado, la motivación del trabajo, las hipótesis de investigación, los objetivos y la metodología seguida, y describe la estructura de la memoria.
+Este capítulo presenta el problema abordado, la motivación del trabajo, las hipótesis de investigación, los objetivos y las dos metodologías seguidas, de desarrollo y de investigación, y describe la estructura de la memoria.
 
 \section{Contexto y motivación}
 
@@ -52,7 +52,13 @@ El objetivo general es \textbf{diseñar, implementar y evaluar experimentalmente
 
 \section{Metodología}
 
-El trabajo combina el método científico, que guía la investigación, con una adaptación de Scrum, que organiza las tareas. Cada vuelta del ciclo de la figura~\ref{fig:metodo-cientifico} (observación, pregunta, hipótesis, diseño del experimento, experimentación y conclusión) se ha desarrollado en uno o varios \textit{sprints} de dos semanas, revisados con el tutor. La \textit{definición de terminado} de un \textit{sprint} incluía que los resultados fueran reproducibles a partir de un \textit{script} versionado en el repositorio.
+\begin{guia}[Dos metodologías]
+    Un TFG de investigación necesita dos metodologías que se complementan. Una de \textbf{desarrollo de software}, porque el algoritmo, el modelo o la herramienta que propones es software: tiene requisitos (los fija el tutor, que actúa como cliente, o el propio problema), se implementa por iteraciones, se prueba y se versiona. Y una de \textbf{investigación}, normalmente el método científico, que dice qué preguntas se responden y cómo se contrastan. Explica las dos y cómo se relacionan.
+\end{guia}
+
+El trabajo combina dos metodologías. Como \textbf{metodología de desarrollo} se siguió un modelo iterativo e incremental inspirado en Scrum~\cite{larman2003iterative,schwaber2020scrum}: el algoritmo se trató como un producto software cuyos requisitos fijó el tutor (calidad frente al estado del arte, tiempo máximo de cómputo y reproducibilidad), y se construyó en iteraciones de dos semanas que entregaban una versión ejecutable y probada. La \textit{definición de terminado} de cada iteración incluía pruebas automatizadas de la función objetivo y resultados reproducibles a partir de un \textit{script} versionado en el repositorio.
+
+Como \textbf{metodología de investigación} se siguió el método científico (figura~\ref{fig:metodo-cientifico}): observación, pregunta, hipótesis, diseño del experimento, experimentación y conclusión. Cada vuelta del ciclo ocupó una o varias iteraciones de desarrollo, revisadas con el tutor; por ejemplo, el análisis de componentes de la experimentación preliminar motivó la búsqueda local eficiente de la segunda versión del algoritmo.
 
 \begin{figure}[htbp]
     \centering

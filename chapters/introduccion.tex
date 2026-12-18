@@ -13,6 +13,10 @@
     Extensión actual del cuerpo de esta memoria: \textbf{\extensionmemoria{} páginas}, con las cajas de la guía incluidas (la normativa exige entre 40 y 60 sin apéndices).
 \end{guia}
 
+\begin{consejo}[Persona y tiempo verbal: decídelo antes de escribir]
+    Toda la memoria se escribe en \textbf{forma impersonal} («se ha desarrollado», «se eligió») o, si tu tutor lo prefiere, en primera persona del plural («hemos desarrollado»); nunca en primera del singular ni mezclando ambas. Usa el \textbf{pasado} para lo que hiciste («se evaluó con 12 usuarios»), el \textbf{presente} para lo que la memoria contiene o lo que sigue siendo cierto («el capítulo~4 describe», «el sistema usa una arquitectura en capas») y evita el futuro salvo en el trabajo futuro. Este ejemplo sigue esas reglas. Más detalles en el apéndice~\ref{ap:escritura}.
+\end{consejo}
+
 \begin{guia}
     La introducción responde a tres preguntas: \textbf{¿en qué contexto estamos?}, \textbf{¿qué problema hay?} y \textbf{¿por qué merece la pena resolverlo?} Termina presentando el trabajo realizado y la estructura de la memoria. Extensión orientativa: 3--6 páginas.
 
@@ -28,7 +32,7 @@
     \end{itemize}
 \end{cuidado}
 
-Este capítulo presenta el contexto en el que se enmarca el trabajo, el problema que se aborda y las razones que lo motivan. Después se resume la solución desarrollada, se relaciona con los Objetivos de Desarrollo Sostenible y se describe la estructura del resto de la memoria.
+Este capítulo presenta el contexto en el que se enmarca el trabajo, incluidos los conceptos necesarios para entenderlo, el problema que se aborda y las razones que lo motivan. Después resume la solución desarrollada y describe la estructura del resto de la memoria.
 
 \section{Contexto}
 \label{s:contexto}
@@ -36,6 +40,14 @@ Este capítulo presenta el contexto en el que se enmarca el trabajo, el problema
 El \gls{tfg} es la última asignatura de los estudios de grado y la única en la que el estudiantado afronta, de forma autónoma y durante varios meses, un proyecto completo de ingeniería. En la \gls{etsii} de la \gls{urjc}, su desarrollo y defensa se rigen por un reglamento específico~\cite{etsii2026normativatfg} que concreta el Reglamento Marco de la universidad~\cite{urjc2023reglamentomarco}: fija la extensión de la memoria, las partes obligatorias, el procedimiento de depósito y el formato de la defensa.
 
 La relación entre estudiante y tutor es el eje de este proceso. A lo largo de un curso se suceden reuniones, entregas parciales de la memoria y del código, correcciones y decisiones que rara vez quedan registradas en un mismo lugar. A esto se suma la irrupción de los \glspl{llm}, que ha llevado a las universidades a regular su uso en los trabajos académicos~\cite{crue2024iag} y que, a la vez, ofrece nuevas formas de apoyar al estudiantado.
+
+\begin{guia}[Marco teórico: aquí o en un capítulo propio]
+    Lo que el tribunal necesita saber para entender el resto (sin dar nada por supuesto, pero sin explicar lo que se aprende en primero) va en el contexto, como los dos párrafos siguientes sobre \glspl{llm} y \acrshort{rag}. Solo si es extenso (varias páginas de conceptos) merece un capítulo propio de \emph{Marco teórico}, antes del de soluciones existentes.
+\end{guia}
+
+El trabajo se apoya en dos conceptos. Un \gls{llm} es una red neuronal entrenada sobre grandes volúmenes de texto para predecir la siguiente palabra de una secuencia; combinada con técnicas de ajuste por instrucciones, esta capacidad le permite responder preguntas, resumir o generar código. Su principal limitación para este trabajo es que puede producir respuestas verosímiles pero falsas, sin indicar de dónde procede la información~\cite{liang2023helm}.
+
+La generación aumentada por recuperación (\acrshort{rag}) mitiga esa limitación combinando el \gls{llm} con un sistema de búsqueda: ante cada pregunta se recuperan los fragmentos más relevantes de una colección documental y se entregan al modelo como contexto, de forma que la respuesta se apoye en ellos y pueda citarlos~\cite{lewis2020rag}. La búsqueda suele realizarse sobre representaciones vectoriales (\glspl{embedding}) de los textos, y la evaluación de estos sistemas mide tanto la calidad de la recuperación como la fidelidad de la respuesta al contexto~\cite{es2024ragas}.
 
 \begin{consejo}
     Una figura o una cifra en el contexto ayuda mucho: por ejemplo, el número de TFG defendidos al año en tu escuela o el tiempo medio que se tarda en terminarlo. Cita siempre la fuente.
@@ -54,6 +66,12 @@ El seguimiento de un TFG suele apoyarse en herramientas generalistas: el correo 
 
 Desde el punto de vista de la ingeniería del software, el problema combina la gestión ágil de proyectos con la integración responsable de un \gls{llm} en un sistema real: el asistente debe responder \emph{solo} a partir de la normativa oficial y citar sus fuentes, para evitar las respuestas inventadas que caracterizan a estos modelos~\cite{lewis2020rag}.
 
+\begin{guia}[¿Hace falta hablar de los ODS?]
+    El Real Decreto 822/2021~\cite{rd822_2021} incluye los ODS~\cite{un2015agenda2030} entre los principios de los planes de estudio y muchas universidades piden reflejarlos en el TFG. No hace falta una sección: si tu trabajo contribuye \emph{de verdad} a alguno, justifícalo en pocas líneas dentro de la motivación, como en el párrafo siguiente. Uno o dos ODS bien argumentados valen más que una lista decorativa de cinco.
+\end{guia}
+
+El trabajo contribuye además al \textbf{ODS~4 (Educación de calidad)}, en concreto a la meta~4.3 sobre el acceso a una enseñanza universitaria de calidad, al facilitar el acompañamiento del estudiantado en la fase final de sus estudios.
+
 \section{Propuesta}
 \label{s:propuesta}
 
@@ -70,15 +88,6 @@ Este trabajo desarrolla \textit{Brújula}, una aplicación web que centraliza el
     Toda figura debe (1) mencionarse en el texto \emph{antes} de aparecer («La figura~1.1 muestra\ldots»), (2) tener un pie descriptivo y (3) indicar su origen: «Elaboración propia», «Adaptada de~[x]» u «Obtenida de~[x]». Los tribunales preguntan «¿esta figura es tuya?» cuando falta.
 \end{consejo}
 
-\section{Relación con los Objetivos de Desarrollo Sostenible}
-\label{s:ods}
-
-\begin{guia}[¿Hace falta hablar de los ODS?]
-    El Real Decreto 822/2021~\cite{rd822_2021} incluye los ODS~\cite{un2015agenda2030} entre los principios de los planes de estudio y muchas universidades piden reflejarlos en el TFG. Si tu trabajo contribuye \emph{de verdad} a alguno, dedícale un párrafo justificándolo. Uno o dos ODS bien argumentados valen más que una lista decorativa de cinco.
-\end{guia}
-
-Este trabajo contribuye al \textbf{ODS~4 (Educación de calidad)}, en particular a la meta~4.3 sobre el acceso a una enseñanza universitaria de calidad, al facilitar el acompañamiento del estudiantado en la fase final de sus estudios. Secundariamente se relaciona con el \textbf{ODS~9 (Industria, innovación e infraestructura)} por el uso de tecnologías de \gls{ia} en un servicio universitario.
-
 \section{Estructura de la memoria}
 \label{s:estructura}
 
@@ -86,8 +95,8 @@ La memoria se organiza en los siguientes capítulos:
 
 \begin{itemize}
     \item \textbf{Capítulo~\ref{ch:objetivos}, Objetivos}: el objetivo general del trabajo y los objetivos específicos que lo concretan.
-    \item \textbf{Capítulo~\ref{ch:estado-arte}, Estado del arte}: herramientas existentes para gestionar trabajos académicos y asistentes basados en \glspl{llm}, comparados en una tabla.
-    \item \textbf{Capítulo~\ref{ch:metodologia}, Metodología}: la adaptación de Scrum seguida, la planificación y las herramientas empleadas.
+    \item \textbf{Capítulo~\ref{ch:estado-arte}, Soluciones existentes}: herramientas actuales para seguir trabajos académicos y asistentes basados en \glspl{llm}, comparados en una tabla.
+    \item \textbf{Capítulo~\ref{ch:metodologia}, Metodología}: la elección y adaptación de la metodología, la planificación, el coste y las herramientas empleadas.
     \item \textbf{Capítulo~\ref{ch:analisis}, Análisis de requisitos}: actores, historias de usuario, priorización y casos de uso.
     \item \textbf{Capítulo~\ref{ch:diseno}, Diseño e implementación}: arquitectura, modelo de datos, asistente \acrshort{rag} y despliegue.
     \item \textbf{Capítulo~\ref{ch:resultados}, Resultados y validación}: la aplicación final, las pruebas, la evaluación del asistente y el estudio de usabilidad.
