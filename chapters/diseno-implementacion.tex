@@ -22,6 +22,10 @@
     \end{itemize}
 \end{cuidado}
 
+\begin{datos}
+    El centro del capítulo es el \textbf{\textit{pipeline} de datos} (extracción, transformación y limpieza, carga), con un diagrama como el de la figura~\ref{fig:etl} del apéndice~\ref{ap:tipos-tfg}. Para cada fase cuenta la entrada, las transformaciones y la salida, y justifica las \textbf{decisiones de limpieza}: qué haces con los valores ausentes, duplicados y atípicos, cómo normalizas formatos y unidades y cómo integras fuentes distintas. Describe el modelo destino (tablas \textit{tidy}~\cite{wickham2014tidy}, almacén en estrella~\cite{kimball2004etl}), la orquestación y si la carga es incremental e idempotente~\cite{reis2022fundamentals}. En Brújula, la indexación de la normativa (figura~\ref{fig:rag}) es un pequeño \textit{pipeline} de este tipo.
+\end{datos}
+
 \begin{iagen}[Si tu sistema integra un LLM]
     Documenta: modelo y \textbf{versión exacta} (los modelos de las \glspl{api} cambian y se retiran), parámetros (temperatura, longitud máxima), \textit{prompts} \textbf{versionados en el repositorio}, arquitectura (\acrshort{rag}, agente, herramientas), medidas de seguridad frente al OWASP Top~10 para aplicaciones LLM~\cite{owasp2025llm} (inyección de \textit{prompts}, fuga de información) y transparencia con el usuario (el Reglamento de IA europeo obliga a informar de que se interactúa con una IA~\cite{euaiact2024}). La evaluación va en el capítulo de resultados.
 \end{iagen}

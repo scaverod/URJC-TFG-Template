@@ -78,6 +78,15 @@
 \DeclareStringOption{type}
 \DeclareStringOption{degree}
 \DeclareStringOption{academicyear}
+% Forma (género gramatical) con la que se escriben las etiquetas de la
+% portada. Se indica la propia palabra:
+%   autor   = autor   | autora
+%   tutor   = tutor   | tutora      (art. 7 de la normativa ETSII: un tutor/a
+%   cotutor = cotutor | cotutora     y, opcionalmente, un cotutor/a)
+\DeclareStringOption{autor}
+\DeclareStringOption{tutor}
+\DeclareStringOption{cotutor}
+% Opciones antiguas (m | f), aceptadas por compatibilidad
 \DeclareStringOption{authorsex}
 \DeclareStringOption{directorsex}
 \DeclareStringOption{codirectorsex}
@@ -187,16 +196,23 @@
     \PackageError{urjc-report}{Degree}{Falta el parámetro 'degree'}
 }{}
 
-% Variables relacionadas con el sexo del autor (arg. 'degree')
+% Forma de las etiquetas: las opciones nuevas (autor, tutor, cotutor) se
+% traducen a los indicadores internos m/f que usa el resto de la clase.
+\ifthenelse{\equal{\@urjc@autor}{autor}}{\def\@urjc@authorsex{m}}{}
+\ifthenelse{\equal{\@urjc@autor}{autora}}{\def\@urjc@authorsex{f}}{}
+\ifthenelse{\equal{\@urjc@tutor}{tutor}}{\def\@urjc@directorsex{m}}{}
+\ifthenelse{\equal{\@urjc@tutor}{tutora}}{\def\@urjc@directorsex{f}}{}
+\def\@urjc@cotutorsex{\@urjc@codirectorsex}
+\ifthenelse{\equal{\@urjc@cotutor}{cotutor}}{\def\@urjc@cotutorsex{m}}{}
+\ifthenelse{\equal{\@urjc@cotutor}{cotutora}}{\def\@urjc@cotutorsex{f}}{}
 \newcommand{\authorsex}{\@urjc@authorsex}
 \ifthenelse{\not \( \equal{\authorsex}{m} \or \equal{\authorsex}{f} \)}{
-    \PackageError{urjc-report}{Author sex}{Falta el parámetro 'authorsex'}
+    \PackageError{urjc-report}{Forma de autor}{Falta la opción 'autor' (autor o autora)}
 }{}
 
-% Variables relacionadas con el sexo del director (arg. 'degree')
 \newcommand{\directorsex}{\@urjc@directorsex}
 \ifthenelse{\not \( \equal{\directorsex}{m} \or \equal{\directorsex}{f} \)}{
-    \PackageError{urjc-report}{Director sex}{Falta el parámetro 'directorsex'}
+    \PackageError{urjc-report}{Forma de tutor}{Falta la opción 'tutor' (tutor o tutora)}
 }{}
 
 
@@ -215,20 +231,24 @@
 
 
 
+% Forma antigua, por compatibilidad: \codirector[m|f]{Nombre}{Apellidos, Nombre}
 \newcommand{\codirector}[3][]{%
-    \ifthenelse{\equal{#1}{}}{%
-        % Si el argumento opcional está vacío, establece sólo el nombre del codirector
-        \gdef\@codirector{#2}%
-        \gdef\@codirectorsex{}%
-        \gdef\@bibcodirector{}%
-    }{%
-        % Si se proporciona el argumento opcional, establece tanto el nombre como el sexo del codirector
-        \gdef\@codirector{#2}%
-        \gdef\@codirectorsex{#1}%
-        \gdef\@bibcodirector{#3}%
-    }%
+    \gdef\@codirector{#2}%
+    \gdef\@codirectorsex{#1}%
+    \gdef\@bibcodirector{#3}%
 }
 
+% Interfaz recomendada, con la terminología de la normativa:
+%   \tutor{Nombre Apellidos}{Apellidos, Nombre}
+%   \cotutor{Nombre Apellidos}{Apellidos, Nombre}     (opcional)
+\newcommand{\tutor}[2]{\gdef\@director{#1}\gdef\@bibdirector{#2}}
+\newcommand{\cotutor}[2]{\gdef\@codirector{#1}\gdef\@bibcodirector{#2}}
+% ¿Hay cotutor/a? y etiqueta: argumento opcional de \codirector >
+% opción cotutor de la clase > «Cotutor/a»
+\newcommand{\@urjc@haycotutor}[2]{\ifthenelse{\equal{\@codirector}{}}{#2}{#1}}
+\newcommand{\@urjc@cotutorlabel}{%
+    \ifthenelse{\equal{\@codirectorsex}{}}{\edef\@urjc@cs{\@urjc@cotutorsex}}{\edef\@urjc@cs{\@codirectorsex}}%
+    \ifthenelse{\equal{\@urjc@cs}{m}}{Cotutor}{\ifthenelse{\equal{\@urjc@cs}{f}}{Cotutora}{Cotutor/a}}}
 \newcommand{\@codirector}{} % Inicializar la macro del nombre del codirector para que esté vacía
 \newcommand{\@codirectorsex}{} % Inicializar la macro codirector sex para que esté vacía
 \newcommand{\@bibcodirector}{} % Inicializar la macro nombre del babero codirector para que esté vacía
@@ -535,6 +555,7 @@
 \definecolor{normativacolor}{HTML}{7B1E2B}
 \definecolor{investigacioncolor}{HTML}{6A1B9A}
 \definecolor{iagencolor}{HTML}{00796B}
+\definecolor{datoscolor}{HTML}{B35C00}
 
 \newtcolorbox{urjccaja}[3]{%
     enhanced, breakable,
@@ -564,6 +585,7 @@
 \@urjc@nuevacaja{normativa}{normativacolor}{gavel}{Lo que dice la normativa}
 \@urjc@nuevacaja{investigacion}{investigacioncolor}{flask}{Si tu TFG es de investigación}
 \@urjc@nuevacaja{iagen}{iagencolor}{robot}{IA generativa}
+\@urjc@nuevacaja{datos}{datoscolor}{database}{Si tu TFG trabaja con datos}
 \makeatother
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -666,13 +688,7 @@
             \normalsize
             \textbf{\ifthenelse{\equal{\authorsex}{m}}{Autor}{Autora}}: \@author\\*[1em]
             \textbf{\ifthenelse{\equal{\directorsex}{m}}{Tutor}{Tutora}}: \@director\\*[1em]
-            \ifthenelse{\equal{\@codirectorsex}{m}}{%
-                \textbf{Cotutor}: \@codirector\\*[1em]
-            }{\ifthenelse{\equal{\@codirectorsex}{f}}{%
-                \textbf{Cotutora}: \@codirector\\*[1em]
-            }{%
-                % No hacer nada si el parámetro no es 'm' ni 'f
-            }}
+            \@urjc@haycotutor{\textbf{\@urjc@cotutorlabel}: \@codirector\\*[1em]}{}%
             Madrid, \@date
         }
     \end{adjustwidth}
@@ -733,11 +749,7 @@
                 {\ifthenelse{\equal{\directorsex}{m}}{Tutor}{Tutora}}%
                 {Tutores}:}
                 & \@director
-            \ifthenelse{\equal{\@codirectorsex}{m}}{%
-                \\[0.3em] & \@codirector
-            }{\ifthenelse{\equal{\@codirectorsex}{f}}{%
-                \\[0.3em] & \@codirector
-            }{}}%
+            \@urjc@haycotutor{\\[0.3em] & \@codirector}{}%
         \end{tabular}
     \end{center}
     \clearpage
@@ -797,13 +809,7 @@
             {Tutor}%
             {Tutora}%
         }: \@director
-        \ifthenelse{\equal{\@codirectorsex}{m}}{%
-                \\\textbf{Cotutor}: \@codirector
-            }{\ifthenelse{\equal{\@codirectorsex}{f}}{%
-                \\\textbf{Cotutora}: \@codirector
-            }{%
-                % No hacer nada si el parámetro no es 'm' ni 'f
-            }}
+        \@urjc@haycotutor{\\\textbf{\@urjc@cotutorlabel}: \@codirector}{}
             \ifthenelse{\isundefined{\@githuburl}}{}{%
                     \ifthenelse{\equal{\@githuburl}{}}{}{%
                        \\\textbf{Repositorio}: \url{\@githuburl}
@@ -820,17 +826,12 @@
     \par{
         Si deseas citar este trabajo, la entrada completa en \hologo{BibTeX} es la siguiente:
 
-        % ----------------------------------------------------------------
-        % BUG FIX: el "and" tras el director sólo aparece si hay codirector
-        % ----------------------------------------------------------------
+        % El autor es solo el estudiante; los tutores van en la nota
         \texttt{%
             @thesis\{citekey,\\
                 title   = \{\@title\},\\
-                author  = \{\@bibauthor~ and \@bibdirector%
-                    \ifthenelse{\equal{\@codirectorsex}{m} \OR \equal{\@codirectorsex}{f}}{%
-                        ~ and \@bibcodirector%
-                    }{}%
-                \},\\
+                author  = \{\@bibauthor\},\\
+                note    = \{\@urjc@haycotutor{Tutores}{\ifthenelse{\equal{\directorsex}{m}}{Tutor}{Tutora}}: \@bibdirector\@urjc@haycotutor{~ y \@bibcodirector}{}\},\\
                 institution = \{\universityname, \schoolname\},\\
                 year    = \{\the\year\},\\
                 month   = \{\the\month\},\\

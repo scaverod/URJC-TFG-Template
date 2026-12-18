@@ -1,15 +1,38 @@
-\chapter{Tipos de TFG y estructuras recomendadas}
+\chapter{Líneas de TFG y estructuras recomendadas}
 \label{ap:tipos-tfg}
 
-No todos los TFG tienen la misma forma. Este apéndice describe los tipos más habituales en la ETSII y la estructura de capítulos que mejor encaja con cada uno. La plantilla incluye completas las dos primeras (\texttt{\textbackslash modalidadTFG} en \texttt{report.tex}); las demás se construyen combinando y renombrando sus capítulos.
+No todos los TFG tienen la misma forma. Este apéndice describe las tres \textbf{líneas} de trabajo más habituales en la ETSII, la estructura de capítulos que mejor encaja con cada una y cómo combinarlas. Los ejemplos de la plantilla son solo \emph{una} instancia concreta de cada línea: Brújula (una aplicación web con un asistente basado en \gls{llm}) para el desarrollo y un algoritmo de optimización para la investigación. Tu TFG puede ser una aplicación móvil, un videojuego, un modelo de aprendizaje automático o un estudio empírico, y la estructura sigue sirviendo.
 
-\begin{consejo}[¿Qué tipo es el mío?]
-    Pregúntate cuál es el \textbf{resultado principal} del trabajo. Si es un \emph{sistema que funciona}, es de desarrollo. Si es una \emph{respuesta a una pregunta} contrastada con experimentos, es de investigación. Muchos TFG son mixtos: elige la estructura del resultado principal y añade lo que necesites de la otra.
+\begin{consejo}[¿Qué línea es la mía?]
+    Pregúntate cuál es el \textbf{resultado principal} del trabajo. Si es un \emph{producto que funciona}, es de desarrollo. Si es una \emph{respuesta a una pregunta} contrastada con experimentos, es de investigación. Si buena parte del esfuerzo está en \emph{conseguir, limpiar e integrar datos}, tiene una componente de datos. Muchos TFG mezclan dos líneas: elige la estructura del resultado principal y añade lo que necesites de la otra.
 \end{consejo}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Las tres líneas de TFG y cómo se reflejan en la plantilla.}
+    \label{tab:lineas-tfg}
+    \begin{tabularx}{\textwidth}{@{}p{2.1cm}XX@{}}
+        \toprule
+        \textbf{Línea} & \textbf{Resultado principal y ejemplos} & \textbf{En la plantilla} \\
+        \midrule
+        Desarrollo & Un producto software que funciona: aplicación web, móvil o de escritorio, videojuego, API, herramienta, sistema con IA generativa, IoT\ldots & \texttt{\textbackslash modalidadTFG\{desarrollo\}}: capítulos de \texttt{chapters/}. \\
+        Investigación & Conocimiento contrastado: un algoritmo, un modelo de aprendizaje automático, una técnica evaluada, un estudio empírico o una replicación. & \texttt{\textbackslash modalidadTFG\{investigacion\}}: capítulos de \texttt{chapters/investigacion/} y cajas moradas. \\
+        Datos & Un conjunto de datos fiable y reutilizable: extracción de varias fuentes, transformación, limpieza, integración y carga (ETL). & No tiene memoria propia: se combina con las otras dos siguiendo las cajas marrones. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Combinaciones frecuentes:
+\begin{itemize}
+    \item \textbf{Datos + desarrollo}: un \textit{pipeline} que integra datos abiertos y una aplicación o un \textit{dashboard} que los explota. Estructura de desarrollo con un capítulo (o una sección amplia) dedicado a los datos entre el análisis y el diseño.
+    \item \textbf{Datos + investigación}: preparar un conjunto de datos propio y entrenar o comparar modelos con él. Estructura de investigación con un capítulo de datos antes de la propuesta.
+    \item \textbf{Desarrollo + investigación}: una herramienta que incorpora un algoritmo propio evaluado experimentalmente, o un producto con un componente de IA que se evalúa con rigor (como Brújula).
+\end{itemize}
 
 \section{Desarrollo de software}
 
-El tipo más frecuente: aplicaciones web y móviles, herramientas, plataformas. Es la modalidad por defecto de la plantilla.
+El tipo más frecuente. El producto puede ser de cualquier naturaleza: la estructura es la misma y lo que cambia son los diagramas, las pruebas y el despliegue.
 
 \begin{center}
 \small
@@ -19,8 +42,8 @@ El tipo más frecuente: aplicaciones web y móviles, herramientas, plataformas. 
     \midrule
     Introducción & Contexto, motivación, propuesta, ODS, estructura. \\
     Objetivos & General y específicos verificables. \\
-    Estado del arte & Conceptos y aplicaciones similares con tabla comparativa. \\
-    Metodología & Scrum adaptado con evidencias, planificación y coste. \\
+    Estado del arte & Conceptos y soluciones similares con tabla comparativa. \\
+    Metodología & Metodología adaptada con evidencias, planificación y coste. \\
     Análisis & Actores, historias de usuario, priorización, RNF, casos de uso, prototipos. \\
     Diseño e implementación & Arquitectura, decisiones (ADR), modelo de datos, implementación, despliegue. \\
     Resultados y validación & Producto final, pruebas, usabilidad, cumplimiento. \\
@@ -29,11 +52,19 @@ El tipo más frecuente: aplicaciones web y móviles, herramientas, plataformas. 
 \end{tabularx}
 \end{center}
 
+Adaptaciones según el producto:
+\begin{itemize}
+    \item \textbf{Aplicación móvil}: plataformas objetivo y justificación (nativa, multiplataforma), permisos, funcionamiento sin conexión, pruebas en dispositivos reales y publicación en tiendas o distribución de pruebas.
+    \item \textbf{Herramienta, biblioteca o API}: los «usuarios» son desarrolladores; sustituye parte de los prototipos de interfaz por el diseño de la API, ejemplos de uso, documentación y empaquetado.
+    \item \textbf{Sistemas con IA generativa} (asistentes, \acrshort{rag}, agentes): añaden el diseño de los \textit{prompts} y del componente de \gls{ia}, un \textbf{protocolo de evaluación} con preguntas de referencia y métricas~\cite{es2024ragas}, la seguridad frente al OWASP Top~10 para LLM~\cite{owasp2025llm}, la clasificación según el Reglamento europeo de IA~\cite{euaiact2024} y el coste. Brújula es de este tipo; más detalles en el apéndice~\ref{ap:ia-generativa}.
+    \item \textbf{Videojuegos}: antes del diseño técnico, un capítulo de \textbf{diseño del juego} (al estilo de un GDD): concepto y pilares, público objetivo, bucle de juego, mecánicas, progresión, narrativa, arte y sonido, interfaz y flujo de pantallas. La validación suele incluir pruebas de juego (\textit{playtesting}) con cuestionarios. En el Grado en Diseño y Desarrollo de Videojuegos la memoria puede llegar a 100 páginas (borrador de septiembre de 2026).
+\end{itemize}
+
 \textbf{Lo que distingue a las mejores memorias}: validación cuantitativa (cobertura, análisis estático, pruebas de carga, \gls{sus}), priorización de requisitos explícita, evolución del diseño contada con honestidad (prototipo $\rightarrow$ producto, alternativas descartadas) y el producto desplegado y accesible.
 
 \section{Investigación}
 
-Optimización y metaheurísticas, comparación de algoritmos o modelos, estudios empíricos de ingeniería del software. Es la segunda modalidad de la plantilla.
+Cualquier trabajo que \textbf{genere conocimiento y lo contraste empíricamente}: diseñar o mejorar un algoritmo, entrenar y comparar modelos de aprendizaje automático, evaluar una técnica de ingeniería del software, analizar repositorios de código, replicar un estudio publicado\ldots{} El ejemplo de la plantilla es de optimización, pero la estructura es la misma.
 
 \begin{center}
 \small
@@ -42,9 +73,9 @@ Optimización y metaheurísticas, comparación de algoritmos o modelos, estudios
     \textbf{Capítulo} & \textbf{Contenido clave} \\
     \midrule
     Introducción & Contexto, hipótesis y preguntas de investigación, objetivos, método. \\
-    Estado del arte & Definición formal con ejemplo y revisión de la literatura. \\
-    Propuesta & Algoritmo o modelo con pseudocódigo, complejidad y validación de la implementación. \\
-    Experimentación & Entorno, instancias, métricas, ajuste, comparación, tests estadísticos, amenazas a la validez. \\
+    Estado del arte & Planteamiento (formal si procede) y revisión de la literatura. \\
+    Propuesta & El algoritmo, modelo o artefacto: componentes, pseudocódigo o arquitectura, validación de la implementación. \\
+    Experimentación & Diseño experimental, datos o instancias, métricas, comparación con una referencia, tests estadísticos, amenazas a la validez. \\
     Conclusiones & Respuesta a cada pregunta, difusión, trabajo futuro. \\
     \bottomrule
 \end{tabularx}
@@ -52,21 +83,38 @@ Optimización y metaheurísticas, comparación de algoritmos o modelos, estudios
 
 Según el método de investigación, la estructura puede seguir el proceso de \textit{Design Science Research}~\cite{peffers2007design} (problema $\rightarrow$ objetivos $\rightarrow$ diseño $\rightarrow$ demostración $\rightarrow$ evaluación $\rightarrow$ comunicación), la de un experimento~\cite{wohlin2024experimentation}, un estudio de caso~\cite{runeson2009guidelines} o una revisión sistemática~\cite{kitchenham2007guidelines,petersen2015guidelines}. Shaw~\cite{shaw2003writing} y Stol y Fitzgerald~\cite{stol2018abc} ayudan a identificar qué tipo de contribución hace tu trabajo.
 
-\section{Ciencia de datos y aprendizaje automático}
-
-Proyectos de extracción, transformación y análisis de datos, \textit{dashboards} y modelos predictivos. Estructura: Introducción $\rightarrow$ Estado del arte $\rightarrow$ Metodología (por ejemplo, las fases del \textit{pipeline} de datos) $\rightarrow$ \textbf{Datos} (fuentes, licencias, calidad, análisis exploratorio) $\rightarrow$ \textbf{Modelado} (partición de los datos, modelos de referencia, ajuste de hiperparámetros) $\rightarrow$ \textbf{Evaluación} (métricas elegidas según el coste de los errores, validación cruzada) $\rightarrow$ Despliegue o visualización $\rightarrow$ Conclusiones.
-
-\begin{cuidado}
-    Las fugas de información entre entrenamiento y prueba (\textit{data leakage}) invalidan los resultados con mucha frecuencia~\cite{kapoor2023leakage}. Separa un conjunto de prueba que no toques hasta el final y documenta los datos con una \textit{datasheet}~\cite{gebru2021datasheets} y el modelo con una \textit{model card}~\cite{mitchell2019model}. Sigue una lista de comprobación de reproducibilidad~\cite{pineau2021improving}.
+\begin{cuidado}[Si hay aprendizaje automático]
+    Las fugas de información entre entrenamiento y prueba (\textit{data leakage}) invalidan los resultados con mucha frecuencia~\cite{kapoor2023leakage}. Separa un conjunto de prueba que no toques hasta el final, compara siempre con un modelo de referencia sencillo, elige las métricas según el coste de cada tipo de error y documenta el modelo con una \textit{model card}~\cite{mitchell2019model}. Sigue una lista de comprobación de reproducibilidad~\cite{pineau2021improving}.
 \end{cuidado}
 
-\section{TFG con componentes de IA generativa}
+\section{Datos: extracción, transformación y limpieza}
 
-Asistentes, sistemas \acrshort{rag}, agentes. Siguen la estructura de desarrollo, pero añaden: el diseño de los \textit{prompts} y de la arquitectura del componente de \gls{ia}, un \textbf{protocolo de evaluación} con un conjunto de preguntas de referencia y métricas~\cite{es2024ragas}, el análisis de seguridad frente al OWASP Top~10 para LLM~\cite{owasp2025llm}, la clasificación del sistema según el Reglamento europeo de IA~\cite{euaiact2024} y el coste. El ejemplo de la plantilla (Brújula) es de este tipo. Más detalles en el apéndice~\ref{ap:ia-generativa}.
+Muchos TFG dedican gran parte del esfuerzo a \textbf{conseguir datos utilizables}: descargarlos de varias fuentes (portales de datos abiertos, API, \textit{scraping}), limpiarlos, integrarlos y cargarlos en un modelo con el que se pueda trabajar. Ese trabajo es ingeniería y tiene que verse en la memoria, no quedar escondido en un párrafo. La figura~\ref{fig:etl} muestra las fases de un \textit{pipeline} típico.
 
-\section{Videojuegos}
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{figures/diagramas/etl}}
+    \caption{Fases de un \textit{pipeline} de datos (ETL) y usos habituales de su resultado. Elaboración propia.}
+    \label{fig:etl}
+\end{figure}
 
-En el Grado en Diseño y Desarrollo de Videojuegos la memoria puede llegar a 100 páginas (borrador de septiembre de 2026). Antes del diseño técnico se incluye un capítulo de \textbf{diseño del juego} (al estilo de un GDD): concepto y pilares, público objetivo, bucle de juego, mecánicas, progresión y dificultad, narrativa, arte y sonido, interfaz y flujo de pantallas. La validación suele incluir pruebas de juego con usuarios (\textit{playtesting}) con cuestionarios.
+Qué contar, repartido por los capítulos de la línea con la que se combine (las cajas marrones indican dónde):
+\begin{enumerate}
+    \item \textbf{Metodología}: un proceso de datos como CRISP-DM~\cite{chapman2000crisp}, integrado con la organización ágil del trabajo.
+    \item \textbf{Fuentes y requisitos de datos}: origen, formato, volumen, actualización, \textbf{licencia}, datos personales y requisitos de calidad~\cite{iso25012_2008}; análisis exploratorio inicial.
+    \item \textbf{Diseño del \textit{pipeline}}: cada fase con su entrada, transformaciones y salida; decisiones de limpieza justificadas; modelo destino~\cite{wickham2014tidy,kimball2004etl}; orquestación, carga incremental e idempotente~\cite{reis2022fundamentals}.
+    \item \textbf{Calidad del resultado}: registros descartados, ausentes, duplicados y validaciones automáticas, antes y después; documentación con una \textit{datasheet}~\cite{gebru2021datasheets} y principios FAIR~\cite{wilkinson2016fair} si se publican.
+    \item \textbf{Explotación}: el \textit{dashboard}, la aplicación o los experimentos que usan los datos, según la línea con la que se combine.
+\end{enumerate}
+
+\begin{cuidado}[Errores frecuentes en TFG con datos]
+    \begin{itemize}
+        \item Limpiar los datos a mano en una hoja de cálculo: el proceso no se puede repetir ni revisar. Todo paso debe estar en código versionado.
+        \item No conservar los datos en bruto: si cambias una regla de limpieza, no podrás volver a empezar.
+        \item Usar datos sin comprobar su licencia o con datos personales sin base legal.
+        \item Contar las transformaciones sin cifras: «se eliminaron los registros erróneos» ($\to$ ¿cuántos?, ¿con qué criterio?).
+    \end{itemize}
+\end{cuidado}
 
 \section{Trabajos documentales o de revisión}
 
@@ -74,4 +122,4 @@ Cuando el resultado es un análisis de la literatura o de un conjunto de tecnolo
 
 \section{Ejemplos de TFG}
 
-La carpeta \texttt{ejemplos/} del repositorio de la plantilla contiene un índice de TFG de distintos tipos defendidos en la ETSII, con lo que cada uno hace especialmente bien. Muchas memorias están disponibles en el repositorio institucional de la URJC (\url{https://burjc-digital.urjc.es}).
+La carpeta \texttt{ejemplos/} del repositorio de la plantilla contiene un índice de TFG de las distintas líneas defendidos en la ETSII, con lo que cada uno hace especialmente bien. Muchas memorias están disponibles en el repositorio institucional de la URJC (\url{https://burjc-digital.urjc.es}).

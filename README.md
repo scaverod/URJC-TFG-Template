@@ -16,11 +16,14 @@ memoria lista para entregar.
 
 ## Qué incluye
 
-- **Dos modalidades de TFG** con la estructura habitual de cada una:
-  - **Desarrollo** (por defecto): una aplicación web con un asistente basado en LLM. Incluye historias de usuario con criterios en Gherkin, diagrama de casos de uso, arquitectura C4, modelo de datos, Scrum con Gantt y *burndown*, presupuesto, pruebas y SUS.
-  - **Investigación**: una metaheurística para un problema de optimización, con hipótesis y preguntas de investigación, pseudocódigo, experimentación y tests estadísticos. Tablas y gráficas se generan directamente desde ficheros CSV.
-- **Cajas didácticas** que desaparecen con `guia=false`: qué contar, ejemplo, consejo, errores frecuentes, normativa, adaptación para investigación y uso de IA generativa.
-- **Apéndices de guía**: hoja de ruta del TFG en la ETSII (de la elección del tema a la nota), tipos de TFG, uso responsable de la IA generativa, cómo escribir, **cómo preparar la defensa** (con la rúbrica del tribunal) y manual de LaTeX.
+- **Tres líneas de TFG**, combinables entre sí:
+  - **Desarrollo**: cualquier producto software (aplicación web, móvil o de escritorio, videojuego, API, herramienta, sistema con IA generativa…). Estructura habitual: análisis con historias de usuario y casos de uso, diseño e implementación, validación.
+  - **Investigación**: cualquier trabajo que genere conocimiento y lo contraste empíricamente (algoritmos, modelos de aprendizaje automático, estudios empíricos de ingeniería del software…). Estructura con hipótesis, propuesta, experimentación y tests estadísticos.
+  - **Datos**: extracción, transformación y limpieza de datos (ETL). No tiene memoria propia: se combina con cualquiera de las otras dos, y unas cajas específicas indican qué añadir en cada capítulo.
+
+  Las dos primeras tienen una memoria de ejemplo completa. Son solo una muestra concreta de cada línea: *Brújula*, una web con un asistente basado en LLM, y un algoritmo de optimización con datos y gráficas generados desde CSV.
+- **Cajas didácticas** que desaparecen con `guia=false`: qué contar, ejemplo, consejo, errores frecuentes, normativa, adaptación para investigación, para datos y uso de IA generativa.
+- **Apéndices de guía**: hoja de ruta del TFG en la ETSII (de la elección del tema a la nota), líneas de TFG y cómo combinarlas, uso responsable de la IA generativa, cómo escribir, **cómo preparar la defensa** (con la rúbrica del tribunal) y manual de LaTeX.
 - **Declaración de uso de IA generativa** y apéndice de registro de uso, como recomiendan la Crue y la nueva normativa.
 - Portada oficial de la ETSII (Anexo I), resumen en español e inglés, glosario y siglas, licencia Creative Commons configurable (Anexo IV) y contador automático de páginas.
 - **Diagramas como código** (TikZ/pgfplots): editables, versionables y nítidos a cualquier tamaño.
@@ -58,7 +61,7 @@ En `report.tex`:
 
 ```latex
 \providecommand{\modoGuia}{true}          % false: quita todas las cajas de ayuda
-\providecommand{\modalidadTFG}{desarrollo} % o investigacion
+\providecommand{\modalidadTFG}{desarrollo} % o investigacion (la línea de datos se combina con ambas)
 ```
 
 `variante-sin-guia.tex` y `variante-investigacion.tex` compilan las otras
@@ -68,7 +71,7 @@ borra los capítulos que no uses y sustituye el texto de ejemplo por el tuyo.
 ## Opciones de la clase
 
 ```latex
-\documentclass[school=etsii, type=tfg, degree=GIS, authorsex=f, directorsex=m,
+\documentclass[school=etsii, type=tfg, degree=GIS, autor=autora, tutor=tutor, cotutor=cotutora,
                academicyear=2026/2027, licencia=by-sa, guia=true]{urjc-report}
 ```
 
@@ -77,9 +80,20 @@ borra los capítulos que no uses y sustituye el texto de ejemplo por el tuyo.
 | `school` | `etsii` (para otra escuela, añade su bloque en `urjc-report.cls`) |
 | `type` | `tfg`, `tfm` |
 | `degree` | código del grado (`GIS`, `GII`, `GIC`, `GDDV`…); la lista completa está en el apéndice «Escuelas y titulaciones» |
-| `authorsex`, `directorsex` | `m`, `f` (ajusta «autor/a», «tutor/a») |
+| `autor`, `tutor`, `cotutor` | `autor`/`autora`, `tutor`/`tutora`, `cotutor`/`cotutora`: la palabra que aparece en la portada (`cotutor` solo si hay cotutor/a) |
 | `licencia` | `by`, `by-sa`, `by-nd`, `by-nc`, `by-nc-sa`, `by-nc-nd` o `ninguna` |
 | `guia` | `true`, `false` |
+
+### Tutor/a y cotutor/a
+
+La normativa de la ETSII (art. 7) permite un máximo de dos tutores: el tutor/a, que actúa como director del trabajo, y opcionalmente un cotutor/a. En `report.tex`:
+
+```latex
+\tutor{Nombre Apellidos}{Apellidos, Nombre}
+\cotutor{Nombre Apellidos}{Apellidos, Nombre}   % opcional
+```
+
+Con cotutor/a, la portada oficial muestra «Tutores» y la página de créditos los dos nombres.
 
 ## Estructura
 

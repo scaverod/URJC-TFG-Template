@@ -27,8 +27,9 @@
 %  school       etsii
 %  type         tfg | tfm
 %  degree       GCID | GDDV | GIA | GIC | GICIB | GII | GIS | MAT (ver apéndice)
-%  authorsex    m | f    (autor / autora)
-%  directorsex  m | f    (tutor / tutora)
+%  autor        autor | autora       Forma de las etiquetas de la portada
+%  tutor        tutor | tutora       (género gramatical de la palabra)
+%  cotutor      cotutor | cotutora   (solo si hay cotutor/a)
 %  licencia     by | by-sa | by-nd | by-nc | by-nc-sa | by-nc-nd | ninguna
 %               (la normativa ETSII ofrece CC BY, CC BY-SA, CC BY-ND u otra)
 % ---------------------------------------------------------------------------
@@ -36,8 +37,9 @@
     school=etsii,%
     type=tfg,%
     degree=GIS,%
-    authorsex=f,%
-    directorsex=m,%
+    autor=autora,%
+    tutor=tutor,%
+    cotutor=cotutora,%
     academicyear=2026/2027,%
     licencia=by-sa,%
     guia=\modoGuia,%
@@ -53,10 +55,14 @@
 }
 \author{Nombre Apellido Apellido}
 \bibauthor{Apellido Apellido, Nombre}
-\director{Nombre del Tutor}
-\bibdirector{Apellido, Nombre del Tutor}
-% Cotutor/a (opcional): [m|f]{Nombre}{Apellido, Nombre}
-% \codirector[f]{Nombre de la Cotutora}{Apellido, Nombre}
+% Tutor/a y, si lo hay, cotutor/a (máximo dos, art. 7 de la normativa ETSII).
+% Primer argumento: nombre tal y como aparece en la portada.
+% Segundo argumento: «Apellidos, Nombre», para la entrada BibTeX.
+\tutor{Nombre del Tutor}{Apellidos, Nombre del Tutor}
+% \cotutor{Nombre de la Cotutora}{Apellidos, Nombre de la Cotutora}
+% (La variante de investigación lo usa para mostrar cómo queda con cotutora.)
+\ifthenelse{\equal{\modalidadTFG}{investigacion}}{%
+    \cotutor{Nombre de la Cotutora}{Apellidos, Nombre de la Cotutora}}{}
 
 \githuburl{https://github.com/usuario/repositorio-del-tfg}
 

@@ -67,14 +67,26 @@ directamente con `\cite{clave}`. Las marcadas con 🔓 son de acceso abierto.
 | 🔓 [Kapoor y Narayanan, *Leakage* (2023)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10499856/) `[kapoor2023leakage]` · 🔓 [Pineau et al. (JMLR 2021)](https://jmlr.org/papers/volume22/20-303/20-303.pdf) `[pineau2021improving]` | Errores típicos y reproducibilidad en aprendizaje automático. |
 | ACM, *Artifact Review and Badging* `[acm2020badging]` | Reproducibilidad: publicar código y datos. |
 
-## 6. Sostenibilidad
+## 6. Datos: extracción, transformación y limpieza
+
+| Recurso | Para qué sirve |
+|---|---|
+| Reis y Housley, *Fundamentals of Data Engineering* (2022) `[reis2022fundamentals]` | Visión moderna de la ingeniería de datos: ciclo de vida, orquestación, calidad. |
+| Kimball y Caserta, *The Data Warehouse ETL Toolkit* (2004) `[kimball2004etl]` | El clásico de los procesos ETL y el modelado en estrella. |
+| 🔓 [Wickham, *Tidy Data* (JSS 2014)](https://www.jstatsoft.org/article/view/v059i10) `[wickham2014tidy]` | Cómo estructurar datos limpios para analizarlos. |
+| Chapman et al., CRISP-DM 1.0 (2000) `[chapman2000crisp]` | Proceso estándar para proyectos de datos. |
+| ISO/IEC 25012 `[iso25012_2008]` | Modelo de calidad de datos (completitud, exactitud, coherencia, actualidad…). |
+| 🔓 [Wilkinson et al., principios FAIR (2016)](https://www.nature.com/articles/sdata201618) `[wilkinson2016fair]` · 🔓 [Gebru et al., *Datasheets for Datasets*](https://arxiv.org/abs/1803.09010) `[gebru2021datasheets]` | Publicar y documentar conjuntos de datos. |
+| 🔓 [datos.gob.es](https://datos.gob.es) · [data.europa.eu](https://data.europa.eu) | Catálogos de datos abiertos con licencia reutilizable. |
+
+## 7. Sostenibilidad
 
 | Recurso | Para qué sirve |
 |---|---|
 | 🔓 [Agenda 2030 (ONU)](https://sdgs.un.org/2030agenda) `[un2015agenda2030]` · 🔓 [RD 822/2021](https://www.boe.es/buscar/pdf/2021/BOE-A-2021-15781-consolidado.pdf) `[rd822_2021]` | Los ODS y su presencia en los planes de estudio. |
 | 🔓 [Lannelongue et al., *Green Algorithms* (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8224424/) `[lannelongue2021green]` · ISO/IEC 21031 `[iso21031_2024]` | Estimar la huella de carbono del software y del cómputo. |
 
-## 7. Herramientas útiles
+## 8. Herramientas útiles
 
 - **Gestión de referencias**: [Zotero](https://www.zotero.org) (con Better BibTeX) o [JabRef](https://www.jabref.org).
 - **Diagramas**: TikZ (como en esta plantilla), [PlantUML](https://plantuml.com), [Mermaid](https://mermaid.js.org), [draw.io](https://www.drawio.com) (exporta a PDF o SVG).

@@ -1,0 +1,35 @@
+% Pipeline de datos genérico: extracción, transformación y limpieza, carga y uso
+\begin{tikzpicture}[
+    every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    src/.style={draw, rounded corners=3pt, thick, align=center, font=\scriptsize, minimum height=1cm, text width=2.1cm, fill=datoscolor!10},
+    fase/.style={draw, rounded corners=3pt, thick, align=left, font=\scriptsize, text width=#1, minimum height=3.7cm, fill=white, inner sep=5pt},
+    use/.style={draw, rounded corners=3pt, thick, align=center, font=\scriptsize, minimum height=1cm, text width=2.4cm, fill=schoolcolor!8},
+    ttl/.style={font=\sffamily\bfseries\footnotesize},
+    arr/.style={-{Stealth[length=2mm]}, thick}]
+    % Fuentes
+    \node[src] (s1) at (1.25,1.3)  {API y\\servicios web};
+    \node[src] (s2) at (1.25,0)    {Ficheros\\abiertos};
+    \node[src] (s3) at (1.25,-1.3) {Bases de datos,\\\textit{scraping}};
+    \node[ttl] at (1.25,2.1) {Fuentes};
+    % Fases
+    \node[fase=2.45cm] (e) at (4.55,0) {\textbf{Extracción}\\[4pt]
+        Descarga\\programada\\[3pt] Copia en bruto\\inmutable\\[3pt] Fecha y versión};
+    \node[fase=2.9cm] (t) at (8.05,0) {\textbf{Transformación\\y limpieza}\\[4pt]
+        Tipos y formatos\\[3pt] Ausentes,\\duplicados, atípicos\\[3pt] Integración\\de fuentes\\[3pt] Validaciones};
+    \node[fase=2.45cm] (c) at (11.55,0) {\textbf{Carga}\\[4pt]
+        Modelo destino\\(tablas, almacén\\en estrella)\\[3pt] Carga\\incremental e\\idempotente};
+    \node[ttl] at (4.55,2.1) {E};
+    \node[ttl] at (8.05,2.1) {T};
+    \node[ttl] at (11.55,2.1) {L};
+    \foreach \s in {s1,s2,s3} \draw[arr] (\s.east) -- (e.west);
+    \draw[arr] (e) -- (t); \draw[arr] (t) -- (c);
+    % Usos
+    \node[use] (u1) at (6.6,-3.1)  {Visualización\\y \textit{dashboards}};
+    \node[use] (u2) at (9.3,-3.1)  {Modelos o\\experimentos};
+    \node[use] (u3) at (12.0,-3.1) {Aplicación\\o API de datos};
+    \foreach \u in {u1,u2,u3} \draw[arr] (c.south) -- (\u.north);
+    \node[ttl, anchor=east] at (u1.west) {Uso\ };
+    % Transversal
+    \node[draw=datoscolor, dashed, thick, rounded corners, font=\scriptsize, text=datoscolor!80!black, text width=12.4cm, align=center, inner sep=4pt] at (6.6,-4.35)
+        {Transversal: orquestación · linaje y trazabilidad · licencias y datos personales (RGPD) · documentación};
+\end{tikzpicture}

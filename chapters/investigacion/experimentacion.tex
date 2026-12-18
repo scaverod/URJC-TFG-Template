@@ -13,6 +13,10 @@
     \end{enumerate}
 \end{guia}
 
+\begin{datos}
+    Si trabajas con datos propios en lugar de un banco de pruebas público, el capítulo empieza por su \textbf{obtención y preparación} (o remite al capítulo donde la describes): fuentes, limpieza y conjunto final. Fija la partición entrenamiento/validación/prueba \emph{antes} de cualquier transformación que aprenda de los datos (escalado, imputación, selección de variables) para evitar fugas de información~\cite{kapoor2023leakage}.
+\end{datos}
+
 \begin{cuidado}[Lo que preguntan los tribunales]
     «¿Es estadísticamente significativa la mejora?», «¿Cuántas ejecuciones? ¿Cómo controlas la aleatoriedad?», «¿Has usado las mismas instancias para ajustar y para comparar?», «7 instancias son pocas», «¿Por qué tantos decimales?». Responde a todas en la memoria antes de que te las hagan.
 \end{cuidado}
